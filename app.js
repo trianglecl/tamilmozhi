@@ -29,7 +29,7 @@ const inClaude=!!window.claude?.use,synth=window.speechSynthesis;
 const loadV=()=>{voices=(synth?.getVoices()||[]).filter(v=>/^ta/i.test(v.lang))};loadV();synth?.addEventListener?.('voiceschanged',()=>{loadV();const n=$('#ln');if(n)n.hidden=voiceKind()!='none'});
 // a girl's voice: skip the known male Tamil voices, prefer the named female ones, then raise the pitch
 const MALE=/kumar|valluvar|anbu|surya|\bmale\b/i,GIRL=/saranya|pallavi|venba|kani|vani|female/i;
-const webVoice=()=>{const want=kid()?.d==1?/LK/i:/IN/i,sc=v=>(MALE.test(v.name)?-20:0)+(GIRL.test(v.name)?8:0)+(want.test(v.lang)?3:0)+(/natural|online/i.test(v.name)?2:0);return[...voices].sort((x,y)=>sc(y)-sc(x))[0]};
+const webVoice=()=>{const want=kid()?.d==1?/LK/i:/IN/i,sc=v=>(MALE.test(v.name)?-20:0)+(GIRL.test(v.name)?8:0)+(want.test(v.lang)?3:0)+(/natural|online/i.test(v.name)?2:0)+(/google/i.test(v.name)?6:0);return[...voices].sort((x,y)=>sc(y)-sc(x))[0]};
 // VOICE maps a Tamil line to a recorded audio file or data: URL. Recorded clips always win over the browser voice.
 const CLIP=window.TAMILINI_VOICE||{};let clipEl=null;
 const voiceKind=()=>ttsOff?'none':ttsTa?'claude':webVoice()?'browser':'none';
@@ -37,7 +37,7 @@ function hush(){sayId++;talk(0);tts?.stop?.().catch(()=>{});synth?.cancel();clip
 async function speak(ta,en='',o={}){hush();lastSp=performance.now();const id=sayId;o.show!=null?cap('',o.show):cap(ta,en);if(o.pose!==undefined)pose(o.pose);
  const k=voiceKind();talk(1);
  try{if(CLIP[ta])await new Promise(r=>{clipEl=new Audio(CLIP[ta]);LIP.clip(clipEl);clipEl.playbackRate=o.slow?.8:1;clipEl.onended=clipEl.onerror=clipEl.onpause=r;clipEl.play().catch(r)});else if(k=='claude')await tts.speak(ta.slice(0,1900),{language:'ta',rate:o.slow?.75:o.fast?1.15:1,voice:'airy'});
- else if(k=='browser')await new Promise(r=>{const u=new SpeechSynthesisUtterance(ta);u.voice=webVoice();u.lang=u.voice.lang;u.rate=o.slow?.7:o.fast?1.12:.96;u.pitch=S.pitch??1;u.onend=u.onerror=r;u.onboundary=()=>LIP.kick();setTimeout(r,2500+ta.length*220);synth.speak(u)});
+ else if(k=='browser')await new Promise(r=>{const u=new SpeechSynthesisUtterance(ta);u.voice=webVoice();u.lang=u.voice.lang;u.rate=o.slow?.72:o.fast?1.1:1;u.pitch=S.pitch??1;u.onend=u.onerror=r;u.onboundary=()=>LIP.kick();setTimeout(r,2500+ta.length*220);synth.speak(u)});
  else await wait(Math.min(4500,500+ta.length*55))}
  catch(e){if(e?.code=='not_granted')ttsOff=true;if(e?.code=='unavailable')ttsTa=false}
  if(id==sayId)talk(0);return id==sayId}
@@ -2688,25 +2688,35 @@ function landFix(){const L=$('#land');if(!L)return;const vyl=L.querySelector('.v
  let n=0;[...L.querySelectorAll('.vyl>section, .mkt>section')].forEach(s=>{s.classList.remove('alta','altb');if(s.classList.contains('ftb')||s.classList.contains('cta')||!s.offsetParent&&getComputedStyle(s).display=='none')return;s.classList.add(n++%2?'altb':'alta')})}
 new MutationObserver(()=>{if($('#land .vytp')||$('#land section.sheet .ages')||($('#land .vyl')&&!$('#land .ftb')))landFix()}).observe(document.body,{childList:true,subtree:true});setTimeout(landFix,400);
 /* phones: a button on the panel bar to show akka big again, or keep the panel tall */
-{try{if(localStorage.getItem('tm-mbig')=='1')document.body.classList.add('mbig')}catch{}
+{try{localStorage.removeItem('tm-mbig')}catch{}
  const addBtn=()=>{const mt=$('#mt');if(!mt||$('#mbt'))return;const b=document.createElement('button');b.id='mbt';b.innerHTML=IK('chevron-right').replace('<svg','<svg style="transform:rotate(90deg)"');
   const lab=()=>b.setAttribute('aria-label',document.body.classList.contains('mbig')?T('Make the lesson bigger','பாடத்தைப் பெரிதாக்கு'):T('Show அக்கா bigger','அக்காவைப் பெரிதாகக் காட்டு'));lab();
-  b.onclick=()=>{const on=document.body.classList.toggle('mbig');try{localStorage.setItem('tm-mbig',on?'1':'0')}catch{}lab();SFX('tick')};
+  b.onclick=()=>{const on=document.body.classList.toggle('mbig');lab();SFX('tick')};
   const x=mt.querySelector('button:last-of-type');x?x.before(b):mt.append(b)};
  new MutationObserver(addBtn).observe(document.body,{childList:true,subtree:true});addBtn()}
-/* akka finishes her praise or "try again" before the next line starts; a real stop (new page, mic) still stops her */
-{let HG=0,inner=false,cur={prot:false,p:null};const _h=hush,_sp=speak;
- const lead=t=>String(t||'').trim();
- const isProt=(ta,en,o)=>['cheer','love','proud'].includes(o?.pose)||PRAISE.some(p=>lead(ta).startsWith(p[0]))||NOPE.some(p=>lead(ta).startsWith(p[0]));
+/* akka always finishes a line before the next one; a real stop (new page, mic, Stop) still stops her */
+let spTail=Promise.resolve(),spWait=0;const spIdle=()=>spTail;
+{let HG=0,inner=false;const _h=hush,_sp=speak;
  hush=function(){if(!inner)HG++;return _h.apply(this,arguments)};
- speak=function(ta,en,o){const gen=HG;
-  const start=()=>{if(gen!==HG)return Promise.resolve(false);const prot=isProt(ta,en,o);inner=true;let p;try{p=_sp(ta,en,o)}finally{inner=false}cur={prot,p};Promise.resolve(p).finally(()=>{if(cur.p===p)cur={prot:false,p:null}});return p};
-  if(cur.prot&&cur.p&&!o?.now)return Promise.race([cur.p,wait(9000)]).then(start);
-  return start()}}
+ speak=function(ta,en,o){const gen=HG,prev=spTail;spWait++;const me=spWait;
+  const p=Promise.race([prev,wait(15000)]).then(()=>{spWait--;if(gen!==HG)return false;
+   /* if many lines piled up (fast taps), skip the older waiting ones */
+   if(spWait>1&&!o?.must)return false;
+   inner=true;let q;try{q=_sp(ta,en,o)}finally{inner=false}return q});
+  spTail=p.catch(()=>{});return p}}
 /* footer: ways to pay */
-{const PAY=['Visa','Mastercard','American Express','PayPal','Apple Pay','Google Pay','Bank transfer'];
- const add=()=>{const f=$('#ft .f4');if(!f||$('#ftpay'))return;f.insertAdjacentHTML('beforebegin',`<div id="ftpay" class="ftpay"><span>${IK('shield-check')} ${T('We accept all major payments','எல்லா முக்கியக் கட்டண முறைகளும் ஏற்கப்படும்')}</span><ul>${PAY.map(p=>`<li>${p}</li>`).join('')}</ul></div>`)};
+{const PAY=[['Visa','#1a1f71','#f7b600'],['Mastercard','#231f20','#f79e1b']];
+ const add=()=>{const f=$('#ft .f4');if(!f||$('#ftpay'))return;f.insertAdjacentHTML('beforebegin',`<div id="ftpay" class="ftpay"><span>${IK('shield-check')} ${T('We accept Visa and Mastercard','Visa, Mastercard ஏற்கப்படும்')}</span><ul>${PAY.map(([n,a,b])=>`<li><svg viewBox=\"0 0 40 26\" aria-hidden=\"true\"><rect width=\"40\" height=\"26\" rx=\"4\" fill=\"${a}\"/><rect x=\"5\" y=\"8\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"${b}\"/><rect x=\"5\" y=\"18\" width=\"18\" height=\"2.5\" rx=\"1\" fill=\"#fff9\"/></svg>${n}</li>`).join('')}</ul></div>`)};
  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()}
+/* the mic starts by itself after அக்கா finishes asking (browsers with their own Tamil listening) */
+function wireMic(mic,live,cb,long){const paint=()=>{if(canHear()=='none')live.textContent=T('The Tamil mic is not available here. Type below; English letters are fine.','இங்கே ஒலிவாங்கி தமிழைக் கேட்கவில்லை. கீழே எழுதலாம்.')};if(!sensing)paint();
+ let autos=0;const myRun=run;
+ const go=()=>{if(stopHear)return stopHear();if(canHear()=='none')return paint();const my=run,p=hear(t=>{if(my==run)live.textContent=t||'...'},long);mic.classList.add('on');pose('hear');live.textContent=T('Listening... speak now','கேட்கிறேன்... இப்போது பேசுங்கள்');
+  p.then(t=>{mic.classList.remove('on');if(my!=run)return;if(!t.trim()){pose('');live.textContent=micWhy(null);auto();return}cb(t);auto()},e=>{mic.classList.remove('on');if(my!=run)return;pose('');e?.code&&e.code!='none'?live.textContent=micWhy(e):canHear()=='none'?paint():live.textContent=micWhy(e)})};
+ /* listen again by itself after அக்கா has spoken, at most twice for one word */
+ const auto=()=>{if(S.autoMic===0||canHear()!='browser'||autos>=2)return;autos++;
+  setTimeout(()=>spIdle().then(()=>setTimeout(()=>{if(run!=myRun||!mic.isConnected||stopHear||mic.disabled||mic.closest('[hidden]'))return;if(getComputedStyle(mic).display=='none')return;go()},450)),300)};
+ mic.onclick=()=>{autos=2;go()};auto()}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

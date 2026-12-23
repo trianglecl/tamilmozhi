@@ -1254,9 +1254,40 @@ body.mbig #mbt .ik{transform:rotate(180deg)}
 .ftpay{max-width:1160px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 18px;border-top:1px solid #ffffff1f}
 .ftpay>span{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#ffd27a;font-size:14px}.ftpay>span .ik{width:18px;height:18px}
 .ftpay ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ftpay li{background:#fff;color:#1d1640;font-weight:800;font-size:12.5px;letter-spacing:.02em;border-radius:8px;padding:6px 10px;box-shadow:0 2px 6px #0004;white-space:nowrap}
+.ftpay li{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1d1640;font-weight:800;font-size:12.5px;letter-spacing:.02em;border-radius:8px;padding:6px 10px;box-shadow:0 2px 6px #0004;white-space:nowrap}
+.ftpay li svg{width:34px;height:22px;flex:none}
+/* phones: question, answer and mic fit on one screen */
+@media (max-width:760px){
+ body:not(.land):has(#view .task) #app{grid-template:clamp(112px,16vh,140px) minmax(0,1fr)/minmax(0,1fr)!important}
+ body:not(.land):has(#view .task) #say{font-size:12.5px!important;width:56%!important}
+ #view .task{padding:6px 12px 10px!important;gap:4px!important;row-gap:4px!important}
+ #view .task>*{margin-top:0!important;margin-bottom:0!important}
+ #view .task .bar{margin:4px 0 2px!important}
+ #view .task .pr{font-size:16px!important;line-height:1.25!important}
+ #view .task .em.xl{font-size:34px!important;line-height:1!important}
+ #view .task .em{line-height:1!important}
+ #view .task .big{font-size:clamp(24px,7.5vw,32px)!important;line-height:1.15!important}
+ #view .task .rm,#view .task>.en{display:inline-block!important;font-size:14px!important;margin:0 4px!important}
+ #view .task .row{gap:6px!important;margin:2px 0!important}
+ #view .task .row button{min-height:36px!important;padding:4px 12px!important;font-size:14px!important}
+ #view .task .mic{width:56px!important;height:56px!important;min-height:0!important;margin:2px auto!important}
+ #view .task .mic svg,#view .task .mic .ik{width:26px!important;height:26px!important}
+ #view .task .lv2{font-size:13px!important;min-height:0!important;margin:0!important}
+ #view .task .ty{gap:6px!important;margin:2px 0!important}
+ #view .task .ty input{min-height:40px!important;padding:6px 12px!important;font-size:15px!important}
+ #view .task .ty button{min-height:40px!important;padding:0 14px!important}
+ #view .task .op{gap:8px!important}
+ #view .task .op button{min-height:48px!important;padding:6px 8px!important}
+ #view .task .fb h3{margin:4px 0!important;font-size:17px!important}
+ #view .task .fb .big{font-size:22px!important}
+}
+/* end of a game: three buttons in a neat row */
+.row:has(#hsb){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;width:min(100%,520px);margin-inline:auto!important}
+.row:has(#hsb) button{width:100%;margin:0!important;white-space:nowrap;font-size:15px!important;padding:0 8px!important;min-height:48px!important}
+.row:has(#hsb) button{display:inline-flex!important;justify-content:center;align-items:center;text-align:center}
+:has(>.row #hsb) .nxg,.nxg:has(+.row #hsb){width:min(100%,520px)!important;margin-inline:auto!important}
 </style>
 <dialog id="dlg"></dialog>
 <script>const SCENERY=[["lagoon", "Lagoon morning", "கடற்கழி காலை", "#8ed8f5", "#fff0d6", "#f2c790", "🌤️"], ["sunset", "Golden sunset", "பொன் மாலை", "#ff9e7a", "#ffe9b0", "#d98a5f", "🌇"], ["night", "Moonlit night", "நிலா இரவு", "#141347", "#7a55a8", "#4a3f8a", "🌙"], ["rain", "Rainy day", "மழை நாள்", "#7fa9c4", "#d3e6ea", "#b8895f", "🌧️"], ["pongal", "Pongal festival", "பொங்கல் விழா", "#ffcf7a", "#fff6da", "#e59a62", "🎊"], ["paddy", "Paddy field", "வயல்வெளி", "#8ed8f5", "#fff0d6", "#7fb552", "🌾"], ["beach", "Sunny beach", "கடற்கரை", "#6fd0f5", "#fdf6e2", "#ffe3ae", "🏖️"], ["garden", "Flower garden", "பூந்தோட்டம்", "#a7e3f7", "#f6fbd8", "#9ed477", "🌷"], ["class", "Classroom", "வகுப்பறை", "#8ed8f5", "#fff0d6", "#f2c790", "🏫"], ["dusk", "Purple evening", "அந்தி மாலை", "#3a1a7a", "#ff9ec4", "#6b3f9e", "🛕"], ["space", "Space trip", "விண்வெளி", "#120f3d", "#5a3a94", "#4a3f8a", "🚀"], ["temple", "Temple at dawn", "கோயில் விடியல்", "#ff9e7a", "#ffe9b0", "#d98a5f", "🛕"], ["tfest", "Temple festival", "கோயில் திருவிழா", "#ffcf7a", "#fff6da", "#e59a62", "🪔"], ["kite", "Kite day", "பட்டம் விடும் நாள்", "#8ed8f5", "#fff0d6", "#7fb552", "🪁"], ["fire", "Firefly night", "மின்மினி இரவு", "#141347", "#2f2a78", "#35508a", "✨"], ["starsea", "Starry sea", "விண்மீன் கடல்", "#120f3d", "#5a3a94", "#3a5cab", "🌊"], ["mtemple", "Moonlit temple", "நிலவில் கோயில்", "#141347", "#7a55a8", "#4a3f8a", "🌕"]];
-try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;if(t)document.documentElement.dataset.theme=t}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798040259"></script><script src="icons.js?v=1798040259"></script><script src="content.js?v=1798040259"></script><script src="world.js?v=1798040259"></script><script src="songs.js?v=1798040259"></script><script src="vary.js?v=1798040259"></script><script src="voice.js?v=1798040259"></script><script src="app.js?v=1798040259"></script>
+try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;if(t)document.documentElement.dataset.theme=t}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798041014"></script><script src="icons.js?v=1798041014"></script><script src="content.js?v=1798041014"></script><script src="world.js?v=1798041014"></script><script src="songs.js?v=1798041014"></script><script src="vary.js?v=1798041014"></script><script src="voice.js?v=1798041014"></script><script src="app.js?v=1798041014"></script>
 <noscript><h1>Tamilmozhi தமிழ்மொழி</h1><p>Tamilmozhi akka is a friendly Tamil teacher for children aged 3 to 12. Learn spoken Tamil with lessons, songs, cinematic stories, games, a 50 level exam and your own cartoon studio. No reading needed.</p></noscript></body></html>

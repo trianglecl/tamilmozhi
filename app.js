@@ -2687,6 +2687,13 @@ function landFix(){const L=$('#land');if(!L)return;const vyl=L.querySelector('.v
  /* two colours, one after the other */
  let n=0;[...L.querySelectorAll('.vyl>section, .mkt>section')].forEach(s=>{s.classList.remove('alta','altb');if(s.classList.contains('ftb')||s.classList.contains('cta')||!s.offsetParent&&getComputedStyle(s).display=='none')return;s.classList.add(n++%2?'altb':'alta')})}
 new MutationObserver(()=>{if($('#land .vytp')||$('#land section.sheet .ages')||($('#land .vyl')&&!$('#land .ftb')))landFix()}).observe(document.body,{childList:true,subtree:true});setTimeout(landFix,400);
+/* phones: a button on the panel bar to show akka big again, or keep the panel tall */
+{try{if(localStorage.getItem('tm-mbig')=='1')document.body.classList.add('mbig')}catch{}
+ const addBtn=()=>{const mt=$('#mt');if(!mt||$('#mbt'))return;const b=document.createElement('button');b.id='mbt';b.innerHTML=IK('chevron-right').replace('<svg','<svg style="transform:rotate(90deg)"');
+  const lab=()=>b.setAttribute('aria-label',document.body.classList.contains('mbig')?T('Make the lesson bigger','பாடத்தைப் பெரிதாக்கு'):T('Show அக்கா bigger','அக்காவைப் பெரிதாகக் காட்டு'));lab();
+  b.onclick=()=>{const on=document.body.classList.toggle('mbig');try{localStorage.setItem('tm-mbig',on?'1':'0')}catch{}lab();SFX('tick')};
+  const x=mt.querySelector('button:last-of-type');x?x.before(b):mt.append(b)};
+ new MutationObserver(addBtn).observe(document.body,{childList:true,subtree:true});addBtn()}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

@@ -2723,6 +2723,14 @@ function landStart(){if(kid()){LANDF=false;go('home')}else{LANDF=false;profile()
 {const _g=go;go=function(k){if(k!='home')LANDF=false;return _g.apply(this,arguments)}}
 {const _p=profile;profile=function(){LANDF=false;return _p.apply(this,arguments)}}
 document.addEventListener('click',e=>{const b=e.target.closest('.vycta,.ftbgo,.ftbi,#me.go');if(b&&LANDF&&kid()){e.stopImmediatePropagation();e.preventDefault();landStart()}},true);
+/* every lesson, game list and talk list comes out a little different each time, fitted to the child's age */
+{const _v=vary;vary=function(items,first){const out=_v(items,first);try{if(!kid()||!Array.isArray(out))return out;const g=age(),have=new Set(items.filter(Array.isArray).map(x=>x[0]));
+  let pool=BANK.filter(x=>Array.isArray(x)&&x[0]&&!have.has(x[0])&&(g==0?nw(x[0])<=2&&!!emo(x[1]):g==1?nw(x[0])<=5:true));
+  pool=prefer(pool,z=>z[0]).slice(0,first?1:[2,3,4][g]);const arr=[...items.filter(Array.isArray),...pool];
+  pool.forEach(x=>{const fs=forms(x),it=shape(x,pick(fs),arr);out.splice(first?out.length:1+Math.floor(Math.random()*out.length),0,it)})}catch{}return out}}
+const shuffleKids=el=>{if(!el)return;[...el.children].map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).forEach(([,c])=>el.append(c))};
+{const _p=play;play=function(){const r=_p.apply(this,arguments);shuffleKids(view.querySelector('.gmc'));return r}}
+{const _s=scenes;scenes=function(){const r=_s.apply(this,arguments);shuffleKids(view.querySelector('.tkg'));return r}}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

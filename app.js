@@ -2886,6 +2886,25 @@ setTimeout(acInit,0);
  const soon=()=>{chk();[100,300,700,1200,1800,2600,4000].forEach(t=>setTimeout(chk,t))};chk();setInterval(chk,1500);new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:['data-sc','style']});new MutationObserver(soon).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-sc']});}
 /* ---------- e71: icons on the "Make things" cards ---------- */
 {const add=()=>{[['.mk0','wand-sparkles'],['.mk1','dices'],['.mk2','image']].forEach(([q,n])=>document.querySelectorAll('.pl .mk '+q).forEach(c=>{if(c.querySelector('.mki'))return;c.insertAdjacentHTML('afterbegin',`<span class="mki">${IK(n)}</span>`)}))};add();setTimeout(add,800);}
+/* ---------- e72: on phones, scene pictures never sit under the hero text ---------- */
+{let q=0;const PAD=8;
+ const hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+ const run=()=>{q=0;const sc=document.querySelector('#scene'),ph=innerWidth<=760,tx=[...(ph?document.querySelectorAll('.hx .ht>*:not(.row):not(#hq)'):[]),...document.querySelectorAll('.cta h2,.cta .go')],land=document.body.classList.contains('land');
+  const old=sc?sc.querySelectorAll('.hxh'):[];
+  if(!sc||!land){old.forEach(e=>e.classList.remove('hxh'));return}
+  const R=[...tx].map(e=>e.getBoundingClientRect()).filter(r=>r.height>0&&r.bottom>0&&r.top<innerHeight).map(r=>({left:r.left-PAD,right:r.right+PAD,top:r.top-PAD,bottom:r.bottom+PAD}));
+  const vw=innerWidth,vh=innerHeight,keep=new Set();
+  const walk=(e,d)=>{for(const c of e.children){const tg=c.tagName.toLowerCase();if(tg=='defs'||tg=='lineargradient'||tg=='radialgradient'||tg=='clippath'||tg=='mask'||tg=='filter')continue;
+    const r=c.getBoundingClientRect();if(!r.width&&!r.height)continue;
+    const big=r.height>vh*.7||(r.width>vw*.95&&(r.height>vh*.5||r.top>vh*.45));
+    if(big){if(d<4)walk(c,d+1);continue}
+    if(R.some(t=>hit(r,t)))keep.add(c)}};
+  walk(sc,0);
+  old.forEach(e=>{if(!keep.has(e))e.classList.remove('hxh')});keep.forEach(e=>e.classList.add('hxh'))};
+ const soon=()=>{if(!q)q=requestAnimationFrame(run)};
+ addEventListener('resize',soon);document.addEventListener('scroll',soon,true);
+ new MutationObserver(()=>{soon();[300,900,1800,3000].forEach(t=>setTimeout(soon,t))}).observe(document.body,{attributes:true,attributeFilter:['data-sc','class']});
+ setInterval(soon,2500);setTimeout(soon,200);}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

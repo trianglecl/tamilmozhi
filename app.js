@@ -2694,6 +2694,19 @@ new MutationObserver(()=>{if($('#land .vytp')||$('#land section.sheet .ages')||(
   b.onclick=()=>{const on=document.body.classList.toggle('mbig');try{localStorage.setItem('tm-mbig',on?'1':'0')}catch{}lab();SFX('tick')};
   const x=mt.querySelector('button:last-of-type');x?x.before(b):mt.append(b)};
  new MutationObserver(addBtn).observe(document.body,{childList:true,subtree:true});addBtn()}
+/* akka finishes her praise or "try again" before the next line starts; a real stop (new page, mic) still stops her */
+{let HG=0,inner=false,cur={prot:false,p:null};const _h=hush,_sp=speak;
+ const lead=t=>String(t||'').trim();
+ const isProt=(ta,en,o)=>['cheer','love','proud'].includes(o?.pose)||PRAISE.some(p=>lead(ta).startsWith(p[0]))||NOPE.some(p=>lead(ta).startsWith(p[0]));
+ hush=function(){if(!inner)HG++;return _h.apply(this,arguments)};
+ speak=function(ta,en,o){const gen=HG;
+  const start=()=>{if(gen!==HG)return Promise.resolve(false);const prot=isProt(ta,en,o);inner=true;let p;try{p=_sp(ta,en,o)}finally{inner=false}cur={prot,p};Promise.resolve(p).finally(()=>{if(cur.p===p)cur={prot:false,p:null}});return p};
+  if(cur.prot&&cur.p&&!o?.now)return Promise.race([cur.p,wait(9000)]).then(start);
+  return start()}}
+/* footer: ways to pay */
+{const PAY=['Visa','Mastercard','American Express','PayPal','Apple Pay','Google Pay','Bank transfer'];
+ const add=()=>{const f=$('#ft .f4');if(!f||$('#ftpay'))return;f.insertAdjacentHTML('beforebegin',`<div id="ftpay" class="ftpay"><span>${IK('shield-check')} ${T('We accept all major payments','எல்லா முக்கியக் கட்டண முறைகளும் ஏற்கப்படும்')}</span><ul>${PAY.map(p=>`<li>${p}</li>`).join('')}</ul></div>`)};
+ new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

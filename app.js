@@ -2878,6 +2878,14 @@ setTimeout(acInit,0);
  const go2=()=>{if(c.scrollHeight<=c.clientHeight+2)return;const L=[...c.querySelectorAll('.bb')].pop();let t=c.scrollHeight-c.clientHeight;if(L){const y=L.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-14;t=Math.min(t,y)}c.scrollTop=t};
  new MutationObserver(()=>requestAnimationFrame(go2)).observe(c,{childList:true,subtree:true});addEventListener('resize',go2);requestAnimationFrame(go2)};
  new MutationObserver(keep).observe(view,{childList:true});}
+/* ---------- e70: text colour follows the scene (light sky -> dark text) ---------- */
+{const hex=c=>{c=String(c).trim();let m=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);if(m){let h=m[1];if(h.length==3)h=h.split('').map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))}m=c.match(/rgba?\(([^)]+)\)/);return m?m[1].split(',').slice(0,3).map(Number):null};
+ const lum=a=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])};
+ let last='';const chk=()=>{const s=document.querySelector('#scene');if(!s)return;const cs=getComputedStyle(s),c=['--k1','--k2','--k3'].map(v=>hex(cs.getPropertyValue(v))).filter(Boolean);if(!c.length)return;
+  const L=(lum(c[0])*.45+lum(c[1]||c[0])*.4+lum(c[2]||c[1]||c[0])*.15),mode=L>.32?'skylt':'skydk';if(mode==last)return;last=mode;document.body.classList.toggle('skylt',mode=='skylt');document.body.classList.toggle('skydk',mode=='skydk')};
+ const soon=()=>{chk();[100,300,700,1200,1800,2600,4000].forEach(t=>setTimeout(chk,t))};chk();setInterval(chk,1500);new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:['data-sc','style']});new MutationObserver(soon).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-sc']});}
+/* ---------- e71: icons on the "Make things" cards ---------- */
+{const add=()=>{[['.mk0','wand-sparkles'],['.mk1','dices'],['.mk2','image']].forEach(([q,n])=>document.querySelectorAll('.pl .mk '+q).forEach(c=>{if(c.querySelector('.mki'))return;c.insertAdjacentHTML('afterbegin',`<span class="mki">${IK(n)}</span>`)}))};add();setTimeout(add,800);}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

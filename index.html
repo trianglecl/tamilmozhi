@@ -1437,8 +1437,51 @@ dialog.acd button:not(.go):not(.acey):not(.aclk):not([role=tab]):not(.acx):not(.
  .dock .mic{grid-row:2!important;width:50px!important;height:50px!important}
  .dock .sg button{padding:4px 10px!important}
 }
+
+/* e70: readable text on every scene */
+body.skylt .hx .ht h1,body.skylt .hx .ht h2{color:#2a0d47!important;-webkit-text-fill-color:#2a0d47;text-shadow:0 1px 0 #ffffffb0,0 0 22px #ffffffcc,0 0 2px #fff!important}
+body.skylt .hx .ht .ta,body.skylt .hx .ht h2 .ta,body.skylt .hx .ht>p:first-child{color:#9c1474!important;-webkit-text-fill-color:#9c1474;text-shadow:0 0 14px #ffffffd9,0 1px 0 #fff!important}
+body.skylt .hx .ht p,body.skylt .hx .ht small,body.skylt .hx .ht .sub{color:#3b2457!important;-webkit-text-fill-color:#3b2457;text-shadow:0 0 12px #ffffffe6,0 1px 0 #ffffffb3!important;font-weight:600}
+body.skydk .hx .ht h1,body.skydk .hx .ht h2{color:#fff8ee!important;-webkit-text-fill-color:#fff8ee;text-shadow:0 2px 6px #0007,0 0 24px #1a063366!important}
+body.skydk .hx .ht .ta{color:#ffd27a!important;-webkit-text-fill-color:#ffd27a;text-shadow:0 1px 4px #0009!important}
+body.skydk .hx .ht p,body.skydk .hx .ht small{color:#f3e9ff!important;-webkit-text-fill-color:#f3e9ff;text-shadow:0 1px 4px #0009!important}
+/* closing banner on the same scene */
+.cta h2{background:none!important;backdrop-filter:none!important;box-shadow:none!important;padding:0!important}
+body.skylt .cta h2{color:#2a0d47!important;-webkit-text-fill-color:#2a0d47;text-shadow:0 1px 0 #ffffffb0,0 0 22px #ffffffcc!important}
+body.skydk .cta h2{color:#fff8ee!important;-webkit-text-fill-color:#fff8ee;text-shadow:0 2px 6px #0008,0 0 24px #1a063366!important}
+.hx .ht h2,.hx .ht .ta,.hx .ht p,.hx .ht small,.cta h2{transition:color .6s ease,text-shadow .6s ease,-webkit-text-fill-color .6s ease}
+
+/* e71: card icons + hover motion on every button */
+.pl .mk>div{cursor:default}
+.pl .mk>div{align-content:end}
+.mki{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#ffffff2b;box-shadow:inset 0 0 0 1px #ffffff40,0 6px 14px #0002;margin-bottom:6px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.mki .ik{width:26px;height:26px;color:#fff}
+.pl .mk>div::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:#ffffff14;transition:transform .4s ease}
+@media (hover:hover) and (pointer:fine){
+ .pl .mk>div{transition:translate .22s ease,box-shadow .22s ease}
+ .pl .mk>div:hover{translate:0 -5px;box-shadow:0 16px 30px #0005}
+ .pl .mk>div:hover .mki{transform:rotate(-8deg) scale(1.12)}
+ .pl .mk>div:hover::after{transform:scale(1.25)}
+ /* every clickable thing lifts a little; uses translate so existing transforms stay */
+ :where(button,a[href],[role=button],[role=tab],summary,.ftbi,.vft nav button,#ft a,#ft button):not(:disabled){transition:translate .18s ease,box-shadow .18s ease,filter .18s ease,background-color .18s ease}
+ :where(button,a[href],[role=button],[role=tab],summary,.ftbi,#ft a,#ft button):not(:disabled):hover{translate:0 -2px;filter:brightness(1.06)}
+ :where(button,a[href],[role=button],[role=tab],summary,.ftbi):not(:disabled):active{translate:0 1px;filter:brightness(.97)}
+ :where(.acey,.acx,#lg,#lg *,.mic,.sg button,svg a){translate:none!important}
+ /* menu bar */
+ #nav button,#nav a{position:relative}
+ #nav button::after,#nav a::after{content:'';position:absolute;left:22%;right:22%;bottom:3px;height:3px;border-radius:3px;background:currentColor;opacity:0;transform:scaleX(.3);transition:transform .22s ease,opacity .22s ease}
+ #nav button:hover::after,#nav a:hover::after{opacity:.55;transform:scaleX(1)}
+ #nav button[aria-current]::after,#nav button.on::after{opacity:0}
+ #nav button:hover .ik,#nav button:hover svg{transform:translateY(-1px) rotate(-6deg) scale(1.12);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+ #nav button .ik,#nav button svg{transition:transform .25s ease}
+ #tools>button:hover,#brand:hover{translate:0 -2px}
+ #brand{transition:translate .18s ease;cursor:pointer}
+ #brand:hover svg{transform:rotate(-8deg) scale(1.08);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+ #brand svg{transition:transform .3s ease}
+}
+@media (prefers-reduced-motion:reduce){:where(button,a,[role=button],.pl .mk>div,.mki){transition:none!important;translate:none!important}}
 </style>
 <dialog id="dlg"></dialog>
 <script>const SCENERY=[["lagoon", "Lagoon morning", "கடற்கழி காலை", "#8ed8f5", "#fff0d6", "#f2c790", "🌤️"], ["sunset", "Golden sunset", "பொன் மாலை", "#ff9e7a", "#ffe9b0", "#d98a5f", "🌇"], ["night", "Moonlit night", "நிலா இரவு", "#141347", "#7a55a8", "#4a3f8a", "🌙"], ["rain", "Rainy day", "மழை நாள்", "#7fa9c4", "#d3e6ea", "#b8895f", "🌧️"], ["pongal", "Pongal festival", "பொங்கல் விழா", "#ffcf7a", "#fff6da", "#e59a62", "🎊"], ["paddy", "Paddy field", "வயல்வெளி", "#8ed8f5", "#fff0d6", "#7fb552", "🌾"], ["beach", "Sunny beach", "கடற்கரை", "#6fd0f5", "#fdf6e2", "#ffe3ae", "🏖️"], ["garden", "Flower garden", "பூந்தோட்டம்", "#a7e3f7", "#f6fbd8", "#9ed477", "🌷"], ["class", "Classroom", "வகுப்பறை", "#8ed8f5", "#fff0d6", "#f2c790", "🏫"], ["dusk", "Purple evening", "அந்தி மாலை", "#3a1a7a", "#ff9ec4", "#6b3f9e", "🛕"], ["space", "Space trip", "விண்வெளி", "#120f3d", "#5a3a94", "#4a3f8a", "🚀"], ["temple", "Temple at dawn", "கோயில் விடியல்", "#ff9e7a", "#ffe9b0", "#d98a5f", "🛕"], ["tfest", "Temple festival", "கோயில் திருவிழா", "#ffcf7a", "#fff6da", "#e59a62", "🪔"], ["kite", "Kite day", "பட்டம் விடும் நாள்", "#8ed8f5", "#fff0d6", "#7fb552", "🪁"], ["fire", "Firefly night", "மின்மினி இரவு", "#141347", "#2f2a78", "#35508a", "✨"], ["starsea", "Starry sea", "விண்மீன் கடல்", "#120f3d", "#5a3a94", "#3a5cab", "🌊"], ["mtemple", "Moonlit temple", "நிலவில் கோயில்", "#141347", "#7a55a8", "#4a3f8a", "🌕"]];
-try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;if(t)document.documentElement.dataset.theme=t}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798044259"></script><script src="icons.js?v=1798044259"></script><script src="content.js?v=1798044259"></script><script src="world.js?v=1798044259"></script><script src="songs.js?v=1798044259"></script><script src="vary.js?v=1798044259"></script><script src="voice.js?v=1798044259"></script><script src="app.js?v=1798044259"></script>
+try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;if(t)document.documentElement.dataset.theme=t}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798045249"></script><script src="icons.js?v=1798045249"></script><script src="content.js?v=1798045249"></script><script src="world.js?v=1798045249"></script><script src="songs.js?v=1798045249"></script><script src="vary.js?v=1798045249"></script><script src="voice.js?v=1798045249"></script><script src="app.js?v=1798045249"></script>
 <noscript><h1>Tamilmozhi தமிழ்மொழி</h1><p>Tamilmozhi akka is a friendly Tamil teacher for children aged 3 to 12. Learn spoken Tamil with lessons, songs, cinematic stories, games, a 50 level exam and your own cartoon studio. No reading needed.</p></noscript></body></html>

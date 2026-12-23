@@ -1203,6 +1203,26 @@ body.akhang #girl>g:not(#body){display:none!important}
 .bilsw em{font-style:normal;font-size:12px;background:#ffd23f;color:#3a2400;border-radius:99px;padding:2px 8px;margin-left:4px}
 .prc .bil{display:block;font-size:13px;color:light-dark(#7a6470,#b9a9cc);margin-top:2px}
 .vypok [hidden],#mkdel[hidden]{display:none!important}
+/* two colours section by section */
+#land section.alta{background:light-dark(#ffffff,#16112f)!important;color:light-dark(#2b1220,#fff0e2)!important}
+#land section.altb{background:light-dark(#fdeef4,#2c1237)!important;color:light-dark(#2b1220,#fff0e2)!important}
+#land section.teal.alta p,#land section.teal.altb p{color:light-dark(#5a4452,#e6d3df)!important}
+/* features banner */
+.ftb{background:linear-gradient(120deg,#b0125a 0%,#7a1f8f 55%,#3b2a9e 100%);color:#fff;padding:56px 0;position:relative;overflow:hidden}
+.ftb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 12% 20%,#ffffff26 0 120px,transparent 121px),radial-gradient(circle at 92% 85%,#ffd23f33 0 160px,transparent 161px);pointer-events:none}
+.ftbin{position:relative;width:min(1160px,calc(100% - 32px));margin:auto;display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:34px;align-items:center}
+.ftbk{display:inline-block;background:#ffd23f;color:#3a1a00;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
+.ftbh h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:14px 0 10px;color:#fff}
+.ftbh p{margin:0 0 20px;color:#ffe3ef;line-height:1.5}
+.ftbgo{background:#ffd23f!important;color:#3a1a00!important;border:0!important}
+.ftbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ftbi{display:grid!important;justify-items:start;gap:4px;text-align:left;padding:14px!important;min-height:0!important;border-radius:18px!important;background:#ffffff1f!important;border:1px solid #ffffff33!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(4px);animation:ftbin .5s var(--d) both;transition:transform .2s,background .2s}
+.ftbi:hover{transform:translateY(-3px);background:#ffffff33!important}
+.ftbi span{width:40px;height:40px;border-radius:12px;background:#fff;color:#b0125a;display:grid;place-items:center}.ftbi span .ik{width:22px;height:22px}
+.ftbi b{font-size:15px;line-height:1.2}.ftbi small{font-size:12px;color:#ffd9e8;line-height:1.2}
+@keyframes ftbin{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:820px){.ftbin{grid-template-columns:1fr}.ftbg{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.ftbi{animation:none}}
 </style>
 <dialog id="dlg"></dialog>
 <script>const SCENERY=[["lagoon", "Lagoon morning", "கடற்கழி காலை", "#8ed8f5", "#fff0d6", "#f2c790", "🌤️"], ["sunset", "Golden sunset", "பொன் மாலை", "#ff9e7a", "#ffe9b0", "#d98a5f", "🌇"], ["night", "Moonlit night", "நிலா இரவு", "#141347", "#7a55a8", "#4a3f8a", "🌙"], ["rain", "Rainy day", "மழை நாள்", "#7fa9c4", "#d3e6ea", "#b8895f", "🌧️"], ["pongal", "Pongal festival", "பொங்கல் விழா", "#ffcf7a", "#fff6da", "#e59a62", "🎊"], ["paddy", "Paddy field", "வயல்வெளி", "#8ed8f5", "#fff0d6", "#7fb552", "🌾"], ["beach", "Sunny beach", "கடற்கரை", "#6fd0f5", "#fdf6e2", "#ffe3ae", "🏖️"], ["garden", "Flower garden", "பூந்தோட்டம்", "#a7e3f7", "#f6fbd8", "#9ed477", "🌷"], ["class", "Classroom", "வகுப்பறை", "#8ed8f5", "#fff0d6", "#f2c790", "🏫"], ["dusk", "Purple evening", "அந்தி மாலை", "#3a1a7a", "#ff9ec4", "#6b3f9e", "🛕"], ["space", "Space trip", "விண்வெளி", "#120f3d", "#5a3a94", "#4a3f8a", "🚀"], ["temple", "Temple at dawn", "கோயில் விடியல்", "#ff9e7a", "#ffe9b0", "#d98a5f", "🛕"], ["tfest", "Temple festival", "கோயில் திருவிழா", "#ffcf7a", "#fff6da", "#e59a62", "🪔"], ["kite", "Kite day", "பட்டம் விடும் நாள்", "#8ed8f5", "#fff0d6", "#7fb552", "🪁"], ["fire", "Firefly night", "மின்மினி இரவு", "#141347", "#2f2a78", "#35508a", "✨"], ["starsea", "Starry sea", "விண்மீன் கடல்", "#120f3d", "#5a3a94", "#3a5cab", "🌊"], ["mtemple", "Moonlit temple", "நிலவில் கோயில்", "#141347", "#7a55a8", "#4a3f8a", "🌕"]];

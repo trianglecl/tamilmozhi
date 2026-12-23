@@ -105,7 +105,7 @@ async function judge(q,said){const loc=openLocal(q,said);const r=await ai(`${RUL
 // PREVIEW: shows the gift preview button to parents.
 const PREVIEW=true;
 // m = US dollars a month; chat and exam = how many a day
-const PLANS={free:{n:['Free','இலவசம்'],m:0,kids:1,chat:10,exam:1,make:1},premium:{n:['Premium','Premium'],m:7.99,y:4.99,kids:1,chat:Infinity,exam:Infinity,make:Infinity},family:{n:['Family','குடும்பம்'],m:9.99,kids:5,chat:Infinity,exam:Infinity,make:Infinity},school:{n:['School','பள்ளி'],m:null,kids:40,chat:Infinity,exam:Infinity,make:Infinity}};
+const PLANS={free:{n:['Free','இலவசம்'],m:0,kids:1,chat:10,exam:1,make:1},premium:{n:['Premium','Premium'],m:7.99,y:4.99,kids:1,chat:Infinity,exam:Infinity,make:Infinity},family:{n:['Family','குடும்பம்'],m:14.99,y:9.99,kids:5,chat:Infinity,exam:Infinity,make:Infinity},school:{n:['School','பள்ளி'],m:null,kids:40,chat:Infinity,exam:Infinity,make:Infinity}};
 
 const LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="Needs a plan" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>';
 const plan=()=>{const p=TPLAN();return PLANS[p]&&PLANS[p].on!==false?p:'free'},paid=()=>plan()!='free';
@@ -2671,12 +2671,12 @@ async function vyVideo(){if(!VY||$('#vyvx'))return;const o=$('#vys');if(!window.
  $('#vxno').textContent=T('Close','மூடு');$('#vxdl').hidden=false;$('#vxdl').onclick=dl;SFX('ok');addStars(3);await dl()}
 
 /* ---------- prices: yearly or monthly ---------- */
-let BILL='y';try{BILL=localStorage.getItem('tm-bill')||'y'}catch{}
+let BILL='y';
 function PRICEHTML(P){if(P.m==null)return`<strong style="font-size:25px">${T('Custom','தனி விலை')}</strong>`;if(!P.m)return`<strong>${TCUR()}0</strong>`;
  const y=BILL=='y'&&P.y,v=y?P.y:P.m;return`<strong>${TCUR()}${v}</strong> <small>${T('a month','மாதத்துக்கு')}</small><small class="bil">${y?T(`${TCUR()}${(P.y*12).toFixed(2)} billed once a year`,`ஆண்டுக்கு ஒருமுறை ${TCUR()}${(P.y*12).toFixed(2)}`):T('Billed every month','மாதந்தோறும் கட்டணம்')}</small>`}
 function PRICETXT(P){if(P.m==null)return T('Custom price','தனி விலை');const y=BILL=='y'&&P.y;return TCUR()+(y?P.y:P.m)+' '+T('a month','மாதத்துக்கு')+(y?' · '+T(`${TCUR()}${(P.y*12).toFixed(2)} a year`,`ஆண்டுக்கு ${TCUR()}${(P.y*12).toFixed(2)}`):'')}
 function BILLSW(){const p=PLANS.premium,save=p?.y&&p.m?Math.round((1-p.y/p.m)*100):0;return`<div class="bilsw" role="radiogroup" aria-label="${T('How to pay','கட்டண முறை')}"><button role="radio" data-bil="m" aria-checked="${BILL=='m'}">${T('Monthly','மாதாந்திரம்')}</button><button role="radio" data-bil="y" aria-checked="${BILL=='y'}">${T('Yearly','ஆண்டுக்கு')}${save>0?` <em>${T('Save','சேமிப்பு')} ${save}%</em>`:''}</button></div>`}
-function wireBill(){view.querySelectorAll('[data-bil]').forEach(b=>b.onclick=()=>{BILL=b.dataset.bil;try{localStorage.setItem('tm-bill',BILL)}catch{}SFX('tick');price()})}
+function wireBill(){view.querySelectorAll('[data-bil]').forEach(b=>b.onclick=()=>{BILL=b.dataset.bil;SFX('tick');price()})}
 /* landing: remove "Start from a topic" and "She grows with you", add a features banner, two colours section by section */
 const FTB=[['book-open','Lessons and letters','பாடங்களும் எழுத்துகளும்'],['message-circle','Talk with அக்கா','அக்காவுடன் பேசு'],['graduation-cap','50 level exam','50 நிலைத் தேர்வு'],['gamepad-2','Games and races','விளையாட்டுகள்'],['globe','Play with friends','நண்பர்களுடன் விளையாடு'],['music','Songs with a band','பாடல்கள்'],['film','8 cinematic stories','8 நீதிக் கதைகள்'],['clapperboard','Make a cartoon story','கார்ட்டூன் கதை செய்'],['download','Download your video','வீடியோ பதிவிறக்கம்'],['user-plus','Make a character','பாத்திரம் உருவாக்கு'],['palette','Colour and draw','வண்ணம், ஓவியம்'],['shirt','Dress, dance, makeup','உடை, நடனம், ஒப்பனை'],['wand-sparkles','Game maker','விளையாட்டு உருவாக்கு'],['image','Picture to Tamil','படத்திலிருந்து தமிழ்'],['flower-2','Kolam and culture','கோலமும் பண்பாடும்'],['trophy','Stars and Top 10','விண்மீன்கள், Top 10']];
 function landFix(){const L=$('#land');if(!L)return;const vyl=L.querySelector('.vyl');
@@ -2731,6 +2731,153 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vycta,.ftbgo,.f
 const shuffleKids=el=>{if(!el)return;[...el.children].map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).forEach(([,c])=>el.append(c))};
 {const _p=play;play=function(){const r=_p.apply(this,arguments);shuffleKids(view.querySelector('.gmc'));return r}}
 {const _s=scenes;scenes=function(){const r=_s.apply(this,arguments);shuffleKids(view.querySelector('.tkg'));return r}}
+/* ---------- e67: student accounts (Supabase) ---------- */
+const AC_ON=/(^|\.)tamilmozhi\.app$/.test(location.hostname)||/[?&]acct=1/.test(location.search);
+const AC_URL='https://euuyvsdafwxbcizrjkvq.supabase.co',AC_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV1dXl2c2RhZnd4YmNpenJqa3ZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNTksImV4cCI6MjExMzYwNzE1OX0.FMjCSI8vwNIy4vUeR9_7EIYzog_sE5GdeCO1ZXmzF9w';
+const AC_KIDS='@kids.tamilmozhi.app',AC_GOOGLE=false,AC_ADMIN=['piyashkara1998@gmail.com','trianglecreativelab@gmail.com','info@trianglecreativelab.com'];
+let SB=null,ACU=null,ACP=null,acPushT=0,acLoaded=false;
+const acRem=()=>{try{return localStorage.getItem('tm-rem')!=='0'}catch{return true}};
+const acStore={getItem:k=>{try{return(acRem()?localStorage:sessionStorage).getItem(k)}catch{return null}},setItem:(k,v)=>{try{(acRem()?localStorage:sessionStorage).setItem(k,v)}catch{}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
+const acLib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+const acMail=u=>(u=String(u||'').trim().toLowerCase()).includes('@')?u:u+AC_KIDS;
+const acUname=u=>/^[a-z0-9_.]{3,20}$/.test(u);
+const acErr=e=>{const m=String(e?.message||e||'');return /Invalid login/i.test(m)?T('Wrong username/email or password.','பயனர்பெயர் அல்லது கடவுச்சொல் தவறு.'):/already registered|already exists|duplicate/i.test(m)?T('That username or email is already taken.','இந்தப் பெயர் ஏற்கனவே உள்ளது.'):/at least 6|short/i.test(m)?T('Password needs at least 6 characters.','கடவுச்சொல் குறைந்தது 6 எழுத்து.'):/bad code/i.test(m)?T('That class code was not found.','இந்த வகுப்புக் குறியீடு இல்லை.'):/rate|security purposes/i.test(m)?T('Too many tries. Please wait a minute.','சிறிது நேரம் கழித்து முயலவும்.'):/fetch|network/i.test(m)?T('No internet connection.','இணைய இணைப்பு இல்லை.'):m};
+const acSum=()=>{const ks=S.kids||[];return{stars:ks.reduce((a,k)=>a+(k.st||0),0),lessons:ks.reduce((a,k)=>a+Object.keys(k.done||{}).length,0)}};
+const acName=()=>ACP?.display_name||ACU?.email?.replace(AC_KIDS,'')||'';
+const acRole=r=>({kid:T('Student','மாணவர்'),teacher:T('Teacher','ஆசிரியர்'),parent:T('Parent','பெற்றோர்')})[r]||r;
+const AGES=[[0,'3–5'],[1,'6–8'],[2,'9–12']];
+
+function acBtn(){let b=$('#acct');if(!AC_ON)return;if(!b){b=document.createElement('button');b.id='acct';$('#tools').insertBefore(b,$('#me'));b.onclick=()=>ACU?acMine():acDlg('in')}
+ b.innerHTML=ACU?`<i>${esc((acName()[0]||'?').toUpperCase())}</i><span>${esc(acName())}</span>`:`<b>${IK('user')}</b><span>${T('Log in','உள்நுழை')}</span>`;b.classList.toggle('on',!!ACU);b.setAttribute('aria-label',ACU?T('My account','என் கணக்கு'):T('Log in or sign up','உள்நுழை'))}
+
+async function acInit(){if(!AC_ON)return;acBtn();try{await acLib()}catch{return}
+ SB=supabase.createClient(AC_URL,AC_KEY,{auth:{storage:acStore,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ SB.auth.onAuthStateChange((ev,s)=>{const was=ACU?.id;ACU=s?.user||null;if(ev=='PASSWORD_RECOVERY'){setTimeout(()=>acDlg('newpw'),300);return}if(ACU&&ACU.id!=was)acLogin();if(!ACU){ACP=null;acLoaded=false;acBtn()}});
+ const{data}=await SB.auth.getSession();ACU=data.session?.user||null;if(ACU)acLogin();else acBtn()}
+
+async function acLogin(){const{data:p}=await SB.from('profiles').select('*').eq('id',ACU.id).maybeSingle();ACP=p;
+ if(!p){const m=ACU.user_metadata||{};const row={id:ACU.id,display_name:m.display_name||m.full_name||ACU.email.split('@')[0],role:m.role||'kid',age_group:m.age_group??1,username:ACU.email.endsWith(AC_KIDS)?ACU.email.replace(AC_KIDS,''):null,parent_email:m.parent_email||null};const r=await SB.from('profiles').insert(row).select().maybeSingle();ACP=r.data||row}
+ acBtn();await acPull()}
+
+async function acPull(){const{data:g}=await SB.from('progress').select('data,updated_at').eq('user_id',ACU.id).maybeSingle();const cloud=g?.data;
+ if(cloud&&Array.isArray(cloud.kids)&&cloud.kids.length){const ui=S.ui,en=S.en,sc=S.sc;S={...S,...cloud,ui,en,sc};try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+ else if(!(S.kids||[]).length&&ACP?.role=='kid'){acLoaded=true;acBtn();try{head()}catch{}return}
+ acLoaded=true;acPush(true);try{head();if(typeof tab!='undefined'&&tab&&tab!='home')go(tab);else if(!LANDF)go('home')}catch{}}
+
+async function acPush(now){if(!SB||!ACU||!acLoaded)return;clearTimeout(acPushT);const run=async()=>{const sm=acSum();await SB.from('progress').upsert({user_id:ACU.id,data:S,stars:sm.stars,lessons:sm.lessons,updated_at:new Date().toISOString()}).then(()=>{},()=>{})};now?run():acPushT=setTimeout(run,2500)}
+{const pc=pushCloud;pushCloud=function(){pc();acPush()}}
+window.addEventListener('pagehide',()=>{if(acLoaded)acPush(true)});
+
+function acShell(h){dlg.className='acd';dlg.innerHTML=`<div class="stack2">${h}<p class="acm" role="status" aria-live="polite"></p></div><button class="acx" type="button" aria-label="${T('Close','மூடவும்')}">${IK('x')}</button>`;dlg.querySelector('.acx').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal()}
+const acMsg=(t,ok)=>{const m=dlg.querySelector('.acm');if(m){m.textContent=t;m.classList.toggle('ok',!!ok)}};
+const acBusy=(f,on)=>{const b=f.querySelector('button[type=submit]');if(b){b.disabled=on;b.classList.toggle('busy',on)}};
+const acTabs=w=>`<div class="actb" role="tablist">${[['in',T('Log in','உள்நுழை')],['up',T('Sign up','பதிவு செய்')]].map(([k,l])=>`<button type="button" role="tab" data-at="${k}" aria-selected="${w==k}">${l}</button>`).join('')}</div>`;
+const acG=()=>AC_GOOGLE?`<button type="button" class="acgg" id="acgg"><b>G</b>${T('Continue with Google','Google மூலம் தொடர்க')}</button><div class="acor"><span>${T('or','அல்லது')}</span></div>`:'';
+
+function acDlg(w,pre){if(!SB){acShell(`<h2>${T('Accounts','கணக்குகள்')}</h2><p>${T('Accounts work on tamilmozhi.app with internet.','கணக்குகள் tamilmozhi.app-இல் இணையத்துடன் இயங்கும்.')}</p>`);return}
+ if(w=='in'){acShell(`<h2>${T('Welcome back!','மீண்டும் வருக!')}</h2>${acTabs('in')}${acG()}<form id="acf" class="acform">
+  <label>${T('Username or email','பயனர்பெயர் அல்லது மின்னஞ்சல்')}<input id="acu" autocomplete="username" autocapitalize="off" spellcheck="false" required value="${esc(pre||'')}"></label>
+  <label>${T('Password','கடவுச்சொல்')}<span class="acpw"><input id="acp" type="password" autocomplete="current-password" required><button type="button" class="acey" aria-label="${T('Show password','காட்டு')}">${IK('eye')}</button></span></label>
+  <label class="acck"><input type="checkbox" id="acr" ${acRem()?'checked':''}> ${T('Remember me on this device','இந்தக் கருவியில் நினைவில் வை')}</label>
+  <button class="go" type="submit">${T('Log in','உள்நுழை')}</button>
+  <button type="button" class="aclk" id="acfg">${T('Forgot password?','கடவுச்சொல் மறந்ததா?')}</button></form>
+  <p class="acsm">${T('No account? You can keep playing without one. Progress stays on this device.','கணக்கு இல்லாமலும் விளையாடலாம்.')}</p>`);
+  $('#acfg').onclick=()=>acDlg('forgot',$('#acu').value);
+  $('#acf').onsubmit=async e=>{e.preventDefault();const f=e.target;try{localStorage.setItem('tm-rem',$('#acr').checked?'1':'0')}catch{}acBusy(f,true);acMsg('');const{error}=await SB.auth.signInWithPassword({email:acMail($('#acu').value),password:$('#acp').value});acBusy(f,false);if(error)return acMsg(acErr(error));acMsg(T('Logged in!','உள்நுழைந்தீர்கள்!'),true);SFX?.('ok');setTimeout(()=>dlg.close(),600)}}
+ else if(w=='up'){acShell(`<h2>${T('Make an account','கணக்கு உருவாக்கு')}</h2>${acTabs('up')}<div class="acwho" role="radiogroup">${[['kid',T('Student','மாணவர்'),'🧒'],['parent',T('Parent','பெற்றோர்'),'👪'],['teacher',T('Teacher','ஆசிரியர்'),'🏫']].map(([k,l,e],i)=>`<label><input type="radio" name="acwho" value="${k}" ${i?'':'checked'}><span>${e}</span>${l}</label>`).join('')}</div>${acG()}
+  <form id="acf" class="acform">
+  <label>${T('Name','பெயர்')}<input id="acn" autocomplete="name" maxlength="40" required></label>
+  <label><span id="acul">${T('Username (or email)','பயனர்பெயர் (அல்லது மின்னஞ்சல்)')}</span><input id="acu" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+  <small id="acuh" class="acsm">${T('Username: 3–20 letters, numbers, _ or . — no email needed.','பயனர்பெயர்: 3–20 எழுத்துகள்.')}</small>
+  <label>${T('Password','கடவுச்சொல்')}<span class="acpw"><input id="acp" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="acey" aria-label="${T('Show password','காட்டு')}">${IK('eye')}</button></span></label>
+  <div class="ackid"><label>${T('Age group','வயது')}<select id="aca">${AGES.map(([v,l])=>`<option value="${v}" ${v==1?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label>${T('Parent email (optional)','பெற்றோர் மின்னஞ்சல் (விருப்பம்)')}<input id="acpe" type="email" autocomplete="off"></label></div>
+  <label class="acck"><input type="checkbox" id="acok" required> ${T('A parent or teacher said yes to this account','பெற்றோர் அல்லது ஆசிரியர் அனுமதித்தார்')}</label>
+  <button class="go" type="submit">${T('Create account','கணக்கு உருவாக்கு')}</button></form>`);
+  const who=()=>dlg.querySelector('[name=acwho]:checked').value,sync=()=>{const k=who()=='kid';dlg.querySelector('.ackid').hidden=!k;$('#acul').textContent=k?T('Username (or email)','பயனர்பெயர் (அல்லது மின்னஞ்சல்)'):T('Email','மின்னஞ்சல்');$('#acuh').hidden=!k;$('#acu').type=k?'text':'email';dlg.querySelector('#acok').closest('label').hidden=!k;$('#acok').required=k};
+  dlg.querySelectorAll('[name=acwho]').forEach(r=>r.onchange=sync);sync();
+  $('#acf').onsubmit=async e=>{e.preventDefault();const f=e.target,r=who(),u=$('#acu').value.trim().toLowerCase();
+   if(!u.includes('@')&&(r!='kid'||!acUname(u)))return acMsg(r=='kid'?T('Username: 3–20 letters, numbers, _ or .','பயனர்பெயர் சரியில்லை.'):T('Please enter an email.','மின்னஞ்சல் தேவை.'));
+   acBusy(f,true);acMsg('');const meta={display_name:$('#acn').value.trim(),role:r,age_group:r=='kid'?+$('#aca').value:null,parent_email:r=='kid'?($('#acpe').value.trim()||null):null};
+   const{data,error}=await SB.auth.signUp({email:acMail(u),password:$('#acp').value,options:{data:meta,emailRedirectTo:location.origin}});acBusy(f,false);
+   if(error)return acMsg(acErr(error));if(!data.session)return acMsg(T('Check your email to finish signing up.','பதிவை முடிக்க மின்னஞ்சலைப் பாருங்கள்.'),true);
+   const k=kid();if(r=='kid'&&k&&!k.nm){k.nm=meta.display_name.slice(0,20);k.g=meta.age_group}
+   acMsg(T('Account made! Your progress is now saved online.','கணக்கு தயார்!'),true);SFX?.('ok');setTimeout(()=>{dlg.close();if(r!='kid')acDash()},900)}}
+ else if(w=='forgot'){acShell(`<h2>${T('Forgot password','கடவுச்சொல் மறந்தது')}</h2><form id="acf" class="acform">
+  <label>${T('Username or email','பயனர்பெயர் அல்லது மின்னஞ்சல்')}<input id="acu" autocapitalize="off" spellcheck="false" required value="${esc(pre||'')}"></label>
+  <button class="go" type="submit">${T('Send reset link','இணைப்பை அனுப்பு')}</button>
+  <button type="button" class="aclk" id="acbk">${T('Back to log in','உள்நுழைவுக்குத் திரும்பு')}</button></form>`);
+  $('#acbk').onclick=()=>acDlg('in');
+  $('#acf').onsubmit=async e=>{e.preventDefault();const u=$('#acu').value.trim().toLowerCase();
+   if(!u.includes('@'))return acMsg(T('Students with a username: ask your teacher or parent. They can set a new password from their Tamilmozhi dashboard.','உங்கள் ஆசிரியர் அல்லது பெற்றோரிடம் கேளுங்கள்; அவர்கள் புதிய கடவுச்சொல் அமைக்கலாம்.'),true);
+   acBusy(e.target,true);const{error}=await SB.auth.resetPasswordForEmail(u,{redirectTo:location.origin+'/'});acBusy(e.target,false);
+   acMsg(error?acErr(error):T('If that email has an account, a reset link is on its way.','அந்த மின்னஞ்சலுக்கு இணைப்பு அனுப்பப்பட்டது.'),!error)}}
+ else if(w=='newpw'||w=='chpw'){acShell(`<h2>${T('Set a new password','புதிய கடவுச்சொல்')}</h2><form id="acf" class="acform">
+  <label>${T('New password','புதிய கடவுச்சொல்')}<span class="acpw"><input id="acp" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="acey" aria-label="${T('Show password','காட்டு')}">${IK('eye')}</button></span></label>
+  <button class="go" type="submit">${T('Save password','சேமி')}</button></form>`);
+  $('#acf').onsubmit=async e=>{e.preventDefault();acBusy(e.target,true);const{error}=await SB.auth.updateUser({password:$('#acp').value});acBusy(e.target,false);acMsg(error?acErr(error):T('Password changed.','கடவுச்சொல் மாற்றப்பட்டது.'),!error);if(!error)setTimeout(()=>dlg.close(),900)}}
+ dlg.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>acDlg(b.dataset.at));
+ dlg.querySelectorAll('.acey').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;i.type=i.type=='password'?'text':'password'});
+ const gg=$('#acgg');if(gg)gg.onclick=()=>SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
+ setTimeout(()=>dlg.querySelector('input:not([type=radio]):not([type=checkbox])')?.focus(),50)}
+
+function acMine(){const p=ACP||{},sm=acSum(),adm=AC_ADMIN.includes(ACU.email);
+ acShell(`<div class="acme"><i>${esc((acName()[0]||'?').toUpperCase())}</i><div><h2>${esc(acName())}</h2><small>${acRole(p.role)} · ${esc(p.username||ACU.email)}</small></div></div>
+ ${p.role=='kid'?`<div class="acst"><span>${STAR}<b>${sm.stars}</b>${T('stars','நட்சத்திரங்கள்')}</span><span>📘<b>${sm.lessons}</b>${T('lessons','பாடங்கள்')}</span><span>☁️<b>${T('Saved','சேமிக்கப்பட்டது')}</b>${T('online','இணையத்தில்')}</span></div>`:''}
+ <div class="acgrid">
+ ${p.role!='kid'?`<button type="button" class="go" id="acdb">${T(p.role=='teacher'?'My classes':'My children',p.role=='teacher'?'என் வகுப்புகள்':'என் பிள்ளைகள்')}</button>`:`<form id="acj" class="acrow"><input id="acjc" placeholder="${T('Class code','வகுப்புக் குறியீடு')}" maxlength="8" autocapitalize="characters" aria-label="${T('Class code','வகுப்புக் குறியீடு')}"><button type="submit">${T('Join class','வகுப்பில் சேர்')}</button></form>`}
+ ${adm?`<button type="button" id="acad">${T('Admin: all users','நிர்வாகம்')}</button>`:''}
+ <button type="button" id="acnm">${T('Change name','பெயரை மாற்று')}</button>
+ <button type="button" id="accp">${T('Change password','கடவுச்சொல்லை மாற்று')}</button>
+ <button type="button" id="aclo">${T('Log out','வெளியேறு')}</button>
+ <button type="button" id="acdel" class="acdng">${T('Delete account','கணக்கை நீக்கு')}</button></div>`);
+ $('#acdb')&&($('#acdb').onclick=()=>acDash());$('#acad')&&($('#acad').onclick=acAdmin);
+ $('#acj')&&($('#acj').onsubmit=async e=>{e.preventDefault();const{data,error}=await SB.rpc('join_class',{p_code:$('#acjc').value});acMsg(error?acErr(error):T('You joined ','சேர்ந்தீர்கள்: ')+data,!error)});
+ $('#accp').onclick=()=>acDlg('chpw');
+ $('#acnm').onclick=async()=>{const n=prompt(T('Your name','உங்கள் பெயர்'),acName());if(!n?.trim())return;const{error}=await SB.from('profiles').update({display_name:n.trim().slice(0,40)}).eq('id',ACU.id);if(!error){ACP.display_name=n.trim().slice(0,40);acBtn();acMine()}else acMsg(acErr(error))};
+ $('#aclo').onclick=async()=>{await acPush(true);await SB.auth.signOut();ACU=ACP=null;acLoaded=false;acBtn();dlg.close()};
+ $('#acdel').onclick=()=>{acShell(`<h2>${T('Delete account?','கணக்கை நீக்கவா?')}</h2><p>${T('This removes the account and its online progress for good. Progress on this device stays.','இது கணக்கையும் இணையத் தரவையும் நிரந்தரமாக நீக்கும்.')}</p><form id="acf" class="acform"><label>${T('Type DELETE to confirm','உறுதிப்படுத்த DELETE என தட்டச்சு செய்க')}<input id="acdc" autocomplete="off"></label><button class="go acdng" type="submit">${T('Delete for good','நிரந்தரமாக நீக்கு')}</button></form>`);
+  $('#acf').onsubmit=async e=>{e.preventDefault();if($('#acdc').value.trim().toUpperCase()!='DELETE')return acMsg(T('Please type DELETE.','DELETE என தட்டச்சு செய்க.'));const{error}=await SB.rpc('delete_me');if(error)return acMsg(acErr(error));acLoaded=false;await SB.auth.signOut();ACU=ACP=null;acBtn();acMsg(T('Account deleted.','கணக்கு நீக்கப்பட்டது.'),true);setTimeout(()=>dlg.close(),900)}}}
+
+/* teacher / parent dashboard */
+async function acDash(){const tch=ACP?.role=='teacher';acShell(`<h2>${tch?T('My classes','என் வகுப்புகள்'):T('My children','என் பிள்ளைகள்')}</h2><div id="acdw" class="acdw">${T('Loading…','ஏற்றுகிறது…')}</div>`);dlg.classList.add('wide');
+ const W=$('#acdw');let cls=[],kids=[];
+ if(tch){const r=await SB.from('classes').select('id,name,code,class_members(student_id)').eq('teacher_id',ACU.id).order('created_at');cls=r.data||[]}
+ const ids=[...new Set(cls.flatMap(c=>c.class_members.map(m=>m.student_id)))];
+ const pr=await SB.from('profiles').select('id,display_name,username,age_group,guardian_id').neq('id',ACU.id);kids=(pr.data||[]).filter(k=>ids.includes(k.id)||k.guardian_id==ACU.id);
+ const pg=kids.length?(await SB.from('progress').select('user_id,stars,lessons,updated_at').in('user_id',kids.map(k=>k.id))).data||[]:[];const G=Object.fromEntries(pg.map(x=>[x.user_id,x]));
+ const ago=t=>{if(!t)return T('never','இல்லை');const d=Math.floor((Date.now()-new Date(t))/864e5);return d<1?T('today','இன்று'):d==1?T('yesterday','நேற்று'):d+T(' days ago',' நாள் முன்')};
+ const row=k=>{const g=G[k.id]||{};return`<tr><td><b>${esc(k.display_name)}</b><small>${esc(k.username||'')}</small></td><td>${AGES[k.age_group??1]?.[1]||''}</td><td>${g.stars||0}</td><td>${g.lessons||0}</td><td>${ago(g.updated_at)}</td><td><button type="button" data-rp="${k.id}" data-nm="${esc(k.display_name)}">${T('New password','புதிய கடவுச்சொல்')}</button></td></tr>`};
+ const table=L=>L.length?`<div class="actbl"><table><thead><tr><th>${T('Student','மாணவர்')}</th><th>${T('Age','வயது')}</th><th>⭐</th><th>📘</th><th>${T('Last seen','கடைசியாக')}</th><th></th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:`<p class="acsm">${T('No students yet.','இன்னும் மாணவர் இல்லை.')}</p>`;
+ const addForm=cid=>`<details class="acadd"><summary>${T('+ Add a student','+ மாணவரைச் சேர்')}</summary><form class="acform" data-add="${cid||''}"><div class="ac2"><label>${T('Name','பெயர்')}<input name="n" required maxlength="40"></label><label>${T('Username','பயனர்பெயர்')}<input name="u" required autocapitalize="off" spellcheck="false" pattern="[a-z0-9_.]{3,20}"></label></div><div class="ac2"><label>${T('Password','கடவுச்சொல்')}<input name="p" required minlength="6" autocomplete="new-password"></label><label>${T('Age group','வயது')}<select name="a">${AGES.map(([v,l])=>`<option value="${v}" ${v==1?'selected':''}>${l}</option>`).join('')}</select></label></div><button class="go" type="submit">${T('Create student login','மாணவர் கணக்கு உருவாக்கு')}</button></form></details>`;
+ let h='';
+ if(tch){h+=cls.map(c=>{const L=kids.filter(k=>c.class_members.some(m=>m.student_id==k.id));return`<section class="accls"><header><h3>${esc(c.name)}</h3><span class="accode" title="${T('Students type this code to join','மாணவர் இந்தக் குறியீட்டைப் பயன்படுத்துவர்')}">${T('Class code','குறியீடு')} <b>${esc(c.code)}</b></span><button type="button" data-csv="${c.id}">${T('Download report','அறிக்கை')}</button></header>${table(L)}${addForm(c.id)}</section>`}).join('');
+  h+=`<form id="acnc" class="acrow"><input id="acncn" placeholder="${T('New class name, e.g. Grade 2 A','புதிய வகுப்பின் பெயர்')}" maxlength="40" required aria-label="${T('New class name','புதிய வகுப்பு')}"><button type="submit">${T('Create class','வகுப்பு உருவாக்கு')}</button></form>`}
+ else h+=table(kids)+addForm('');
+ W.innerHTML=h;
+ const nc=$('#acnc');nc&&(nc.onsubmit=async e=>{e.preventDefault();const{error}=await SB.from('classes').insert({teacher_id:ACU.id,name:$('#acncn').value.trim()});error?acMsg(acErr(error)):acDash()});
+ W.querySelectorAll('[data-rp]').forEach(b=>b.onclick=async()=>{const p=prompt(T('New password for ','புதிய கடவுச்சொல்: ')+b.dataset.nm+T(' (at least 6 characters)',' (குறைந்தது 6)'));if(!p)return;const{error}=await SB.rpc('reset_student_password',{p_student:b.dataset.rp,p_pw:p});acMsg(error?acErr(error):T('Password changed. Tell the student their new password.','கடவுச்சொல் மாற்றப்பட்டது.'),!error)});
+ W.querySelectorAll('[data-csv]').forEach(b=>b.onclick=()=>{const c=cls.find(x=>x.id==b.dataset.csv),L=kids.filter(k=>c.class_members.some(m=>m.student_id==k.id));const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[['Name','Username','Age group','Stars','Lessons','Last seen'],...L.map(k=>{const g=G[k.id]||{};return[k.display_name,k.username,AGES[k.age_group??1]?.[1],g.stars||0,g.lessons||0,g.updated_at?.slice(0,10)||'']})].map(r=>r.map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=c.name.replace(/[^\w\- ]+/g,'')+' report.csv';a.click()});
+ W.querySelectorAll('[data-add]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const u=f.u.value.trim().toLowerCase();if(!acUname(u))return acMsg(T('Username: 3–20 letters, numbers, _ or .','பயனர்பெயர் சரியில்லை.'));acBusy(f,true);acMsg('');
+  const tmp=supabase.createClient(AC_URL,AC_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'tm-tmp'}});
+  const meta={display_name:f.n.value.trim(),role:'kid',age_group:+f.a.value};const{data,error}=await tmp.auth.signUp({email:acMail(u),password:f.p.value,options:{data:meta}});
+  if(error||!data.session){acBusy(f,false);return acMsg(acErr(error||'Could not create'))}
+  await tmp.from('profiles').insert({id:data.user.id,display_name:meta.display_name,role:'kid',age_group:meta.age_group,username:u});await tmp.rpc('set_guardian',{p_guardian:ACU.id});
+  if(f.dataset.add){const c=cls.find(x=>x.id==f.dataset.add);if(c)await tmp.rpc('join_class',{p_code:c.code})}await tmp.auth.signOut();acBusy(f,false);
+  await acDash();acMsg(T('Student login made: ','மாணவர் கணக்கு: ')+u+T(' — give them this username and password.',' — பயனர்பெயரையும் கடவுச்சொல்லையும் கொடுங்கள்.'),true)})}
+
+async function acAdmin(){acShell(`<h2>${T('Admin','நிர்வாகம்')}</h2><div id="acdw" class="acdw">…</div>`);dlg.classList.add('wide');const{data,error}=await SB.rpc('admin_overview');const W=$('#acdw');if(error){W.textContent=acErr(error);return}
+ const U=data.users||[],c=r=>U.filter(u=>u.role==r).length;
+ W.innerHTML=`<div class="acst"><span><b>${U.length}</b>${T('accounts','கணக்குகள்')}</span><span><b>${c('kid')}</b>${T('students','மாணவர்')}</span><span><b>${c('teacher')}</b>${T('teachers','ஆசிரியர்')}</span><span><b>${c('parent')}</b>${T('parents','பெற்றோர்')}</span><span><b>${U.filter(u=>u.plan!='free').length}</b>${T('paid','கட்டணம்')}</span></div>
+ <h3>${T('Schools and classes','பள்ளிகள்')}</h3><div class="actbl"><table><thead><tr><th>${T('Class','வகுப்பு')}</th><th>${T('Teacher','ஆசிரியர்')}</th><th>${T('Code','குறியீடு')}</th><th>${T('Students','மாணவர்')}</th></tr></thead><tbody>${(data.schools||[]).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.teacher)}</td><td>${esc(s.code)}</td><td>${s.students}</td></tr>`).join('')||`<tr><td colspan="4">—</td></tr>`}</tbody></table></div>
+ <h3>${T('Users','பயனர்கள்')}</h3><div class="actbl"><table><thead><tr><th>${T('Name','பெயர்')}</th><th>${T('Role','பங்கு')}</th><th>${T('Plan','திட்டம்')}</th><th>⭐</th><th>${T('Joined','சேர்ந்தது')}</th></tr></thead><tbody>${U.map(u=>`<tr><td><b>${esc(u.display_name)}</b><small>${esc(u.username||'')}</small></td><td>${acRole(u.role)}</td><td>${esc(u.plan)}</td><td>${u.stars||0}</td><td>${String(u.created_at).slice(0,10)}</td></tr>`).join('')}</tbody></table></div>`}
+
+setTimeout(acInit,0);
+/* ---------- e68: keep the newest question in view on phones ---------- */
+{const keep=()=>{const c=document.querySelector('#view>.chat');if(!c||c.dataset.k)return;c.dataset.k=1;
+ const go2=()=>{if(c.scrollHeight<=c.clientHeight+2)return;const L=[...c.querySelectorAll('.bb')].pop();let t=c.scrollHeight-c.clientHeight;if(L){const y=L.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-14;t=Math.min(t,y)}c.scrollTop=t};
+ new MutationObserver(()=>requestAnimationFrame(go2)).observe(c,{childList:true,subtree:true});addEventListener('resize',go2);requestAnimationFrame(go2)};
+ new MutationObserver(keep).observe(view,{childList:true});}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

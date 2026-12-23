@@ -3127,6 +3127,14 @@ for(const k of['play','bubble','parade'])TUNES[k].tk=tk77(TUNES[k].m);
   if(e==0||e==4)kick77(c,o,t,.32);if(e==2||e==6)snare77(c,o,t,.18);if(bar%4==3&&e>=4)snare77(c,o,t+st/2,.1);hat77(c,o,t,.03)}}}
 BGMS.splice(1,0,['play','🎠','Playground','விளையாட்டுத் திடல்','Happy marimba, ukulele and claps'],['bubble','🫧','Bubble pop','நீர்க்குமிழி','Soft music box with bubbly bells'],['parade','🥁','Little parade','குட்டி ஊர்வலம்','A marching tune with drums']);
 try{if(!S.bgm77){S.bgm77=1;if(!S.bgm||S.bgm=='raga')S.bgm='play';save()}}catch{}
+/* e78: any Tamil line without a recorded clip gets akka's real voice from the server (made once, then cached) */
+const TTS78='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/tts',TK78='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV1dXl2c2RhZnd4YmNpenJqa3ZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNTksImV4cCI6MjExMzYwNzE1OX0.FMjCSI8vwNIy4vUeR9_7EIYzog_sE5GdeCO1ZXmzF9w';
+let TC78={};try{TC78=JSON.parse(localStorage.getItem('tm-tts')||'{}')}catch{}
+let TOFF78=0;const TW78={};
+function ttsURL(ta){const t=String(ta).trim().replace(/\s+/g,' ');if(TC78[t])return Promise.resolve(TC78[t]);if(TOFF78>Date.now())return Promise.resolve(null);if(TW78[t])return TW78[t];
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);
+ return TW78[t]=fetch(TTS78,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:TK78,Authorization:'Bearer '+TK78},body:JSON.stringify({text:t})}).then(r=>r.ok?r.json():(r.status>=500&&(TOFF78=Date.now()+300000),null)).then(j=>{if(j&&j.url){TC78[t]=j.url;const k=Object.keys(TC78);if(k.length>400)delete TC78[k[0]];try{localStorage.setItem('tm-tts',JSON.stringify(TC78))}catch{}return j.url}return null}).catch(()=>null).finally(()=>{clearTimeout(tm);delete TW78[t]})}
+{const _sp78=speak;speak=async function(ta,en,o){if(typeof ta=='string'){const t=ta.trim();if(t&&!CLIP[ta]&&t.length<=220&&/[\u0B80-\u0BFF]/.test(t)&&!/[A-Za-z]/.test(t)&&!(o&&o.noServer)){const my=run,u=await ttsURL(t);if(my!=run)return;if(u)CLIP[ta]=u}}return _sp78.apply(this,arguments)}}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

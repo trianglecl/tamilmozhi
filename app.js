@@ -1105,7 +1105,7 @@ function profile(edit){const e=edit?kid():null,d=e?{...e}:{a:Math.floor(Math.ran
  const draw=()=>{dlg.className='';dlg.innerHTML=`<form><h2>${e?T('Change me','மாற்றவும்'):T('Who is learning?','யார் கற்கிறார்?')}</h2><div class="en">Pick a picture, and type a first name if you like.</div><div class="avs">${AVS.map((a,i)=>`<button type="button" data-v="${i}" aria-pressed="${i==d.v}">${pic(i)}${a[T(1,0)]}</button>`).join('')}</div><div class="row"><span class="big" style="font-size:28px">${nameOf(d)}</span><button type="button" id="mx">${T('Another name','வேறு பெயர்')}</button></div>
  <label>${T('First name (optional)','முதல் பெயர் (விரும்பினால்)')}<input type="text" id="nmI" maxlength="14" autocomplete="off" value="${esc(d.nm||'')}"><small>${T('தமிழ்மொழி அக்கா calls you by this name. Others see it only if a parent allows it.','பெற்றோர் அனுமதித்தால் மட்டுமே மற்றவர்கள் காண்பார்கள்.')}</small></label><label>${T('App language','செயலி மொழி')}<select id="pl"><option value="en">English</option><option value="ta" ${S.ui=='ta'?'selected':''}>தமிழ்</option></select></label><label>${T('Country','நாடு')}<select id="pc">${LANDS.map((x,i)=>`<option value="${i}" ${i==d.c?'selected':''}>${x.split(' · ')[T(1,0)]}</option>`).join('')}</select></label><label>${T('Age','வயது')}<select id="pg">${['3 – 5','6 – 8','9 – 12'].map((x,i)=>`<option value="${i}" ${i==d.g?'selected':''}>${x}</option>`).join('')}</select></label><label>${T('Tamil spoken at home','வீட்டில் பேசும் தமிழ்')}<select id="pd">${[T('Not sure, or another','வேறு, அல்லது தெரியாது'),T('Sri Lankan Tamil','இலங்கைத் தமிழ்'),T('Indian Tamil','இந்தியத் தமிழ்')].map((x,i)=>`<option value="${i}" ${i==d.d?'selected':''}>${x}</option>`).join('')}</select></label><div class="row"><button class="go">${T('Let\'s go','சரி, போகலாம்!')}</button><button type="button" id="px">${T('Later','பிறகு')}</button></div></form>`;
  const keep=()=>{d.nm=okName($('#nmI').value);d.c=+$('#pc').value;d.g=+$('#pg').value;d.d=+$('#pd').value};dlg.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{keep();d.v=+b.dataset.v;draw()});$('#mx').onclick=()=>{keep();d.a=(d.a+1)%8;d.n=1+Math.floor(Math.random()*99);draw()};$('#px').onclick=()=>dlg.close();$('#pl').onchange=x=>{keep();S.ui=x.target.value;save();draw()};
- dlg.querySelector('form').onsubmit=x=>{x.preventDefault();keep();if(e)S.kids[S.cur]=d;else{S.kids.push(d);S.cur=S.kids.length-1}save();dlg.close();go('home');speak('வணக்கம்! நான் தமிழ்மொழி அக்கா. வாருங்கள், தமிழில் பேசலாம்!',"Hello! I'm தமிழ்மொழி அக்கா. Come, let's speak Tamil!",{pose:'hi'})}};draw();if(!dlg.open)dlg.showModal()}
+ dlg.querySelector('form').onsubmit=x=>{x.preventDefault();keep();if(e)S.kids[S.cur]=d;else{S.kids.push(d);S.cur=S.kids.length-1}save();dlg.close();go('home');speak('வணக்கம்! நான் தமிழ்மொழி அக்கா. வாங்க, தமிழ்ல பேசலாம்!',"Hello! I'm தமிழ்மொழி அக்கா. Come, let's speak Tamil!",{pose:'hi'})}};draw();if(!dlg.open)dlg.showModal()}
 function who(){dlg.className='';dlg.innerHTML=`<div class="stack2"><h2>${T('Who is talking?','யார் பேசுகிறார்?')}</h2><div class="ls">${S.kids.map((k,i)=>`<button data-k="${i}">${pic(k.v)}<span>${nameOf(k)}</span><span>${wallet(k)}</span></button>`).join('')}</div><div class="row"><button id="k1">${T('Change me','மாற்றவும்')}</button><button id="k2">${T('Add a child','புது நண்பர்')}</button><button id="k3">${T('Close','மூடவும்')}</button></div></div>`;dlg.showModal();dlg.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.k;save();dlg.close();go('home')});$('#k1').onclick=()=>profile(true);$('#k2').onclick=()=>S.kids.length<PLANS[plan()].kids?profile():(dlg.close(),gate(T(`This plan has room for ${PLANS[plan()].kids} child${PLANS[plan()].kids>1?'ren':''}.`,'இந்தத் திட்டத்தில் இடம் இல்லை.')));$('#k3').onclick=()=>dlg.close()}
 $('#me').onclick=()=>kid()?me():profile();
 $('#set').onclick=()=>adult(()=>kid()?dashboard():parents());
@@ -2946,6 +2946,187 @@ trace=function(list){run++;const own=Array.isArray(list),my=run,L=own?list:'அ�
  next()};
 /* e76: let short (letter) clips breathe */
 {const _sp76=speak;speak=async function(ta,en,o){const r=await _sp76.apply(this,arguments);const t=typeof ta=='string'?ta.trim():'';if(t&&!/\s/.test(t)&&[...t].length<=3)await new Promise(z=>setTimeout(z,450));return r}}
+/* e77: a different line and sound for every makeup, dress, scene and move; happy kids music */
+const L77={
+sc:{auto:['ஒவ்வொரு தடவையும் புது இடத்துக்குப் போவோம்!','A new place every time!'],
+lagoon:['கடற்கழியில காலைச் சூரியன் எவ்வளவு அழகு!','Morning sun on the lagoon, so pretty!'],
+sunset:['பொன் மாலை! வானமே தங்கமா மின்னுது!','Golden evening! The sky shines like gold!'],
+night:['நிலா இரவு! நட்சத்திரங்களை எண்ணலாமா?','Moonlit night! Shall we count the stars?'],
+rain:['மழை வருது! டப் டப் டப்னு சத்தம் கேட்குதா?','Rain is coming! Can you hear tap tap tap?'],
+pongal:['பொங்கல் விழா! பொங்கலோ பொங்கல்!','Pongal festival! Pongalo Pongal!'],
+paddy:['பச்சைப் பசேல்னு வயல்வெளி! காத்து சூப்பரா இருக்கு!','Green paddy fields! What a lovely breeze!'],
+beach:['கடற்கரைக்கு வந்துட்டோம்! அலைகள் ஓடி வருது!','We are at the beach! The waves come running!'],
+garden:['பூந்தோட்டம்! எத்தனை கலர் பூக்கள் பாருங்க!','A flower garden! Look at all the colours!'],
+class:['வகுப்பறைக்கு வந்துட்டோம். பாடம் படிக்கலாமா?','We are in class. Shall we learn?'],
+dusk:['அந்தி மாலை. வானம் ஆரஞ்சும் ஊதாவுமா இருக்கு!','Dusk. The sky is orange and purple!'],
+space:['விண்வெளிக்கே பறந்து வந்துட்டோம்! டாட்டா பூமி!','We flew into space! Bye bye Earth!'],
+temple:['கோயில் விடியல். மணி ஓசை கேட்குதா?','Dawn at the temple. Can you hear the bells?'],
+tfest:['கோயில் திருவிழா! மேளம் தாளம் எல்லாம் இருக்கு!','Temple festival! Drums and music everywhere!'],
+kite:['பட்டம் விடும் நாள்! உயர உயரப் பறக்குது!','Kite day! It flies higher and higher!'],
+fire:['மின்மினிப் பூச்சிகள் மினுமினுன்னு மின்னுது!','The fireflies twinkle and glow!'],
+starsea:['விண்மீன் கடல்! தண்ணியிலயும் நட்சத்திரம்!','A sea of stars! Stars in the water too!'],
+mtemple:['நிலவுக்குப் பக்கத்துல ஒரு கோயில்! அதிசயமா இருக்கு!','A temple by the moon! How magical!']},
+mu:[['இயல்பான அலங்காரம். சிம்பிளா அழகா இருக்கேனா?','Everyday look. Simple and pretty?'],
+['பொங்கல் அலங்காரம்! கரும்பு மாதிரி இனிப்பா இருக்கேன்!','Pongal look! Sweet like sugarcane!'],
+['நடன மேடைக்கு ரெடி! ஆடலாமா?','Ready for the stage! Shall we dance?'],
+['பார்ட்டி டைம்! மினுமினுக்கும் நட்சத்திரம் பாருங்க!','Party time! Look at my sparkly star!'],
+['மயில் மாதிரி நீலமும் பச்சையுமா இருக்கேன்!','Blue and green like a peacock!'],
+['நான் ஒரு பூச்சிறுமி! கன்னத்துல ஒரு பூ!','I am a flower girl! A flower on my cheek!'],
+['கோயில் திருநாளுக்குப் போகலாம். பொட்டு வச்சுட்டேன்!','Off to the temple festival. Pottu is on!'],
+['வண்ணத்துப்பூச்சி மாதிரி பறக்கலாமா?','Shall we fly like a butterfly?'],
+['மியாவ்! நான் ஒரு குட்டிப் பூனை!','Meow! I am a little kitten!'],
+['நிலவு மாதிரி ஜொலிக்கிறேன்!','I glow like the moon!'],
+['கடல் நீலம்! அலை மாதிரி அழகா இருக்கா?','Ocean blue! Pretty like the waves?'],
+['மாம்பழக் கலர்! மஞ்சளா இனிப்பா இருக்கேன்!','Mango colours! Yellow and sweet!'],
+['கல்யாணப் பெண் மாதிரி இருக்கேனா?','Do I look like a bride?'],
+['நான் ஒரு சூப்பர் ஸ்டார்!','I am a superstar!'],
+['காட்டு ராணி வந்துட்டேன்!','The jungle queen is here!'],
+['வானவில்லோட எல்லா கலரும் என் முகத்துல!','All the rainbow colours on my face!']],
+dr:[['மயில் தாவணி! தோகை விரிச்ச மாதிரி இருக்கா?','Peacock half saree! Like open feathers?'],
+['பாவாடை சட்டை போட்டு சுத்தி சுத்தி ஆடலாம்!','In my pavadai I can twirl and twirl!'],
+['பொங்கல் தாவணி! பண்டிகைக்கு ரெடி!','Pongal half saree! Ready for the festival!'],
+['பார்ட்டி ஃப்ராக்! சுத்தினா குடை மாதிரி விரியுது!','Party frock! It opens like an umbrella!'],
+['பரதநாட்டிய உடை! தை தை தை!','Bharatanatyam costume! Thai thai thai!'],
+['பள்ளிச் சீருடை. பள்ளிக்குப் போகலாமா?','School uniform. Shall we go to school?'],
+['பட்டுப் புடவை எவ்வளவு மினுமினுப்பா இருக்கு!','How shiny the silk saree is!'],
+['நிலாத் தாவணி! இரவு வானம் மாதிரி இருக்கு!','Night sky half saree! Like the night!'],
+['தாமரைப் பூ மாதிரி பிங்க் பாவாடை!','A pink pavadai like a lotus!'],
+['தங்கப் புடவை! ராணி மாதிரி ஜொலிக்கிறேன்!','Golden saree! I shine like a queen!'],
+['இலை மாதிரி பச்சைத் தாவணி!','A half saree green as a leaf!'],
+['நீல நடன உடை! ஆடத் தோணுது!','Blue dance costume! I want to dance!'],
+['மாம்பழ ஃப்ராக்! யம்மி யம்மி!','Mango frock! Yummy yummy!'],
+['கடல் நீலப் பாவாடை! அலை அலையா ஆடுது!','Sea blue pavadai! It sways like waves!'],
+['அரச மயில் புடவை! நான் ஒரு இளவரசி!','Royal peacock saree! I am a princess!'],
+['மல்லிகை வாசனை வருதா? நான் மல்லிகை இளவரசி!','Smell the jasmine? I am the jasmine princess!'],
+['அந்தி வானம் மாதிரி ஆரஞ்சுப் பாவாடை!','An orange pavadai like the evening sky!'],
+['நட்சத்திரம் மாதிரி மின்னுற நடன உடை!','A dance costume that twinkles like stars!'],
+['பிங்க் சுடிதார்! ஓடி விளையாட சூப்பர்!','Pink churidar! Great for running and playing!'],
+['மஞ்சள் சுடிதார்! சூரியன் மாதிரி பிரகாசமா!','Yellow churidar! Bright like the sun!'],
+['மயில் சுடிதார்! நீலம் எனக்குப் பிடிக்கும்!','Peacock churidar! I love blue!'],
+['இளவரசி உடை! ராஜா வீட்டுக்குப் போகலாமா?','Princess gown! Shall we go to the palace?'],
+['வானவில் உடை! ஏழு கலரும் இருக்கு!','Rainbow gown! All seven colours!'],
+['கட்டம் கட்டமா செட்டிநாட்டுப் பாவாடை!','A checked Chettinad pavadai!'],
+['காஞ்சிப் பட்டு! பாட்டி கட்டுற மாதிரி!','Kanchipuram silk! Just like Paati wears!'],
+['பூப் பூவா பூத் தாவணி!','A half saree full of flowers!'],
+['புள்ளிப் புள்ளி ஃப்ராக்! எத்தனை புள்ளின்னு எண்ணலாமா?','Dotty frock! Shall we count the dots?'],
+['கோலம் போட்ட மாதிரி கோலப் புடவை!','A saree that looks like a kolam!'],
+['கோடு கோடா கோட்டுப் பாவாடை!','A stripy pavadai!'],
+['மார்கழிப் பனி மாதிரி வெள்ளைப் புடவை!','A white saree like Margazhi mist!'],
+['கிராமிய நடனம் ஆடலாமா? கும்மி அடிக்கலாம்!','Shall we do a folk dance? Let us clap kummi!'],
+['ரோசாப்பூ மாதிரி சிவப்புத் தாவணி!','A half saree red like a rose!'],
+['நட்சத்திர ஃப்ராக்! டுவிங்கிள் டுவிங்கிள்!','Star frock! Twinkle twinkle!'],
+['கரும்புப் பாவாடை! இனிப்பா இருக்கு!','Sugarcane pavadai! So sweet!']],
+k:{lip:[['உதட்டுக்கு புது கலர்! சிரிச்சுக் காட்டவா?','New lip colour! Shall I smile?'],['இந்த உதட்டுச் சாயம் சூப்பர்!','This lip colour is super!'],['லிப்ஸ்டிக் போட்டாச்சு!','Lipstick on!']],
+sh:[['கண் இமைக்கு கலர் போட்டாச்சு! கண்ணை மூடித் திறக்கவா?','Eye shadow on! Shall I blink?'],['இமை ஜொலிக்குது பாருங்க!','Look, my eyelids sparkle!'],['கண்ணுக்கு மேல வானவில்!','A rainbow above my eyes!']],
+bl:[['கன்னம் சிவந்துடுச்சு!','My cheeks turned rosy!'],['குண்டு கன்னம் ரோசாப்பூ மாதிரி!','Chubby cheeks like roses!']],
+kj:[['கண்மை போட்டா கண் பெருசா தெரியுது!','With kajal my eyes look big!'],['கண்மை சரியா இருக்கா?','Is my kajal right?']],
+pc:[['புதுப் பொட்டு கலர்!','A new pottu colour!'],['பொட்டு கலர் மாத்திட்டேன்!','I changed my pottu colour!']],
+po:[['பொட்டு வடிவம் மாறிடுச்சு!','My pottu has a new shape!'],['இந்தப் பொட்டு எப்படி?','How is this pottu?']],
+ha:{mar:['மருதாணி போட்டாச்சு! சிவப்பா வருமா?','Maruthani on! Will it turn red?'],nail:['நகப்பூச்சு போட்டாச்சு!','Nail colour on!'],'':['கை சுத்தமா இருக்கு!','Clean hands!']},
+nl:[['நகம் மினுமினுக்குது!','My nails are shiny!'],['புது நகப்பூச்சு கலர்!','A new nail colour!']],
+fs:[['கன்னத்துல ஒரு ஸ்டிக்கர்!','A sticker on my cheek!'],['இந்த ஸ்டிக்கர் க்யூட்டா இருக்கா?','Is this sticker cute?']],
+st:[['ஸ்டிக்கர் கலர் மாத்திட்டேன்!','I changed the sticker colour!']],
+sk:[['எல்லா நிறமும் அழகுதான்!','Every skin colour is beautiful!'],['இந்த நிறமும் அழகா இருக்கு!','This colour is lovely too!']],
+hr:{braid:['ஒத்தைப் பின்னல்!','One plait!'],two:['ரெட்டைச் சடை! குதிச்சா ஆடுது!','Two plaits! They bounce when I jump!'],bun:['கொண்டை போட்டாச்சு!','A neat bun!'],open:['முடியை விரிச்சு விட்டேன்!','Hair open and free!']},
+hc:[['முடிக்கு புது கலர்!','New hair colour!'],['இந்த முடி கலர் எப்படி?','How is this hair colour?']],
+ey:[['கண்ணு கலர் மாறிடுச்சு!','My eye colour changed!'],['என் கண்ணைப் பாருங்க!','Look at my eyes!']],
+ac:{jas:['மல்லிகைப் பூ! வாசனையா இருக்கு!','Jasmine! It smells lovely!'],rose:['ரோசாப்பூ வச்சுட்டேன்!','I put on roses!'],rib:['ரிப்பன் கட்டிட்டேன்!','Ribbons tied!'],crown:['கிரீடம்! நான் ராணி!','A crown! I am a queen!'],flo:['பூக் கிரீடம்!','A flower crown!'],fea:['மயிலிறகு! கூச்சமா இருக்கு!','A peacock feather! It tickles!'],bowr:['பெரிய ரிப்பன்!','A big bow!'],none:['முடியில ஒண்ணும் இல்ல.','Nothing in my hair.'],'':['உடைக்கு ஏத்த அலங்காரம்!','Matching my dress!']},
+gl:{'1':['கண்ணாடி போட்டா படிப்பாளி மாதிரி இருக்கேனா?','Do I look clever in glasses?'],'0':['கண்ணாடி கழட்டிட்டேன்!','Glasses off!']}},
+any:[['சூப்பர்! இன்னும் மாத்தலாமா?','Super! Shall we change more?'],['வாவ், புதுசா இருக்கு!','Wow, something new!'],['இது எனக்குப் பிடிச்சிருக்கு!','I like this!'],['அழகா இருக்கு, நன்றி!','So pretty, thank you!']],
+mr:[['ஆச்சரிய அலங்காரம்! எப்படி இருக்கு?','A surprise look! How is it?'],['கண்ணை மூடுங்க... இப்போ பாருங்க!','Close your eyes... now look!']],
+mc:[['எல்லாத்தையும் துடைச்சிட்டேன்!','All wiped clean!']]};
+/* bag: never the same line twice in a row */
+const BAG77={};function pick77(key,a){if(!a||!a.length)return null;if(a.length==1)return a[0];let b=BAG77[key];if(!b||!b.length){b=BAG77[key]=shuf([...a]);if(b[0]==BAG77[key+'_l'])b.push(b.shift())}const x=b.shift();BAG77[key+'_l']=x;return x}
+/* sounds */
+function S77(k,i=0){if(S.sfx===0)return;const c=audio0();if(!c)return;const o=SND.sfx,t=c.currentTime+.01,R=523.25,P=n=>R*2**(n/12),pent=[0,2,4,7,9,12,14,16,19,21];
+ const nz=(a,b,d,v,ty='bandpass')=>{const n=c.createBufferSource();n.buffer=noiseBuf(c);const f=c.createBiquadFilter();f.type=ty;f.Q.value=1.4;f.frequency.setValueAtTime(a,t);f.frequency.exponentialRampToValueAtTime(b,t+d);const g=IN.env(c,t,d*.3,d*.8,v);n.connect(f).connect(g);IN.send(g,o,.2);n.start(t);n.stop(t+d+.3)};
+ const sw=(a,b,d,v,ty='sine',at=0)=>{const s=t+at,g=IN.env(c,s,.005,d,v),x=IN.osc(c,ty,a,s,d+.05);x.frequency.exponentialRampToValueAtTime(b,s+d*.8);x.connect(g);IN.send(g,o,.15)};
+ const F={
+ sparkle:()=>{const r=i%5;for(let j=0;j<6;j++)bell(c,o,t+j*.055,P(pent[(j+r)%10])*2,.05)},
+ kiss:()=>{sw(900,300,.12,.22);bell(c,o,t+.1,P(12+pent[i%5]),.04)},
+ shimmer:()=>{for(let j=0;j<5;j++)bell(c,o,t+j*.035,P(19+pent[(j*2+i)%6]),.035);nz(4000,9000,.4,.03,'highpass')},
+ puff:()=>{nz(1800,500,.3,.09,'lowpass');sw(330,220,.2,.08)},
+ swish:()=>{nz(1500,6000,.22,.1)},
+ boop:()=>{sw(P(pent[i%6]),P(pent[i%6])*1.5,.12,.2)},
+ brush:()=>{nz(800,3000,.5,.07);nz(3000,900,.45,.05)},
+ drip:()=>{sw(1400,500,.1,.18);sw(1800,700,.08,.1,'sine',.12)},
+ boing:()=>{const g=IN.env(c,t,.005,.45,.2),x=IN.osc(c,'sine',220,t,.5);x.frequency.setValueAtTime(220,t);x.frequency.exponentialRampToValueAtTime(660,t+.08);x.frequency.exponentialRampToValueAtTime(330,t+.18);x.frequency.exponentialRampToValueAtTime(440,t+.3);x.connect(g);IN.send(g,o,.1)},
+ chime:()=>{xylo(c,o,t,P(pent[i%8]),.4,.16);xylo(c,o,t+.09,P(pent[(i+2)%8]),.4,.12)},
+ twirl:()=>{nz(400,4000,.45,.07);[0,4,7,12].forEach((n,j)=>xylo(c,o,t+.08+j*.07,P(n+(i%3)*2),.4,.13))},
+ flower:()=>{[0,4,7].forEach((n,j)=>xylo(c,o,t+j*.05,P(n+12),.5,.1));bell(c,o,t+.2,P(24),.03)},
+ clink:()=>{bell(c,o,t,P(24),.06);bell(c,o,t+.07,P(28),.05)},
+ wave:()=>{nz(300,900,1.2,.09,'lowpass');nz(900,250,1.4,.06,'lowpass')},
+ warm:()=>{[0,4,7,11].forEach((n,j)=>xylo(c,o,t+j*.12,P(n-12),.9,.1))},
+ twinkle:()=>{for(let j=0;j<7;j++)bell(c,o,t+j*.09+Math.random()*.03,P(19+pent[Math.floor(Math.random()*6)]),.035)},
+ rain:()=>{for(let j=0;j<10;j++)sw(1800+Math.random()*1600,600,.05,.07,'sine',j*.07+Math.random()*.04);nz(2000,1500,.9,.03,'highpass')},
+ drums:()=>{['thom','tha','dhi','thom','nam','tha'].forEach((d,j)=>drum(c,o,t+j*.11,d,.32))},
+ birds:()=>{for(let j=0;j<4;j++){sw(2400,3600,.07,.09,'sine',j*.13);sw(3400,2600,.06,.07,'sine',j*.13+.07)}},
+ school:()=>{for(let j=0;j<4;j++)bell(c,o,t+j*.16,P(16-j%2*3),.08)},
+ tbell:()=>{bell(c,o,t,P(-5),.14);bell(c,o,t+.6,P(-5),.08)},
+ space:()=>{sw(200,1600,.9,.1,'triangle');for(let j=0;j<4;j++)bell(c,o,t+.4+j*.1,P(24+pent[j]),.03)},
+ wind:()=>{nz(500,1400,1,.07);nz(1400,600,1,.05)},
+ giggle:()=>{for(let j=0;j<5;j++)sw(P(12+j*2),P(16+j*2),.06,.12,'triangle',j*.08)},
+ clap:()=>{for(let j=0;j<3;j++)drum(c,o,t+j*.16,'clap',.35)},
+ whoosh:()=>{nz(300,4000,.45,.12)},
+ down:()=>{sw(700,180,.35,.16,'triangle')},
+ heart:()=>{sw(P(4),P(4)*1.02,.12,.2);sw(P(7),P(7)*1.02,.18,.2,'sine',.16)},
+ hmm:()=>{sw(P(-5),P(-3),.5,.1,'triangle')},
+ ping:()=>{bell(c,o,t,P(19),.08)},
+ fanfare:()=>{[0,4,7,12].forEach((n,j)=>xylo(c,o,t+j*.09,P(n),j==3?.8:.2,.16))},
+ sleep:()=>{[12,9,7,4,0].forEach((n,j)=>xylo(c,o,t+j*.18,P(n),.5,.08))},
+ shy:()=>{xylo(c,o,t,P(9),.4,.09);xylo(c,o,t+.14,P(7),.5,.07)},
+ flutter:()=>{for(let j=0;j<8;j++)nz(1200+j*200,2500,.05,.05);sw(800,1800,.5,.06,'triangle')}};
+ (F[k]||F.chime)()}
+const SCS={auto:'sparkle',lagoon:'wave',beach:'wave',starsea:'twinkle',sunset:'warm',dusk:'warm',night:'twinkle',fire:'twinkle',mtemple:'twinkle',rain:'rain',pongal:'drums',tfest:'drums',paddy:'birds',garden:'birds',kite:'wind',class:'school',temple:'tbell',space:'space'};
+const KS={lip:'kiss',sh:'shimmer',bl:'puff',kj:'swish',pc:'boop',po:'boop',ha:'brush',nl:'drip',fs:'boing',st:'boing',sk:'chime',hc:'chime',ey:'chime',hr:'twirl',ac:'flower',gl:'clink'};
+const MVS={bow:'tbell',wave:'swish',laugh:'giggle',jump:'boing',spin:'whoosh',clap:'clap',love:'heart',think:'hmm',hear:'ping',proud:'fanfare',drum:'drums',cheer:'sparkle',squat:'down',sleep:'sleep',shy:'shy',fly:'flutter'};
+let H77=null,PD77=null;
+window.addEventListener('pointerdown',e=>{PD77={el:e.target.closest('#view [data-mu],#view [data-sc],#view [data-d],#view .ch[data-k],#view [data-m],#view #mr,#view #mc'),t:performance.now()}},true);
+{const _sfx=SFX;SFX=function(k){if(PD77&&PD77.el&&performance.now()-PD77.t<400&&['tick','tap','nav','ok'].includes(k))return;return _sfx.apply(this,arguments)}}
+{const _tone=tone;tone=function(kind){if(H77&&!H77.td&&performance.now()-H77.t<600&&kind=='ok'&&!G1){H77.td=1;if(H77.s)S77(H77.s,H77.i);return}return _tone.apply(this,arguments)}}
+{const _sp=speak;speak=function(ta,en,o){if(H77&&performance.now()-H77.t<600&&H77.line&&['அலங்காரம் அழகா இருக்கா?','அழகான இடம்!','எப்படி இருக்கு? அழகா?'].includes(ta)){const l=H77.line;H77.line=null;return _sp.call(this,l[0],l[1],o)}return _sp.apply(this,arguments)}}
+document.addEventListener('click',e=>{const b=e.target.closest('#view [data-mu],#view [data-sc],#view [data-d],#view .ch[data-k],#view [data-m],#view #mr,#view #mc');if(!b)return;const now=performance.now();
+ if(b.matches('[data-mu]')){const i=+b.dataset.mu;H77={s:'sparkle',i,t:now,line:L77.mu[i]||pick77('any',L77.any)};return}
+ if(b.matches('[data-sc]')){const k=b.dataset.sc;S77(SCS[k]||'sparkle');H77={s:null,t:now,line:L77.sc[k]||pick77('any',L77.any)};return}
+ if(b.matches('[data-d]')){const i=+b.dataset.d;S77('twirl',i);H77={s:null,t:now,line:L77.dr[i]||pick77('any',L77.any)};return}
+ if(b.matches('[data-m]')){S77(MVS[b.dataset.m]||'chime');return}
+ if(b.id=='mr'||b.id=='mc'){H77={s:b.id=='mr'?'sparkle':'swish',i:Math.random()*5|0,t:now};const l=pick77(b.id,L77[b.id]);setTimeout(()=>speak(l[0],l[1],{pose:'proud'}),90);return}
+ const k=b.dataset.k,v=b.dataset.v??'',P=L77.k[k];H77={s:KS[k]||'chime',i:[...b.parentNode.children].indexOf(b),t:now};
+ const l=!P?pick77('any',L77.any):Array.isArray(P)?pick77(k,P):(P[v]||pick77('any',L77.any));if(l)setTimeout(()=>speak(l[0],l[1],{pose:pick(['proud','love','spin','cheer'])}),90)},true);
+/* happy kids music: marimba, glockenspiel, ukulele, bass and soft drums */
+Object.assign(NT,{b3:-1,f4:5,b4:11,f5:17,g5:19});Object.assign(CHR,{D:2,E:4});
+function uke77(c,o,t,f,v){[0,4,7,12].forEach((n,j)=>{const s=t+j*.014,g=IN.env(c,s,.004,.32,v),x=IN.osc(c,'triangle',f*2**(n/12),s,.36),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;x.connect(lp).connect(g);IN.send(g,o,.12)})}
+function ukeMin(c,o,t,f,v){[0,3,7,12].forEach((n,j)=>{const s=t+j*.014,g=IN.env(c,s,.004,.32,v),x=IN.osc(c,'triangle',f*2**(n/12),s,.36),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;x.connect(lp).connect(g);IN.send(g,o,.12)})}
+function bass77(c,o,t,f,d,v){const g=IN.env(c,t,.006,Math.min(d,.35),v);IN.osc(c,'sine',f,t,.4).connect(g);const h=IN.env(c,t,.004,.08,v*.4);IN.osc(c,'triangle',f*2,t,.1).connect(h);h.connect(g);IN.send(g,o,0)}
+function kick77(c,o,t,v){const g=IN.env(c,t,.002,.16,v),x=IN.osc(c,'sine',150,t,.2);x.frequency.exponentialRampToValueAtTime(48,t+.12);x.connect(g);IN.send(g,o,0)}
+function hat77(c,o,t,v,d=.04){const n=c.createBufferSource();n.buffer=noiseBuf(c);const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const g=IN.env(c,t,.002,d,v);n.connect(f).connect(g);IN.send(g,o,.05);n.start(t);n.stop(t+d+.05)}
+function snare77(c,o,t,v){const n=c.createBufferSource();n.buffer=noiseBuf(c);const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;const g=IN.env(c,t,.002,.12,v);n.connect(f).connect(g);IN.send(g,o,.12);n.start(t);n.stop(t+.2);const h=IN.env(c,t,.002,.06,v*.6);IN.osc(c,'triangle',190,t,.08).connect(h);IN.send(h,o,0)}
+const tk77=m=>m.replace(/\|/g,' ').trim().split(/\s+/);
+Object.assign(TUNES,{
+ play:{kid:'play',bpm:112,root:261.63,ch:'CFCGCFGCAAFGACGC',m:`e4 g4 c5 - g4 - e4 - | f4 a4 c5 - a4 - f4 - | g4 - g4 a4 g4 - e4 - | d4 - - - . . . . |
+ e4 g4 c5 - g4 - e4 - | f4 a4 c5 - d5 - c5 - | b4 - g4 - a4 - b4 - | c5 - - - . . . . |
+ a4 a4 g4 - e4 - g4 - | a4 a4 g4 - c5 - - - | f4 f4 e4 - d4 - e4 - | g4 - - - . . . . |
+ a4 a4 g4 - e4 - g4 - | c5 - d5 - e5 - d5 - | c5 - a4 - g4 - d4 - | c4 - - - . . . .`},
+ bubble:{kid:'bubble',bpm:96,root:349.23,ch:'CCGGCFGCACFGCFGC',m:`g4 - e4 - c4 - e4 - | g4 - a4 - g4 - - - | f4 - d4 - b3 - d4 - | f4 - e4 - d4 - - - |
+ g4 - e4 - c4 - e4 - | g4 - c5 - a4 - - - | g4 - e4 - d4 - e4 - | c4 - - - . . . . |
+ a4 - c5 - a4 - g4 - | e4 - g4 - e4 - - - | f4 - a4 - g4 - f4 - | e4 - d4 - - - . . |
+ g4 - e4 - c4 - e4 - | g4 - c5 - a4 - - - | g4 - e4 - d4 - b3 - | c4 - - - . . . .`},
+ parade:{kid:'parade',bpm:120,root:392,ch:'CFFCCCGCCGCGAFGC',m:`c4 - c4 e4 g4 - g4 - | a4 - a4 g4 e4 - - - | f4 - f4 a4 g4 - e4 - | d4 - e4 d4 c4 - - - |
+ c4 - c4 e4 g4 - g4 - | c5 - b4 a4 g4 - - - | a4 - g4 f4 e4 - d4 - | c4 - - - . . . . |
+ e4 - g4 - e4 - c4 - | d4 - f4 - d4 - b3 - | c4 - e4 - g4 - c5 - | b4 - a4 - g4 - - - |
+ c5 - b4 - a4 - g4 - | f4 - a4 - g4 - e4 - | d4 - g4 - f4 - d4 - | c4 - - - . . . .`}});
+for(const k of['play','bubble','parade'])TUNES[k].tk=tk77(TUNES[k].m);
+{const _ts=tuneStep;tuneStep=function(c,t,s,U,st){if(!U.kid)return _ts.apply(this,arguments);const o=SND.mus,R=U.root,bar=Math.floor(s/8),e=s%8,nb=U.tk.length/8,tok=U.tk[s],L=U.ch[bar],mi=L=='A',cr=R*2**(CHR[L]/12),ty=U.kid,sec=Math.floor(bar/4);
+ if(NT[tok]!=null){let n=1;while(U.tk[s+n]=='-')n++;const f=R*2**(NT[tok]/12);
+  if(ty=='bubble'){bell(c,o,t,f*2,.07);xylo(c,o,t,f,n*st,.09)}else{xylo(c,o,t,f,n*st,ty=='parade'?.15:.17);if(sec==2||(ty=='parade'&&sec==3))bell(c,o,t,f*2,.03)}}
+ const ch=(tt,v)=>(mi?ukeMin:uke77)(c,o,tt,cr,v);
+ if(ty=='play'){if(e==0||e==3||e==6)ch(t,e?.05:.065);if(e==0)bass77(c,o,t,cr/2,st*2.5,.22);if(e==4)bass77(c,o,t,cr/2*1.5,st*1.5,.17);if(e==6)bass77(c,o,t,cr/2,st,.13);
+  if(e==0||e==4)kick77(c,o,t,.3);if(e==2||e==6)drum(c,o,t,'clap',.16);if(e%2)hat77(c,o,t,.05);if(bar==nb-1&&e>=5)snare77(c,o,t,.12)}
+ else if(ty=='bubble'){const ar=[0,mi?3:4,7,12,7,mi?3:4,0,7];if(e%2==0)xylo(c,o,t,cr*2**(ar[e]/12),st*2,.06,null,.3);if(e==0){bass77(c,o,t,cr/2,st*4,.16);kick77(c,o,t,.12)}if(e%2)hat77(c,o,t,.025,.03);if(e==4&&bar%2)bell(c,o,t,cr*4,.02)}
+ else{if(e%2==0)ch(t,.04);if(e==0||e==4)bass77(c,o,t,cr/2,st*1.5,.2);if(e==2||e==6)bass77(c,o,t,cr/2*1.5,st,.14);
+  if(e==0||e==4)kick77(c,o,t,.32);if(e==2||e==6)snare77(c,o,t,.18);if(bar%4==3&&e>=4)snare77(c,o,t+st/2,.1);hat77(c,o,t,.03)}}}
+BGMS.splice(1,0,['play','🎠','Playground','விளையாட்டுத் திடல்','Happy marimba, ukulele and claps'],['bubble','🫧','Bubble pop','நீர்க்குமிழி','Soft music box with bubbly bells'],['parade','🥁','Little parade','குட்டி ஊர்வலம்','A marching tune with drums']);
+try{if(!S.bgm77){S.bgm77=1;if(!S.bgm||S.bgm=='raga')S.bgm='play';save()}}catch{}
 
 /* ---------- start ---------- */
 let sensing=inClaude;head();go('home');if(!inClaude)localBoard();

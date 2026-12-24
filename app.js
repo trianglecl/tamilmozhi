@@ -3137,7 +3137,13 @@ function ttsURL(ta){const t=String(ta).trim().replace(/\s+/g,' ');if(TC78[t])ret
 const JN78={};async function join78(t){if(JN78[t])return JN78[t];const parts=t.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);if(parts.length<2)return null;
  for(const p of parts){if(!CLIP[p]){if(!/[\u0B80-\u0BFF]/.test(p)||/[A-Za-z]/.test(p))return null;const u=await ttsURL(p);if(!u)return null;CLIP[p]=u}}
  try{const bufs=await Promise.all(parts.map(p=>fetch(CLIP[p]).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status))));return JN78[t]=URL.createObjectURL(new Blob(bufs,{type:'audio/mpeg'}))}catch{return null}}
-{const _sp78=speak;speak=async function(ta,en,o){if(typeof ta=='string'){const t=ta.trim();if(t&&!CLIP[ta]&&t.length<=220&&/[\u0B80-\u0BFF]/.test(t)&&!/[A-Za-z]/.test(t)&&!(o&&o.noServer)){const my=run;let u=await join78(t);if(!u)u=await ttsURL(t);if(my!=run)return;if(u)CLIP[ta]=u}}return _sp78.apply(this,arguments)}}
+{const _sp78=speak;speak=async function(ta,en,o){if(typeof ta=='string'){const t=ta.trim();if(t&&!CLIP[ta]&&t.length<=220&&/[\u0B80-\u0BFF]/.test(t)&&!/[A-Za-z]/.test(t)&&!(o&&o.noServer)){const my=run;
+ /* the mic waits for akka: she counts as busy while her voice is fetched and while it plays */
+ let rs;const D=new Promise(r=>rs=r),prevTail=spTail,mine=prevTail.then(()=>D,()=>D).then(()=>{},()=>{});spTail=mine;
+ let u=null;try{u=await join78(t);if(!u)u=await ttsURL(t)}catch{}
+ if(spTail===mine)spTail=prevTail;
+ if(my!=run){rs();return}if(u)CLIP[ta]=u;
+ let q;try{q=_sp78.apply(this,arguments)}catch(e){rs();throw e}rs(Promise.resolve(q).catch(()=>{}));return q}}return _sp78.apply(this,arguments)}}
 /* e80: listening that works in every browser: record the child, find where the speaking stops, and turn it into Tamil text on the server */
 const STT80='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/stt';
 let REC80off=false,MS80=null,MSt80=0;

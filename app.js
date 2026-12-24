@@ -36,7 +36,7 @@ const voiceKind=()=>ttsOff?'none':ttsTa?'claude':webVoice()?'browser':'none';
 function hush(){sayId++;talk(0);tts?.stop?.().catch(()=>{});synth?.cancel();clipEl?.pause();clipEl=null}
 async function speak(ta,en='',o={}){hush();lastSp=performance.now();const id=sayId;o.show!=null?cap('',o.show):cap(ta,en);if(o.pose!==undefined)pose(o.pose);
  const k=voiceKind();talk(1);
- try{if(CLIP[ta])await new Promise(r=>{clipEl=new Audio(CLIP[ta]);LIP.clip(clipEl);clipEl.playbackRate=o.slow?.8:1;clipEl.onended=clipEl.onerror=clipEl.onpause=r;clipEl.play().catch(r)});else if(k=='claude')await tts.speak(ta.slice(0,1900),{language:'ta',rate:o.slow?.75:o.fast?1.15:1,voice:'airy'});
+ try{if(CLIP[ta])await new Promise(r=>{clipEl=new Audio(CLIP[ta]);LIP.clip(clipEl);clipEl.playbackRate=o.rate||(o.slow?.85:1.08);clipEl.onended=clipEl.onerror=clipEl.onpause=r;clipEl.play().catch(r)});else if(k=='claude')await tts.speak(ta.slice(0,1900),{language:'ta',rate:o.slow?.75:o.fast?1.15:1,voice:'airy'});
  else if(k=='browser')await new Promise(r=>{const u=new SpeechSynthesisUtterance(ta);u.voice=webVoice();u.lang=u.voice.lang;u.rate=o.slow?.72:o.fast?1.1:1;u.pitch=S.pitch??1;u.onend=u.onerror=r;u.onboundary=()=>LIP.kick();setTimeout(r,2500+ta.length*220);synth.speak(u)});
  else await wait(Math.min(4500,500+ta.length*55))}
  catch(e){if(e?.code=='not_granted')ttsOff=true;if(e?.code=='unavailable')ttsTa=false}
@@ -989,8 +989,8 @@ function song(i){if(!isOpen('s',i))return lockDlg('s',i,()=>song(i));SONGSTY=son
  view.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${T(s.e,s.t)}</h2><button id="bk">${T('All songs','எல்லாப் பாடல்களும்')}</button></div><div id="ly">${s.l.map(l=>`<div class="ln"><div class="lt">${l[0].split(' ').map(w=>`<span class="wd">${w}<small>${roman(w)}</small></span>`).join(' ')}</div><div class="en">${l[1]}</div></div>`).join('')}</div><div class="row"><button class="go" id="pl">${T('Sing with தமிழ்மொழி அக்கா','தமிழ்மொழி அக்காவோடு பாடுங்கள்')}</button><button id="pm">${T('Music only, I sing','இசை மட்டும்')}</button><button id="ptc">${IK('ear')} ${T('Teach me','கற்றுக்கொடு')}</button><button id="prc">${IK('mic')} ${T('Record me','பதிவு செய்')}</button><button id="ps">${T('Stop','நிறுத்தவும்')}</button></div>`;
  const stop=()=>{songOn=false;tuneId++;hush();quiet();stopDance();fx('')};$('#bk').onclick=()=>{stop();songs()};$('#ps').onclick=()=>{stop();pose('hi')};
  const play=async voice=>{stop();const id=++tuneId,b=s.slow?.52:.38;songOn=true;fx(s.fx||'');dance(b*2000);const ok=()=>id==tuneId&&my==run;
-  await songIntro(b);if(!ok())return;for(let r=0;r<2;r++)for(let n=0;n<s.l.length;n++){if(!ok())return;const l=s.l[n],st=l[2].split(' ');view.querySelectorAll('.ln').forEach((e,x)=>e.classList.toggle('on',x==n));const el=view.querySelectorAll('.ln')[n];el.scrollIntoView({block:'nearest'});const ws=[...el.querySelectorAll('.wd')],T0=st.length*b*1000;view.querySelectorAll('.wd').forEach(w=>w.classList.remove('hot'));ws.forEach((w,x)=>setTimeout(()=>ok()&&w.classList.add('hot'),x*T0/ws.length));
-   tune(st,b);if(voice)await Promise.all([wait(T0),speak(l[0],l[1],{fast:1})]);else{cap(l[0],l[1]);await wait(T0)}}
+  await Promise.all([songIntro(b),pre85(s.l.map(l=>l[0]))]);if(!ok())return;for(let r=0;r<2;r++)for(let n=0;n<s.l.length;n++){if(!ok())return;const l=s.l[n],st=l[2].split(' ');view.querySelectorAll('.ln').forEach((e,x)=>e.classList.toggle('on',x==n));const el=view.querySelectorAll('.ln')[n];el.scrollIntoView({block:'nearest'});const ws=[...el.querySelectorAll('.wd')],T0=st.length*b*1000;view.querySelectorAll('.wd').forEach(w=>w.classList.remove('hot'));ws.forEach((w,x)=>setTimeout(()=>ok()&&w.classList.add('hot'),x*T0/ws.length));
+   tune(st,b);if(voice)await Promise.all([wait(T0),speak(l[0],l[1],{fast:1,fit:T0})]);else{cap(l[0],l[1]);await wait(T0)}}
   if(!ok())return;stop();track('song');addStars(3);petals();speak('ரொம்ப இனிமையா பாடினீங்க!','You sang so sweetly!',{pose:'love'})};
  $('#pl').onclick=()=>play(true);$('#pm').onclick=()=>play(false);$('#ptc').onclick=()=>{stop();learnSong(i)};$('#prc').onclick=()=>{stop();recorder(i)};pose('clap');cap(s.t,s.e)}
 const fx=c=>{$('#fx').className=c||''};
@@ -3132,7 +3132,10 @@ try{if(!S.bgm77){S.bgm77=1;if(!S.bgm||S.bgm=='raga')S.bgm='play';save()}}catch{}
 const TTS78='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/tts',TK78='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV1dXl2c2RhZnd4YmNpenJqa3ZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNTksImV4cCI6MjExMzYwNzE1OX0.FMjCSI8vwNIy4vUeR9_7EIYzog_sE5GdeCO1ZXmzF9w';
 let TC78={};try{TC78=JSON.parse(localStorage.getItem('tm-tts')||'{}')}catch{}
 let TOFF78=0;const TW78={};
-function ttsURL(ta){const t=String(ta).trim().replace(/\s+/g,' ');if(TC78[t])return Promise.resolve(TC78[t]);if(TOFF78>Date.now())return Promise.resolve(null);if(TW78[t])return TW78[t];
+const ST78='https://euuyvsdafwxbcizrjkvq.supabase.co/storage/v1/object/public/tts/';
+async function name78(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('eleven_v3|e3FEEanj39p8QCSMe8iV|'+t));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32)+'.mp3'}
+function ttsURL(ta){const t=String(ta).trim().replace(/\s+/g,' ');if(TC78[t])return Promise.resolve(TC78[t]);if(!TW78[t]&&crypto?.subtle)return TW78[t]=(async()=>{try{const u=ST78+await name78(t),r=await fetch(u,{method:'HEAD'});if(r.ok){TC78[t]=u;return u}}catch{}delete TW78[t];return ttsURL0(t)})();return ttsURL0(t)}
+function ttsURL0(t){if(TC78[t])return Promise.resolve(TC78[t]);if(TOFF78>Date.now())return Promise.resolve(null);if(TW78[t])return TW78[t];
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);
  return TW78[t]=fetch(TTS78,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:TK78,Authorization:'Bearer '+TK78},body:JSON.stringify({text:t})}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.url){TC78[t]=j.url;const k=Object.keys(TC78);if(k.length>400)delete TC78[k[0]];try{localStorage.setItem('tm-tts',JSON.stringify(TC78))}catch{}return j.url}return null}).catch(()=>null).finally(()=>{clearTimeout(tm);delete TW78[t]})}
 const JN78={},BL78={};
@@ -3141,13 +3144,16 @@ async function blob78(u){if(!u||u.startsWith('blob:')||u.startsWith('data:')||u.
 async function join78(t){if(JN78[t])return JN78[t];const parts=t.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);if(parts.length<2)return null;
  for(const p of parts){if(!CLIP[p]){if(!/[\u0B80-\u0BFF]/.test(p))return null;const u=await ttsURL(p);if(!u)return null;CLIP[p]=u}}
  try{const bufs=await Promise.all(parts.map(p=>fetch(CLIP[p]).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status))));return JN78[t]=URL.createObjectURL(new Blob(bufs,{type:'audio/mpeg'}))}catch{return null}}
-{const _sp78=speak;speak=async function(ta,en,o){if(typeof ta=='string'){const t=ta.trim();if(t&&!CLIP[ta]&&t.length<=220&&/[\u0B80-\u0BFF]/.test(t)&&!(o&&o.noServer)){const my=run;
+const DU85={};function dur85(u){if(!u)return Promise.resolve(0);if(DU85[u]!=null)return Promise.resolve(DU85[u]);return new Promise(r=>{const a=new Audio();a.preload='metadata';let fin=false;const done=d=>{if(fin)return;fin=true;DU85[u]=d||0;r(DU85[u])};a.onloadedmetadata=()=>done(isFinite(a.duration)?a.duration:0);a.onerror=()=>done(0);setTimeout(()=>done(0),3000);a.src=u})}
+async function get85(t){if(CLIP[t])return CLIP[t];let u=await join78(t);if(!u)u=await blob78(await ttsURL(t));if(u)CLIP[t]=u;return u}
+function pre85(lines){let i=0;const L=[...new Set(lines)];const w=async()=>{while(i<L.length){const t=L[i++];try{const u=await get85(t);if(u)await dur85(u)}catch{}}};return Promise.race([Promise.all([w(),w(),w(),w()]),wait(8000)])}
+{const _sp78=speak;speak=async function(ta,en,o){if(o&&o.fit&&typeof ta=='string'&&CLIP[ta]){const d=await dur85(CLIP[ta]);if(d)o.rate=Math.max(.85,Math.min(1.7,d*1000/o.fit))}if(typeof ta=='string'){const t=ta.trim();if(t&&!CLIP[ta]&&t.length<=220&&/[\u0B80-\u0BFF]/.test(t)&&!(o&&o.noServer)){const my=run;
  /* the mic waits for akka: she counts as busy while her voice is fetched and while it plays */
  let rs;const D=new Promise(r=>rs=r),prevTail=spTail,mine=prevTail.then(()=>D,()=>D).then(()=>{},()=>{});spTail=mine;
  let u=null;try{u=await join78(t);if(!u)u=await blob78(await ttsURL(t))}catch{}
  if(spTail===mine)spTail=prevTail;
  if(my!=run){rs();return}if(u)CLIP[ta]=u;
- let q;try{q=_sp78.apply(this,arguments)}catch(e){rs();throw e}rs(Promise.resolve(q).catch(()=>{}));return q}}return _sp78.apply(this,arguments)}}
+ if(o&&o.fit&&u){const d=await dur85(u);if(d)o.rate=Math.max(.85,Math.min(1.7,d*1000/o.fit))}let q;try{q=_sp78.apply(this,arguments)}catch(e){rs();throw e}rs(Promise.resolve(q).catch(()=>{}));return q}}return _sp78.apply(this,arguments)}}
 /* e80: listening that works in every browser: record the child, find where the speaking stops, and turn it into Tamil text on the server */
 const STT80='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/stt';
 let REC80off=false,MS80=null,MSt80=0;
@@ -3157,14 +3163,14 @@ async function mic80(){if(MS80&&MS80.getAudioTracks().some(t=>t.readyState=='liv
 function micIdle80(){clearTimeout(MSt80);MSt80=setTimeout(()=>{if(MS80){MS80.getTracks().forEach(t=>t.stop());MS80=null}},90000)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&MS80){MS80.getTracks().forEach(t=>t.stop());MS80=null}});
 function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{st=await mic80()}catch(e){const n=e?.name||'';log80('rec','getUserMedia',n);return rej({code:/NotAllowed|Security/.test(n)?'not-allowed':/NotFound|Overconstrained/.test(n)?'audio-capture':'x'})}
- const c=audio0()||new AudioContext(),src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=1024;src.connect(an);const z80=c.createGain();z80.gain.value=0;an.connect(z80).connect(c.destination);const buf=new Float32Array(an.fftSize);
+ const c=audio0()||new AudioContext();try{if(c.state!='running')await c.resume()}catch{}const deadAn=c.state!='running';const src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=1024;src.connect(an);const z80=c.createGain();z80.gain.value=0;an.connect(z80).connect(c.destination);const buf=new Float32Array(an.fftSize);
  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],mt=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
  let mr;try{mr=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:undefined)}catch{try{src.disconnect()}catch{}return rej({code:'x'})}
  const parts=[];mr.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
  let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1500:900,wait0=9000;
  const finish=async(send)=>{if(done)return;done=true;clearInterval(iv);stopHear=null;try{src.disconnect();an.disconnect();z80.disconnect()}catch{}micIdle80();
   await new Promise(r=>{mr.onstop=r;try{mr.state!='inactive'?mr.stop():r()}catch{r()}});
-  const loud=spoke||peak>Math.max(.01,floor*2);if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
+  const loud=spoke||deadAn||peak===0||peak>Math.max(.01,floor*2);if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
   try{const fd=new FormData(),ty=(mr.mimeType||mt||'audio/webm').split(';')[0],ext=ty.includes('mp4')?'m4a':ty.includes('ogg')?'ogg':'webm';fd.append('file',new Blob(parts,{type:ty}),'speech.'+ext);
    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
    const r=await fetch(STT80,{method:'POST',body:fd,signal:ctl.signal,headers:{apikey:TK78,Authorization:'Bearer '+TK78}});clearTimeout(tm);
@@ -3172,7 +3178,7 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
    const x=String(j.text||'').replace(/[.,!?]+$/,'').trim();log80('rec',x?'ok':'empty',null,peak,performance.now()-t0);onP?.(x);res(x)}catch(er){log80('rec','fetchfail',er?.name,peak,performance.now()-t0);rej({code:'network'})}};
  stopHear=()=>finish(true);
  mr.start(250);onP?.('...');
- iv=setInterval(()=>{an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length),now=performance.now(),el=now-t0;
+ iv=setInterval(()=>{if(deadAn){/* no sound meter here: just record a while */spoke=true;if(performance.now()-t0>(long?8000:4000))finish(true);return}an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length),now=performance.now(),el=now-t0;
   if(el<300){floor=Math.max(floor,rms*.9);return}
   if(rms>peak)peak=rms;const on=rms>Math.max(.008,floor*2.2);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
   if(spoke&&now-last>quiet)finish(true);else if(!spoke&&el>wait0)finish(true);else if(el>maxMs)finish(true)},50)})}

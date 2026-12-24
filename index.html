@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock"><meta charset="utf-8"><title>Tamilmozhi தமிழ்மொழி – Learn to speak Tamil, for kids aged 3 to 12</title>
 <meta name="description" content="Tamilmozhi akka is a friendly Tamil teacher for children aged 3 to 12. Learn spoken Tamil with lessons, songs, cinematic stories, games, a 50 level exam and your own cartoon studio. No reading needed.">
 <meta name="keywords" content="learn Tamil, Tamil for kids, spoken Tamil, Tamil lessons, Tamil songs, Tamil stories, Tamil alphabet, Tamil learning app, தமிழ் கற்க, குழந்தைகளுக்கு தமிழ், Tamilmozhi">
@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fffdf9,#1b1636);--card:light-dark(#ffffff,#292150);--ink:light-dark(#2a1a33,#f7f0ff);--soft:light-dark(#6f5d78,#bdb0dc);--line:light-dark(#ece1ee,#43397a);--red:light-dark(#b0125a,#ff93bd);--fill:#b0125a;--gold:#ffb932;--teal:light-dark(#0c7268,#72e3d3);--ok:light-dark(#0b7a3e,#7be8a5);--mid:light-dark(#9a5200,#ffc977);--bad:light-dark(#c1201f,#ffa194);--sh:light-dark(#5a2a6a26,#0a062066);--saree:conic-gradient(from 135deg at 50% 0,var(--gold) 90deg,transparent 0) 0 2px/12px 6px repeat-x,linear-gradient(#7d0d42 0 1px,#b0125a 1px 9px,var(--gold) 9px)}
-:root[data-theme=light]{color-scheme:only light}@media (prefers-color-scheme:dark){:root[data-theme=light]{color-scheme:only light;background:#fffdf9}}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light dark;background:#fffdf9}:root[data-theme=light] body{color-scheme:only light;background-color:#fffdf9}@media (prefers-color-scheme:dark){:root[data-theme=light]{background:#fffdf9}:root[data-theme=light] body{color-scheme:only light}}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Anek Tamil","Nirmala UI",Latha,system-ui,sans-serif;overflow:hidden}
 h1,h2,h3,.big{line-height:1.2;margin:0;letter-spacing:-.02em;font-weight:700}h2{font-size:29px}h3{font-size:20px}p{margin:0}
@@ -1512,7 +1512,7 @@ body.skydk .cta h2{color:#fff8ee!important;-webkit-text-fill-color:#fff8ee;text-
 /* e72: hide scene pictures that would sit under hero text on phones */
 #scene .hxh{opacity:0!important;transition:opacity .35s ease}
 #scene .hxh *{animation-play-state:paused}
-:root{color-scheme:only light}
+:root{color-scheme:light dark}
 
 /* e73: phone header — nothing cropped */
 @media(max-width:560px){
@@ -1581,5 +1581,5 @@ html body #tlt b:nth-child(2n){--f79:11s;--d79:-3s}html body #tlt b:nth-child(3n
 </style>
 <dialog id="dlg"></dialog>
 <script>const SCENERY=[["lagoon", "Lagoon morning", "கடற்கழி காலை", "#8ed8f5", "#fff0d6", "#f2c790", "🌤️"], ["sunset", "Golden sunset", "பொன் மாலை", "#ff9e7a", "#ffe9b0", "#d98a5f", "🌇"], ["night", "Moonlit night", "நிலா இரவு", "#141347", "#7a55a8", "#4a3f8a", "🌙"], ["rain", "Rainy day", "மழை நாள்", "#7fa9c4", "#d3e6ea", "#b8895f", "🌧️"], ["pongal", "Pongal festival", "பொங்கல் விழா", "#ffcf7a", "#fff6da", "#e59a62", "🎊"], ["paddy", "Paddy field", "வயல்வெளி", "#8ed8f5", "#fff0d6", "#7fb552", "🌾"], ["beach", "Sunny beach", "கடற்கரை", "#6fd0f5", "#fdf6e2", "#ffe3ae", "🏖️"], ["garden", "Flower garden", "பூந்தோட்டம்", "#a7e3f7", "#f6fbd8", "#9ed477", "🌷"], ["class", "Classroom", "வகுப்பறை", "#8ed8f5", "#fff0d6", "#f2c790", "🏫"], ["dusk", "Purple evening", "அந்தி மாலை", "#3a1a7a", "#ff9ec4", "#6b3f9e", "🛕"], ["space", "Space trip", "விண்வெளி", "#120f3d", "#5a3a94", "#4a3f8a", "🚀"], ["temple", "Temple at dawn", "கோயில் விடியல்", "#ff9e7a", "#ffe9b0", "#d98a5f", "🛕"], ["tfest", "Temple festival", "கோயில் திருவிழா", "#ffcf7a", "#fff6da", "#e59a62", "🪔"], ["kite", "Kite day", "பட்டம் விடும் நாள்", "#8ed8f5", "#fff0d6", "#7fb552", "🪁"], ["fire", "Firefly night", "மின்மினி இரவு", "#141347", "#2f2a78", "#35508a", "✨"], ["starsea", "Starry sea", "விண்மீன் கடல்", "#120f3d", "#5a3a94", "#3a5cab", "🌊"], ["mtemple", "Moonlit temple", "நிலவில் கோயில்", "#141347", "#7a55a8", "#4a3f8a", "🌕"]];
-try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;document.documentElement.dataset.theme=t=="dark"?"dark":"light"}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||("light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798115415"></script><script src="icons.js?v=1798115415"></script><script src="content.js?v=1798115415"></script><script src="world.js?v=1798115415"></script><script src="songs.js?v=1798115415"></script><script src="vary.js?v=1798115415"></script><script src="voice.js?v=1798115415"></script><script src="app.js?v=1798115415"></script>
+try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;document.documentElement.dataset.theme=t=="dark"?"dark":"light"}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||("light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798121834"></script><script src="icons.js?v=1798121834"></script><script src="content.js?v=1798121834"></script><script src="world.js?v=1798121834"></script><script src="songs.js?v=1798121834"></script><script src="vary.js?v=1798121834"></script><script src="voice.js?v=1798121834"></script><script src="app.js?v=1798121834"></script>
 <noscript><h1>Tamilmozhi தமிழ்மொழி</h1><p>Tamilmozhi akka is a friendly Tamil teacher for children aged 3 to 12. Learn spoken Tamil with lessons, songs, cinematic stories, games, a 50 level exam and your own cartoon studio. No reading needed.</p></noscript></body></html>

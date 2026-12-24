@@ -3170,7 +3170,7 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
  let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1100:650,wait0=9000;
  const finish=async(send)=>{if(done)return;done=true;clearInterval(iv);stopHear=null;try{src.disconnect();an.disconnect();z80.disconnect()}catch{}micIdle80();
   await new Promise(r=>{mr.onstop=r;try{mr.state!='inactive'?mr.stop():r()}catch{r()}});
-  const loud=spoke||deadAn||peak===0||peak>Math.max(.01,floor*2);if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
+  const loud=spoke||deadAn||peak===0||peak>Math.max(.003,floor*1.4);if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
   try{const fd=new FormData(),ty=(mr.mimeType||mt||'audio/webm').split(';')[0],ext=ty.includes('mp4')?'m4a':ty.includes('ogg')?'ogg':'webm';fd.append('file',new Blob(parts,{type:ty}),'speech.'+ext);
    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
    const r=await fetch(STT80,{method:'POST',body:fd,signal:ctl.signal,headers:{apikey:TK78,Authorization:'Bearer '+TK78}});clearTimeout(tm);
@@ -3180,7 +3180,7 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
  mr.start(250);onP?.('...');
  iv=setInterval(()=>{if(deadAn){/* no sound meter here: just record a while */spoke=true;if(performance.now()-t0>(long?8000:4000))finish(true);return}an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length),now=performance.now(),el=now-t0;
   if(el<300){floor=Math.max(floor,rms*.9);return}
-  if(rms>peak)peak=rms;const on=rms>Math.max(.008,floor*2.2);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
+  if(rms>peak)peak=rms;const on=rms>Math.max(.0045,floor*1.8);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
   if(spoke&&now-last>quiet)finish(true);else if(!spoke&&el>wait0)finish(true);else if(el>maxMs)finish(true)},50)})}
 /* free browser listening first; if it fails on this device, the server listens (remembered for 3 days) */
 const srBad80=()=>{try{return Date.now()-(+localStorage.getItem('tm-sr80')||0)<259200000}catch{return false}},srMark80=b=>{try{b?localStorage.setItem('tm-sr80',Date.now()):localStorage.removeItem('tm-sr80')}catch{}};

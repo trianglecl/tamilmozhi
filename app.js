@@ -3130,14 +3130,14 @@ BGMS.splice(1,0,['play','🎠','Playground','விளையாட்டுத�
 try{if(!S.bgm77){S.bgm77=1;if(!S.bgm||S.bgm=='raga')S.bgm='play';save()}}catch{}
 /* e78: any Tamil line without a recorded clip gets akka's real voice from the server (made once, then cached) */
 const TTS78='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/tts',TK78='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV1dXl2c2RhZnd4YmNpenJqa3ZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNTksImV4cCI6MjExMzYwNzE1OX0.FMjCSI8vwNIy4vUeR9_7EIYzog_sE5GdeCO1ZXmzF9w';
-let TC78={};try{TC78=JSON.parse(localStorage.getItem('tm-tts')||'{}')}catch{}
+let TC78={};try{TC78=JSON.parse(localStorage.getItem('tm-tts2')||'{}')}catch{}
 let TOFF78=0;const TW78={};
 const ST78='https://euuyvsdafwxbcizrjkvq.supabase.co/storage/v1/object/public/tts/';
-async function name78(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('eleven_v3|e3FEEanj39p8QCSMe8iV|'+t));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32)+'.mp3'}
+async function name78(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('eleven_v4|Nggzl2QAXh3OijoXD116|steady|'+t));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32)+'.mp3'}
 function ttsURL(ta){const t=String(ta).trim().replace(/\s+/g,' ');if(TC78[t])return Promise.resolve(TC78[t]);if(!TW78[t]&&crypto?.subtle)return TW78[t]=(async()=>{try{const u=ST78+await name78(t),r=await fetch(u,{method:'HEAD'});if(r.ok){TC78[t]=u;return u}}catch{}delete TW78[t];return ttsURL0(t)})();return ttsURL0(t)}
 function ttsURL0(t){if(TC78[t])return Promise.resolve(TC78[t]);if(TOFF78>Date.now())return Promise.resolve(null);if(TW78[t])return TW78[t];
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);
- return TW78[t]=fetch(TTS78,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:TK78,Authorization:'Bearer '+TK78},body:JSON.stringify({text:t})}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.url){TC78[t]=j.url;const k=Object.keys(TC78);if(k.length>400)delete TC78[k[0]];try{localStorage.setItem('tm-tts',JSON.stringify(TC78))}catch{}return j.url}return null}).catch(()=>null).finally(()=>{clearTimeout(tm);delete TW78[t]})}
+ return TW78[t]=fetch(TTS78,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:TK78,Authorization:'Bearer '+TK78},body:JSON.stringify({text:t,voice:'Nggzl2QAXh3OijoXD116',model:'eleven_v4',steady:true})}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.url){TC78[t]=j.url;const k=Object.keys(TC78);if(k.length>400)delete TC78[k[0]];try{localStorage.setItem('tm-tts2',JSON.stringify(TC78))}catch{}return j.url}return null}).catch(()=>null).finally(()=>{clearTimeout(tm);delete TW78[t]})}
 const JN78={},BL78={};
 /* the lip-sync reads the sound through Web Audio, which plays a sound from another site as silence; so load it here first */
 async function blob78(u){if(!u||u.startsWith('blob:')||u.startsWith('data:')||u.startsWith('voice/'))return u;if(BL78[u])return BL78[u];try{const r=await fetch(u);if(!r.ok)return null;return BL78[u]=URL.createObjectURL(await r.blob())}catch{return null}}

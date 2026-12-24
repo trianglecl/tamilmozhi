@@ -246,7 +246,7 @@ function drawPad(w0){const my=room1('Drawing','ஓவியம்','teach');let 
  V.onpointermove=e=>{if(!cur)return;const[x,y]=at(e),p=cur.p,m=p.length;if(Math.hypot(x-p[m-2],y-p[m-1])<2.5)return;p.push(x,y);if(p.length>3000)return V.onpointerup();Sf.show(cur)};
  V.onpointerup=V.onpointercancel=()=>{if(!cur)return;L.push(cur);cur=null;redo();if(++n%9==0){const x=pickN(NICEC);speak(x[0],x[1],{pose:pick(['love','clap'])})}};
  view.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{st=st==b.dataset.st?'':b.dataset.st;sel()});$('#un').onclick=()=>{L.pop();redo()};$('#cl').onclick=()=>{L=[];redo()};
- const sayI=()=>{$('#id1 span').textContent=`${idea[2]} ${idea[0]}`;speak(`${idea[0]}! வரையுங்க!`,`Draw ${idea[1]}!`,{pose:'teach'})};sayI();$('#id1').onclick=()=>{idea=pick(DRW);sayI()};$('#fn').onclick=()=>L.length?doneWork({...(w0?{id:w0.id}:{}),k:'draw',l:L}):speak('முதல்ல ஒரு கோடு வரையுங்க.','First draw one line, please.',{pose:'teach'})}
+ const sayI=()=>{$('#id1 span').textContent=`${idea[2]} ${idea[0]}`;speak(`${idea[0]} வரையுங்க!`,`Draw ${idea[1]}!`,{pose:'teach'})};sayI();$('#id1').onclick=()=>{idea=pick(DRW);sayI()};$('#fn').onclick=()=>L.length?doneWork({...(w0?{id:w0.id}:{}),k:'draw',l:L}):speak('முதல்ல ஒரு கோடு வரையுங்க.','First draw one line, please.',{pose:'teach'})}
 function colorPad(w){const my=room1('Colouring book','வண்ணப் புத்தகம்','teach'),P=page(w.pg),nm=PAGES.find(x=>x[0]==w.pg)||['','My picture','என் படம்'];let c=0,tool='crayon',sz=1,h=[],n=Object.keys(w.f).length,cur=null;w=JSON.parse(JSON.stringify(w));w.l=Array.isArray(w.l)?w.l:[];
  const vb=P.vb.split(' ').map(Number),u=vb[2]/800;
  view.innerHTML=`<div class="gh"><h2>${T(nm[1],nm[2])}</h2><button id="bk">${T('All pages','எல்லாப் பக்கங்களும்')}</button></div><div class="cpg" id="cpg"><div class="cpw">${colorSVG({...w,l:[]})}<canvas id="cpc"></canvas></div></div>${palBar(c)}${toolBar(true,tool)}<div class="row atl"><button id="un">${IK('refresh-cw')} ${T('Undo','பின்')}</button><button id="cl">${T('Clear','அழிக்கவும்')}</button><button class="go" id="fn">${IK('circle-check')} ${T('I finished!','முடித்துவிட்டேன்!')}</button></div>`;
@@ -763,7 +763,7 @@ const mkFix=()=>{for(;;){const f=endless(Math.floor(Math.random()*1e6)).x.find(x
 const EPICS=BANK.filter(x=>emo(x[1]));
 function teach(){go('play');series(prefer([...FIXES,mkFix(),mkFix(),mkFix(),mkFix()],x=>x.w).slice(0,6),T('தமிழ்மொழி அக்கா\'s teacher','தமிழ்மொழி அக்காவின் ஆசிரியர்'),teach)}
 function pics(){go('play');const g=age();series(prefer(EPICS,x=>x[0]).slice(0,7).map((x,i)=>shape(x,i%3==2?'pick':g||i%2?'mem':'pick',EPICS)),T('Name the picture','படத்தின் பெயர்'),pics)}
-function ears(){const my=run,list=shuf(EARS).slice(0,6);let i=0,ok=0;const next=()=>{if(my!=run)return;if(i==list.length)return endGame(T('Sharp ears','கூர்மையான காது'),ok,i,()=>{go('play');ears()});const set=list[i],a=pick(set),mute=voiceKind()=='none';
+function ears(){const my=run,list=shuf(EARS).slice(0,6);let i=0,ok=0;const next=()=>{if(my!=run)return;if(i==list.length)return endGame(T('Sharp ears','கூர்மையான காது'),ok,i,()=>{go('play');ears()});const set=list[i],a=pick(set),mute=false;
  view.innerHTML=`<div class="task"><div class="bar"><i style="width:${100*i/list.length}%"></i></div><h2>${T('Which word?','எந்தச் சொல்?')}</h2><div class="en">${mute?'Tamil voice is not available here, so match the meaning':'Listen, then choose the word I said'}</div>${mute?`<div class="big">${a[1]}</div>`:`<button class="go" id="hr">${T('Hear again','மீண்டும் கேளுங்கள்')}</button>`}<div class="row" style="justify-content:center">${set.map((x,n)=>`<button class="big" data-n="${n}" style="padding:16px 26px">${two(x[0])}</button>`).join('')}</div><div class="fb" id="fb" hidden></div></div>`;
  const h=()=>speak(a[0],'',{slow:1,pose:'teach',show:mute?a[1]:T('Listen carefully!','கவனமாகக் கேளுங்கள்!')});h();if(!mute)$('#hr').onclick=h;
  view.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const good=set[b.dataset.n]==a;if(good){ok++;addStars(2)}tone(good?'ok':'soft');pose(good?'cheer':'think');view.querySelectorAll('[data-n]').forEach(z=>z.disabled=true);$('#fb').hidden=false;$('#fb').innerHTML=`<h3 class="w${good?2:1}">${good?T('Right!','சரி!'):T('It was ','இது ')+a[0]}</h3>${set.map(x=>`<div>${x[0]} <small>${roman(x[0])} · ${x[1]}</small></div>`).join('')}<button class="go" id="nx">${T('Next','அடுத்து')}</button>`;$('#nx').onclick=()=>{i++;next()}})};next()}
@@ -990,7 +990,7 @@ function song(i){if(!isOpen('s',i))return lockDlg('s',i,()=>song(i));SONGSTY=son
  const stop=()=>{songOn=false;tuneId++;hush();quiet();stopDance();fx('')};$('#bk').onclick=()=>{stop();songs()};$('#ps').onclick=()=>{stop();pose('hi')};
  const play=async voice=>{stop();const id=++tuneId,b=s.slow?.52:.38;songOn=true;fx(s.fx||'');dance(b*2000);const ok=()=>id==tuneId&&my==run;
   await songIntro(b);if(!ok())return;for(let r=0;r<2;r++)for(let n=0;n<s.l.length;n++){if(!ok())return;const l=s.l[n],st=l[2].split(' ');view.querySelectorAll('.ln').forEach((e,x)=>e.classList.toggle('on',x==n));const el=view.querySelectorAll('.ln')[n];el.scrollIntoView({block:'nearest'});const ws=[...el.querySelectorAll('.wd')],T0=st.length*b*1000;view.querySelectorAll('.wd').forEach(w=>w.classList.remove('hot'));ws.forEach((w,x)=>setTimeout(()=>ok()&&w.classList.add('hot'),x*T0/ws.length));
-   tune(st,b);if(voice)await Promise.all([wait(T0),voiceKind()=='none'?(cap(l[0],l[1]),0):speak(l[0],l[1],{fast:1})]);else{cap(l[0],l[1]);await wait(T0)}}
+   tune(st,b);if(voice)await Promise.all([wait(T0),speak(l[0],l[1],{fast:1})]);else{cap(l[0],l[1]);await wait(T0)}}
   if(!ok())return;stop();track('song');addStars(3);petals();speak('ரொம்ப இனிமையா பாடினீங்க!','You sang so sweetly!',{pose:'love'})};
  $('#pl').onclick=()=>play(true);$('#pm').onclick=()=>play(false);$('#ptc').onclick=()=>{stop();learnSong(i)};$('#prc').onclick=()=>{stop();recorder(i)};pose('clap');cap(s.t,s.e)}
 const fx=c=>{$('#fx').className=c||''};
@@ -3134,14 +3134,17 @@ let TC78={};try{TC78=JSON.parse(localStorage.getItem('tm-tts')||'{}')}catch{}
 let TOFF78=0;const TW78={};
 function ttsURL(ta){const t=String(ta).trim().replace(/\s+/g,' ');if(TC78[t])return Promise.resolve(TC78[t]);if(TOFF78>Date.now())return Promise.resolve(null);if(TW78[t])return TW78[t];
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);
- return TW78[t]=fetch(TTS78,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:TK78,Authorization:'Bearer '+TK78},body:JSON.stringify({text:t})}).then(r=>r.ok?r.json():(r.status>=500&&(TOFF78=Date.now()+300000),null)).then(j=>{if(j&&j.url){TC78[t]=j.url;const k=Object.keys(TC78);if(k.length>400)delete TC78[k[0]];try{localStorage.setItem('tm-tts',JSON.stringify(TC78))}catch{}return j.url}return null}).catch(()=>null).finally(()=>{clearTimeout(tm);delete TW78[t]})}
-const JN78={};async function join78(t){if(JN78[t])return JN78[t];const parts=t.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);if(parts.length<2)return null;
- for(const p of parts){if(!CLIP[p]){if(!/[\u0B80-\u0BFF]/.test(p)||/[A-Za-z]/.test(p))return null;const u=await ttsURL(p);if(!u)return null;CLIP[p]=u}}
+ return TW78[t]=fetch(TTS78,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:TK78,Authorization:'Bearer '+TK78},body:JSON.stringify({text:t})}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.url){TC78[t]=j.url;const k=Object.keys(TC78);if(k.length>400)delete TC78[k[0]];try{localStorage.setItem('tm-tts',JSON.stringify(TC78))}catch{}return j.url}return null}).catch(()=>null).finally(()=>{clearTimeout(tm);delete TW78[t]})}
+const JN78={},BL78={};
+/* the lip-sync reads the sound through Web Audio, which plays a sound from another site as silence; so load it here first */
+async function blob78(u){if(!u||u.startsWith('blob:')||u.startsWith('data:')||u.startsWith('voice/'))return u;if(BL78[u])return BL78[u];try{const r=await fetch(u);if(!r.ok)return null;return BL78[u]=URL.createObjectURL(await r.blob())}catch{return null}}
+async function join78(t){if(JN78[t])return JN78[t];const parts=t.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);if(parts.length<2)return null;
+ for(const p of parts){if(!CLIP[p]){if(!/[\u0B80-\u0BFF]/.test(p))return null;const u=await ttsURL(p);if(!u)return null;CLIP[p]=u}}
  try{const bufs=await Promise.all(parts.map(p=>fetch(CLIP[p]).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status))));return JN78[t]=URL.createObjectURL(new Blob(bufs,{type:'audio/mpeg'}))}catch{return null}}
-{const _sp78=speak;speak=async function(ta,en,o){if(typeof ta=='string'){const t=ta.trim();if(t&&!CLIP[ta]&&t.length<=220&&/[\u0B80-\u0BFF]/.test(t)&&!/[A-Za-z]/.test(t)&&!(o&&o.noServer)){const my=run;
+{const _sp78=speak;speak=async function(ta,en,o){if(typeof ta=='string'){const t=ta.trim();if(t&&!CLIP[ta]&&t.length<=220&&/[\u0B80-\u0BFF]/.test(t)&&!(o&&o.noServer)){const my=run;
  /* the mic waits for akka: she counts as busy while her voice is fetched and while it plays */
  let rs;const D=new Promise(r=>rs=r),prevTail=spTail,mine=prevTail.then(()=>D,()=>D).then(()=>{},()=>{});spTail=mine;
- let u=null;try{u=await join78(t);if(!u)u=await ttsURL(t)}catch{}
+ let u=null;try{u=await join78(t);if(!u)u=await blob78(await ttsURL(t))}catch{}
  if(spTail===mine)spTail=prevTail;
  if(my!=run){rs();return}if(u)CLIP[ta]=u;
  let q;try{q=_sp78.apply(this,arguments)}catch(e){rs();throw e}rs(Promise.resolve(q).catch(()=>{}));return q}}return _sp78.apply(this,arguments)}}

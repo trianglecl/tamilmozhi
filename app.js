@@ -3148,37 +3148,113 @@ const JN78={};async function join78(t){if(JN78[t])return JN78[t];const parts=t.s
 /* e80: listening that works in every browser: record the child, find where the speaking stops, and turn it into Tamil text on the server */
 const STT80='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/stt';
 let REC80off=false,MS80=null,MSt80=0;
+let MICD80=null;function log80(mode,result,code,peak,ms){MICD80={mode,result,code:code?String(code).slice(0,30):'',peak}}
 const rec80ok=()=>!!(window.MediaRecorder&&navigator.mediaDevices?.getUserMedia)&&!REC80off&&location.protocol!='file:';
 async function mic80(){if(MS80&&MS80.getAudioTracks().some(t=>t.readyState=='live'))return MS80;MS80=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});return MS80}
 function micIdle80(){clearTimeout(MSt80);MSt80=setTimeout(()=>{if(MS80){MS80.getTracks().forEach(t=>t.stop());MS80=null}},90000)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&MS80){MS80.getTracks().forEach(t=>t.stop());MS80=null}});
-function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{st=await mic80()}catch(e){const n=e?.name||'';return rej({code:/NotAllowed|Security/.test(n)?'not-allowed':/NotFound|Overconstrained/.test(n)?'audio-capture':'x'})}
+function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{st=await mic80()}catch(e){const n=e?.name||'';log80('rec','getUserMedia',n);return rej({code:/NotAllowed|Security/.test(n)?'not-allowed':/NotFound|Overconstrained/.test(n)?'audio-capture':'x'})}
  const c=audio0()||new AudioContext(),src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=1024;src.connect(an);const z80=c.createGain();z80.gain.value=0;an.connect(z80).connect(c.destination);const buf=new Float32Array(an.fftSize);
  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],mt=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
  let mr;try{mr=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:undefined)}catch{try{src.disconnect()}catch{}return rej({code:'x'})}
  const parts=[];mr.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
- let done=false,spoke=false,last=0,floor=.006,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1500:900,wait0=9000;
+ let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1500:900,wait0=9000;
  const finish=async(send)=>{if(done)return;done=true;clearInterval(iv);stopHear=null;try{src.disconnect();an.disconnect();z80.disconnect()}catch{}micIdle80();
   await new Promise(r=>{mr.onstop=r;try{mr.state!='inactive'?mr.stop():r()}catch{r()}});
-  if(!send||!spoke)return res('');onP?.('...');
+  const loud=spoke||peak>Math.max(.01,floor*2);if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
   try{const fd=new FormData(),ty=(mr.mimeType||mt||'audio/webm').split(';')[0],ext=ty.includes('mp4')?'m4a':ty.includes('ogg')?'ogg':'webm';fd.append('file',new Blob(parts,{type:ty}),'speech.'+ext);
    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
    const r=await fetch(STT80,{method:'POST',body:fd,signal:ctl.signal,headers:{apikey:TK78,Authorization:'Bearer '+TK78}});clearTimeout(tm);
-   const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status>=500)REC80off=true;return rej({code:'network'})}
-   const x=String(j.text||'').replace(/[.,!?]+$/,'').trim();onP?.(x);res(x)}catch{rej({code:'network'})}};
+   const j=await r.json().catch(()=>({}));if(!r.ok){log80('rec','server',r.status,peak,performance.now()-t0);if(r.status>=500)REC80off=true;return rej({code:'network'})}
+   const x=String(j.text||'').replace(/[.,!?]+$/,'').trim();log80('rec',x?'ok':'empty',null,peak,performance.now()-t0);onP?.(x);res(x)}catch(er){log80('rec','fetchfail',er?.name,peak,performance.now()-t0);rej({code:'network'})}};
  stopHear=()=>finish(true);
  mr.start(250);onP?.('...');
  iv=setInterval(()=>{an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length),now=performance.now(),el=now-t0;
   if(el<300){floor=Math.max(floor,rms*.9);return}
-  const on=rms>Math.max(.018,floor*2.6);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
-  if(spoke&&now-last>quiet)finish(true);else if(!spoke&&el>wait0)finish(false);else if(el>maxMs)finish(true)},50)})}
+  if(rms>peak)peak=rms;const on=rms>Math.max(.008,floor*2.2);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
+  if(spoke&&now-last>quiet)finish(true);else if(!spoke&&el>wait0)finish(true);else if(el>maxMs)finish(true)},50)})}
 /* free browser listening first; if it fails on this device, the server listens (remembered for 3 days) */
 const srBad80=()=>{try{return Date.now()-(+localStorage.getItem('tm-sr80')||0)<259200000}catch{return false}},srMark80=b=>{try{b?localStorage.setItem('tm-sr80',Date.now()):localStorage.removeItem('tm-sr80')}catch{}};
 {const _h80=hear;hear=function(onP,long){const dictOn=typeof dict!='undefined'&&dict&&!dictOff;if(dictOn)return _h80(onP,long);
  const srOK=SR&&!SRoff&&!srBad80();
- if(srOK){let got=false;return _h80(t=>{if(t&&t!='...')got=true;onP?.(t)},long).then(x=>{if(x||got){srMark80(false);return x}if(rec80ok())srMark80(true);return x},e=>{if(e?.code!='aborted'&&rec80ok()){srMark80(true);return hear80(onP,long)}throw e})}
+ if(srOK){let got=false;const t0=performance.now();return _h80(t=>{if(t&&t!='...')got=true;onP?.(t)},long).then(x=>{log80('sr',x?'ok':got?'partial':'empty',null,null,performance.now()-t0);if(x||got){srMark80(false);return x}if(rec80ok())srMark80(true);return x},e=>{log80('sr','error',e?.code,null,performance.now()-t0);if(e?.code!='aborted'&&rec80ok()){srMark80(true);return hear80(onP,long)}throw e})}
  if(rec80ok())return hear80(onP,long).catch(e=>{if(e?.code=='network'&&SR&&!SRoff)return _h80(onP,long);throw e});
  return _h80(onP,long)}}
+{const _mw=micWhy;micWhy=function(e){const m=_mw(e),d=MICD80;return d?m+` [${d.mode}·${d.result}${d.code?'·'+d.code:''}${d.peak!=null?'·'+(+d.peak).toFixed(3):''}]`:m}}
+/* e83: "How to play" for every game, on its card and the first time it is opened */
+const HOW83={
+'Game mix':[['Eight short rounds, each one a different game.','எட்டுச் சின்னச் சுற்றுகள், ஒவ்வொன்றும் புது விளையாட்டு.'],['Read or listen to each question.','ஒவ்வொரு கேள்வியையும் கேளுங்க.'],['Tap or say the answer. Win coins!','பதிலைத் தொடுங்க இல்லன்னா சொல்லுங்க. காசு வெல்லுங்க!']],
+'Game maker':[['Type a topic you like, for example animals.','பிடிச்ச ஒரு தலைப்பை எழுதுங்க, உதாரணமா மிருகங்கள்.'],['தமிழ்மொழி அக்கா makes a game about it.','தமிழ்மொழி அக்கா அதுல ஒரு விளையாட்டு செஞ்சு தருவாங்க.'],['Play it and share it with friends.','விளையாடுங்க, நண்பர்களோட பகிருங்க.']],
+'Play with friends':[['Choose online race or two on one screen.','ஆன்லைன் போட்டியா, ஒரே திரையில ரெண்டு பேரா என்று தேர்ந்தெடுங்க.'],['Both players answer the same questions.','ரெண்டு பேரும் ஒரே கேள்விகளுக்குப் பதில் சொல்லணும்.'],['The fastest right answers win.','வேகமா சரியா சொல்றவங்க ஜெயிப்பாங்க.']],
+'Running race':[['You and தமிழ்மொழி அக்கா stand at the start line.','நீங்களும் தமிழ்மொழி அக்காவும் தொடக்கக் கோட்டில நிக்கிறீங்க.'],['Every right answer makes you run forward.','ஒவ்வொரு சரியான பதிலுக்கும் நீங்க முன்னால ஓடுவீங்க.'],['Reach the flag first to win!','முதல்ல கொடியைத் தொட்டா நீங்க ஜெயிச்சீங்க!']],
+'Tug of war':[['Hold the rope with தமிழ்மொழி அக்கா.','தமிழ்மொழி அக்காவோட கயிறைப் பிடிங்க.'],['Each right answer pulls the rope to you.','ஒவ்வொரு சரியான பதிலும் கயிறை உங்க பக்கம் இழுக்கும்.'],['Pull her over the line to win!','அவங்களைக் கோட்டைத் தாண்ட இழுத்தா நீங்க ஜெயிச்சீங்க!']],
+'Kite fight':[['You and தமிழ்மொழி அக்கா each fly a kite.','நீங்களும் தமிழ்மொழி அக்காவும் ஆளுக்கொரு பட்டம் விடுறீங்க.'],['Right answers lift your kite higher.','சரியான பதில் உங்க பட்டத்தை உயரத் தூக்கும்.'],['The highest kite wins!','உயரமா பறக்கிற பட்டம் ஜெயிக்கும்!']],
+'Boat race':[['Two boats are on the river.','ஆத்துல ரெண்டு படகு இருக்கு.'],['Every right answer is one strong row.','ஒவ்வொரு சரியான பதிலும் ஒரு துடுப்பு அடி.'],['Cross the finish first to win!','முதல்ல முடிவுக் கோட்டைத் தாண்டினா ஜெயிப்பீங்க!']],
+'Penalty kick':[['Answer the question first.','முதல்ல கேள்விக்குப் பதில் சொல்லுங்க.'],['A right answer lets you kick the ball.','சரியான பதில் சொன்னா பந்தை அடிக்கலாம்.'],['Get it past தமிழ்மொழி அக்கா into the goal!','தமிழ்மொழி அக்காவைத் தாண்டி கோல் அடிங்க!']],
+'Three in a row':[['Pick a square on the board.','பலகையில ஒரு கட்டத்தைத் தேர்ந்தெடுங்க.'],['Answer right to win that square.','சரியா பதில் சொன்னா அந்தக் கட்டம் உங்களுக்கு.'],['Get three in a line to win!','ஒரு வரிசையில மூணு கிடைச்சா ஜெயிப்பீங்க!']],
+'Memory duel':[['All the cards are face down.','எல்லா அட்டைகளும் கவிழ்ந்து இருக்கு.'],['Turn two cards. Find a picture and its Tamil word.','ரெண்டு அட்டைகளைத் திருப்புங்க. படமும் அதோட தமிழ்ச் சொல்லும் கண்டுபிடிங்க.'],['You and தமிழ்மொழி அக்கா take turns. Most pairs win.','நீங்களும் அக்காவும் மாறி மாறி விளையாடுவீங்க. அதிக ஜோடி கண்டுபிடிச்சவங்க ஜெயிப்பாங்க.']],
+'Stone paper scissors':[['Choose stone, paper or scissors.','கல், தாள், கத்தரிக்கோல், இதுல ஒண்ணைத் தேர்ந்தெடுங்க.'],['Say its Tamil name out loud.','அதோட தமிழ்ப் பேரைச் சத்தமா சொல்லுங்க.'],['Stone beats scissors, scissors beat paper, paper beats stone.','கல் கத்தரியை வெல்லும், கத்தரி தாளை வெல்லும், தாள் கல்லை வெல்லும்.']],
+'Colouring book':[['Pick one of the 25 pages.','25 பக்கத்துல ஒண்ணைத் தேர்ந்தெடுங்க.'],['Choose a colour and a tool.','ஒரு கலரும் ஒரு கருவியும் தேர்ந்தெடுங்க.'],['Tap the picture to fill it with colour.','படத்தைத் தொட்டா கலர் நிரம்பும்.']],
+'Drawing':[['Pick a pencil, crayon, brush or spray.','பென்சில், கிரேயான், பிரஷ் இல்லன்னா ஸ்ப்ரே எடுங்க.'],['Choose a colour and draw anything you like.','ஒரு கலர் எடுத்து பிடிச்சதை வரையுங்க.'],['Press I finished to show தமிழ்மொழி அக்கா.','முடிஞ்சதும் I finished அழுத்தி அக்காவுக்குக் காட்டுங்க.']],
+'Record my song':[['Pick a Tamil song.','ஒரு தமிழ்ப் பாட்டைத் தேர்ந்தெடுங்க.'],['Press record and sing along.','ரெக்கார்ட் அழுத்திச் சேர்ந்து பாடுங்க.'],['Listen to it and send it to your family.','கேட்டுட்டு உங்க குடும்பத்துக்கு அனுப்புங்க.']],
+'Write':[['Choose letters, a poem or a joke.','எழுத்து, கவிதை இல்லன்னா ஜோக், ஒண்ணைத் தேர்ந்தெடுங்க.'],['Type or draw your words in Tamil.','தமிழ்ல எழுதுங்க.'],['தமிழ்மொழி அக்கா reads it and helps you.','அக்கா படிச்சு உதவி செய்வாங்க.']],
+'What am I doing?':[['Watch what தமிழ்மொழி அக்கா does.','தமிழ்மொழி அக்கா என்ன செய்றாங்கன்னு பாருங்க.'],['Pick the Tamil word for it.','அதுக்கான தமிழ்ச் சொல்லைத் தேர்ந்தெடுங்க.'],['Get it right to win a coin.','சரியா சொன்னா ஒரு காசு கிடைக்கும்.']],
+'Hide and seek':[['தமிழ்மொழி அக்கா hides somewhere in the picture.','தமிழ்மொழி அக்கா படத்துல எங்கேயோ ஒளிஞ்சுக்குவாங்க.'],['Listen to the clue in Tamil.','தமிழ்ல சொல்ற குறிப்பைக் கேளுங்க.'],['Tap the place where she is hiding.','அவங்க ஒளிஞ்ச இடத்தைத் தொடுங்க.']],
+'Fishing':[['Listen to the word.','சொல்லைக் கேளுங்க.'],['Find the fish with the right picture.','சரியான படம் உள்ள மீனைக் கண்டுபிடிங்க.'],['Tap it to catch it before it swims away!','நீந்திப் போறதுக்குள்ள தொட்டுப் பிடிங்க!']],
+'Balloon pop':[['Listen to the word.','சொல்லைக் கேளுங்க.'],['Find the balloon with that word.','அந்தச் சொல் உள்ள பலூனைக் கண்டுபிடிங்க.'],['Tap it to pop it!','தொட்டு உடையுங்க!']],
+'Memory pairs':[['All the cards are face down.','எல்லா அட்டைகளும் கவிழ்ந்து இருக்கு.'],['Turn two cards at a time.','ஒரு தடவையில ரெண்டு அட்டை திருப்புங்க.'],['Match each picture with its Tamil word.','ஒவ்வொரு படத்தையும் அதோட தமிழ்ச் சொல்லோட சேருங்க.']],
+'60 second race':[['You have 60 seconds.','உங்களுக்கு 60 நொடி இருக்கு.'],['Answer as many questions as you can.','முடிஞ்ச அளவு கேள்விகளுக்குப் பதில் சொல்லுங்க.'],['Beat your high score!','உங்க உயர் புள்ளியை முறியடிங்க!']],
+'Non-stop quiz':[['The questions keep coming for 3 minutes.','3 நிமிஷம் கேள்விகள் வந்துகிட்டே இருக்கும்.'],['Answer each one quickly.','ஒவ்வொண்ணுக்கும் வேகமா பதில் சொல்லுங்க.'],['How many can you get right?','எத்தனை சரியா சொல்வீங்க?']],
+'Odd one out':[['Look at all the words.','எல்லாச் சொற்களையும் பாருங்க.'],['One of them does not belong with the others.','அதுல ஒண்ணு மத்ததோட பொருந்தாது.'],['Tap the odd one out.','பொருந்தாததைத் தொடுங்க.']],
+'Name the picture':[['Look at the picture.','படத்தைப் பாருங்க.'],['Say its Tamil name, or tap the right word.','அதோட தமிழ்ப் பேரைச் சொல்லுங்க, இல்லன்னா சரியான சொல்லைத் தொடுங்க.'],['Every right answer wins a coin.','ஒவ்வொரு சரியான பதிலுக்கும் ஒரு காசு.']],
+'Pallanguzhi':[['Pick a pit on your side.','உங்க பக்கத்துல ஒரு குழியைத் தேர்ந்தெடுங்க.'],['The seeds are dropped one by one into the next pits.','விதைகள் அடுத்தடுத்த குழிகள்ல ஒவ்வொண்ணா விழும்.'],['Collect the most seeds to win.','அதிக விதைகள் சேர்த்தவங்க ஜெயிப்பாங்க.']],
+'Snakes and ladders':[['Roll the dice.','பகடையை உருட்டுங்க.'],['Answer the question to move.','கேள்விக்குப் பதில் சொன்னா நகரலாம்.'],['Ladders take you up, snakes take you down. Reach 100!','ஏணி மேல ஏத்தும், பாம்பு கீழ இறக்கும். 100-ஐத் தொடுங்க!']],
+'Kolam':[['Dots are drawn at the doorstep.','வாசல்ல புள்ளிகள் வைச்சிருக்கு.'],['Join the dots with lines and curves.','புள்ளிகளைக் கோடுகளால சேருங்க.'],['Add colours to finish your kolam.','கலர் போட்டு கோலத்தை முடிங்க.']],
+'Riddles':[['Listen to the riddle.','விடுகதையைக் கேளுங்க.'],['Think: who am I?','யோசிங்க: நான் யார்?'],['Tap or say your answer.','பதிலைத் தொடுங்க இல்லன்னா சொல்லுங்க.']],
+'Treasure adventure':[['Start the journey to the treasure.','புதையலைத் தேடிப் பயணம் தொடங்குங்க.'],['Answer right to travel to the next place.','சரியா பதில் சொன்னா அடுத்த இடத்துக்குப் போகலாம்.'],['Find the treasure at the end!','கடைசியில புதையலைக் கண்டுபிடிங்க!']],
+'Read my mind':[['Think of an animal. Do not say it!','ஒரு மிருகத்தை நினைச்சுக்குங்க. சொல்லாதீங்க!'],['Answer தமிழ்மொழி அக்கா\u2019s questions with yes or no.','அக்கா கேக்கிற கேள்விகளுக்கு ஆமா இல்ல என்று சொல்லுங்க.'],['She will guess your animal!','அவங்க உங்க மிருகத்தைக் கண்டுபிடிப்பாங்க!']],
+'My shop':[['A customer asks for things in Tamil.','ஒருத்தர் தமிழ்ல பொருள் கேப்பாங்க.'],['Listen to the order.','அவங்க கேக்கிறதைக் கவனமா கேளுங்க.'],['Tap the right things to fill the basket.','சரியான பொருட்களைத் தொட்டுக் கூடையை நிரப்புங்க.']],
+'Word builder':[['The letters of a word are mixed up.','ஒரு சொல்லோட எழுத்துகள் கலைஞ்சு இருக்கு.'],['Tap them in the right order.','சரியான வரிசையில தொடுங்க.'],['Build the word to win.','சொல்லைக் கட்டி முடிச்சா ஜெயிப்பீங்க.']],
+'Typing race':[['A Tamil word appears.','ஒரு தமிழ்ச் சொல் வரும்.'],['Type it with the Tamil keys.','தமிழ் விசைகளால அதைத் தட்டச்சு செய்யுங்க.'],['Type fast to win the race!','வேகமா தட்டச்சு செஞ்சு போட்டியில ஜெயிங்க!']],
+'Write the letter':[['Look at the letter and the numbered dots.','எழுத்தையும் எண் போட்ட புள்ளிகளையும் பாருங்க.'],['Start at number 1 and follow the arrows with your finger.','எண் ஒன்றுல தொடங்கி அம்புக்குறியைப் பின்பற்றி விரலால எழுதுங்க.'],['Press Watch to see how it is written.','எப்படி எழுதணும்னு பார்க்க Watch அழுத்துங்க.']],
+'Read aloud':[['A Tamil word or sentence appears, with no help.','உதவி இல்லாம ஒரு தமிழ்ச் சொல் வரும்.'],['Read it out loud into the mic.','அதை மைக்ல சத்தமா படிங்க.'],['தமிழ்மொழி அக்கா tells you if it was right.','சரியான்னு அக்கா சொல்லுவாங்க.']],
+'Spoken or standard':[['You see a Tamil sentence.','ஒரு தமிழ் வாக்கியம் வரும்.'],['Find the home Tamil or book Tamil way of saying it.','அதை வீட்டுத் தமிழ்ல, புத்தகத் தமிழ்ல எப்படிச் சொல்லணும்னு கண்டுபிடிங்க.'],['Tap the right one.','சரியானதைத் தொடுங்க.']],
+'Teach தமிழ்மொழி அக்கா':[['தமிழ்மொழி அக்கா makes a mistake on purpose.','தமிழ்மொழி அக்கா வேணும்னே ஒரு தப்பு செய்வாங்க.'],['Find the mistake.','தப்பைக் கண்டுபிடிங்க.'],['Tap or type the right word to teach her.','சரியான சொல்லைச் சொல்லி அவங்களுக்குக் கத்துக்கொடுங்க.']],
+'Sharp ears':[['Listen carefully to the word.','சொல்லைக் கவனமா கேளுங்க.'],['Two words sound almost the same.','ரெண்டு சொல்லு கிட்டத்தட்ட ஒரே மாதிரி கேக்கும்.'],['Tap the one you heard.','நீங்க கேட்டதைத் தொடுங்க.']],
+'Tongue twister':[['Listen to the tongue twister.','நாப்பிறழ் வாக்கியத்தைக் கேளுங்க.'],['Say it into the mic, slowly first.','முதல்ல மெதுவா மைக்ல சொல்லுங்க.'],['Then try to say it fast!','அப்புறம் வேகமா சொல்லிப் பாருங்க!']]};
+function how83(name,game){const H=HOW83[name];if(!H)return false;document.getElementById('how83')?.remove();
+ const d=document.createElement('div');d.id='how83';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',T('How to play','எப்படி விளையாடுவது'));
+ d.innerHTML=`<div class="h83"><div class="h83h"><span class="h83i">?</span><div><small>${T('How to play','எப்படி விளையாடுவது')}</small><b>${esc(game?T(game[0],game[1]):name)}</b></div><button class="h83x" aria-label="${T('Close','மூடு')}">✕</button></div><ol>${H.map((s,i)=>`<li><span>${i+1}</span><div><b lang="ta">${esc(s[1])}</b><small>${esc(s[0])}</small></div></li>`).join('')}</ol><div class="h83b"><button class="h83s">🔊 ${T('Hear it','கேளுங்கள்')}</button>${game?`<button class="go h83p">▶ ${T('Play now','விளையாடுவோம்')}</button>`:''}</div></div>`;
+ document.body.appendChild(d);const close=()=>{d.remove();hush()};d.querySelector('.h83x').onclick=close;d.onclick=e=>{if(e.target==d)close()};
+ const say=async()=>{for(const s of H){if(!d.isConnected)return;await speak(s[1],s[0],{pose:'teach'})}};d.querySelector('.h83s').onclick=say;
+ if(game)d.querySelector('.h83p').onclick=()=>{d.remove();hush();HOWSEEN83(name,1);launch83(game)};
+ d.querySelector(game?'.h83p':'.h83x').focus();say();return true}
+const HOWSEEN83=(n,set)=>{try{const s=JSON.parse(localStorage.getItem('tm-how83')||'{}');if(set){s[n]=1;localStorage.setItem('tm-how83',JSON.stringify(s))}return!!s[n]}catch{return true}};
+let launch83=null,CARD83=-9e9;
+document.addEventListener('click',e=>{if(e.target.closest('#view .gmc [data-g],#view #sur'))CARD83=performance.now()},true);
+{const _l=launch;launch83=x=>_l(x);launch=function(x){if(Array.isArray(x)&&performance.now()-CARD83<800&&HOW83[x[0]]&&!HOWSEEN83(x[0])&&kid()&&isOpen('g',x[0])){HOWSEEN83(x[0],1);return how83(x[0],x)}return _l.apply(this,arguments)}}
+document.addEventListener('click',e=>{const h=e.target.closest('.h83t');if(!h)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const[i,j]=h.dataset.g.split('-');const g=GAMES()[i]?.[2]?.[j];if(g)how83(g[0],g)},true);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&document.getElementById('how83')){document.getElementById('how83').remove();hush()}});
+let RAF83=0;new MutationObserver(()=>{cancelAnimationFrame(RAF83);RAF83=requestAnimationFrame(add83)}).observe(document.getElementById('view'),{childList:true});
+function add83(){const c=document.querySelector('#view .gmc');if(!c||c.dataset.h83)return;c.dataset.h83=1;c.querySelectorAll('[data-g]').forEach(b=>{if(b.querySelector('.h83t'))return;const[i,j]=b.dataset.g.split('-'),g=GAMES()[i]?.[2]?.[j];if(!g||!HOW83[g[0]])return;b.insertAdjacentHTML('beforeend',`<span class="h83t" role="button" tabindex="0" data-g="${b.dataset.g}" aria-label="${T('How to play','எப்படி விளையாடுவது')} ${esc(g[0])}">? ${T('How to play','எப்படி?')}</span>`)})}
+{const st=document.createElement('style');st.textContent=`
+.gmc [data-g] .h83t{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;background:#fff;color:#7a2a8a;border:1.5px solid #e6d3ee;box-shadow:0 1px 3px #0001;cursor:pointer;z-index:2}
+.gmc [data-g] .h83t:hover{background:#f7eefa}
+#how83{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#1c0f2e8c;padding:16px;animation:h83f .2s ease}
+@keyframes h83f{from{opacity:0}}
+#how83 .h83{width:min(460px,100%);max-height:90vh;overflow:auto;background:#fffdf8;color:#2a1a33;border-radius:26px;box-shadow:0 20px 60px #0005;padding:20px 20px 18px;animation:h83u .25s cubic-bezier(.3,1.4,.5,1)}
+@keyframes h83u{from{transform:translateY(20px) scale(.96)}}
+#how83 .h83h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#how83 .h83i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#b23ade,#8a25c8);color:#fff;font-weight:900;font-size:24px}
+#how83 .h83h small{display:block;color:#8a6f95;font-weight:700;font-size:13px}#how83 .h83h b{font-size:21px;line-height:1.15}
+#how83 .h83x{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #eadfe8;background:#fff;color:#2a1a33;font-size:16px}
+#how83 ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#how83 li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #f0e4ee;border-radius:16px;padding:11px 12px}
+#how83 li>span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffe9a8;color:#7a4a00;font-weight:900}
+#how83 li b{display:block;font-size:16.5px;line-height:1.35}#how83 li small{display:block;color:#7a6470;font-size:13.5px;margin-top:2px}
+#how83 .h83b{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#how83 .h83b button{min-height:44px;padding:0 18px;border-radius:14px;font-weight:800}
+#how83 .h83s{background:#fff;border:1.5px solid #e6d3ee;color:#5b2a6b}`;document.head.appendChild(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 /* ---------- start ---------- */

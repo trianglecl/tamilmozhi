@@ -1569,20 +1569,7 @@ body[data-tool=eraser] :is(canvas#dc,#cpc){cursor:url("data:image/svg+xml,%3Csvg
 .cn3 svg{width:18px;height:18px}
 .s3{display:none!important}
 #novc{display:none!important}
-/* professional header */
-html body #top{background:light-dark(#ffffff,#1c1440)!important;border-bottom:1px solid light-dark(#efe4ee,#2e2659);box-shadow:0 1px 0 #0000000a,0 6px 18px -10px #2a1a2440!important;padding-top:10px!important;padding-bottom:10px!important}
-html body #top::after{display:none!important}
-#top #brand{font-weight:800;letter-spacing:-.01em}
-#nav button{font-weight:650;border-radius:12px!important;color:light-dark(#3b2a44,#e9e0f7)}
-#nav button:hover{background:light-dark(#f7eef6,#2a2160)}
-html body #nav button[aria-current=page]{background:light-dark(#fbe7f1,#3a2a7a)!important;color:light-dark(#a3124f,#fff)!important;border:0!important;box-shadow:inset 0 0 0 1px light-dark(#f3c1d8,#5b49b0)!important}
-html body #nav button[aria-current=page] svg{color:inherit}
-html body #stars{display:inline-flex!important;align-items:center;gap:6px;height:38px;padding:0 12px 0 6px;border-radius:99px;background:light-dark(#fff8e1,#3a2f12);border:1px solid light-dark(#f3d77a,#6b5520);color:light-dark(#7a4a00,#ffe7a3);font-weight:800;font-variant-numeric:tabular-nums}
-html body #stars svg{width:24px!important;height:24px!important}
-html body #tools>button{height:40px;min-height:40px;border-radius:12px!important;border:1px solid light-dark(#eadfe8,#3a2f6b)!important;background:light-dark(#fff,#241a52)!important;box-shadow:0 1px 2px #0000000d!important}
-html body #tools>button:hover{border-color:light-dark(#d9bfd2,#5b49b0)!important}
-#vypr{background:linear-gradient(90deg,#5a1fb0,#a3124f 55%,#5a1fb0)!important;height:36px}
-#vypr .vyp1 b{background:#fff;color:#a3124f}
+#ln{display:none!important}
 /* floating letters: gentle drift */
 @keyframes fl79{0%{transform:translate3d(0,0,0) rotate(-3deg)}25%{transform:translate3d(6px,-9px,0) rotate(1deg)}50%{transform:translate3d(-3px,-16px,0) rotate(4deg)}75%{transform:translate3d(-8px,-7px,0) rotate(0deg)}100%{transform:translate3d(0,0,0) rotate(-3deg)}}
 html body #tlt b{animation:fl79 var(--f79,9s) ease-in-out infinite!important;animation-delay:var(--d79,0s)!important;will-change:transform}
@@ -1591,5 +1578,5 @@ html body #tlt b:nth-child(2n){--f79:11s;--d79:-3s}html body #tlt b:nth-child(3n
 </style>
 <dialog id="dlg"></dialog>
 <script>const SCENERY=[["lagoon", "Lagoon morning", "கடற்கழி காலை", "#8ed8f5", "#fff0d6", "#f2c790", "🌤️"], ["sunset", "Golden sunset", "பொன் மாலை", "#ff9e7a", "#ffe9b0", "#d98a5f", "🌇"], ["night", "Moonlit night", "நிலா இரவு", "#141347", "#7a55a8", "#4a3f8a", "🌙"], ["rain", "Rainy day", "மழை நாள்", "#7fa9c4", "#d3e6ea", "#b8895f", "🌧️"], ["pongal", "Pongal festival", "பொங்கல் விழா", "#ffcf7a", "#fff6da", "#e59a62", "🎊"], ["paddy", "Paddy field", "வயல்வெளி", "#8ed8f5", "#fff0d6", "#7fb552", "🌾"], ["beach", "Sunny beach", "கடற்கரை", "#6fd0f5", "#fdf6e2", "#ffe3ae", "🏖️"], ["garden", "Flower garden", "பூந்தோட்டம்", "#a7e3f7", "#f6fbd8", "#9ed477", "🌷"], ["class", "Classroom", "வகுப்பறை", "#8ed8f5", "#fff0d6", "#f2c790", "🏫"], ["dusk", "Purple evening", "அந்தி மாலை", "#3a1a7a", "#ff9ec4", "#6b3f9e", "🛕"], ["space", "Space trip", "விண்வெளி", "#120f3d", "#5a3a94", "#4a3f8a", "🚀"], ["temple", "Temple at dawn", "கோயில் விடியல்", "#ff9e7a", "#ffe9b0", "#d98a5f", "🛕"], ["tfest", "Temple festival", "கோயில் திருவிழா", "#ffcf7a", "#fff6da", "#e59a62", "🪔"], ["kite", "Kite day", "பட்டம் விடும் நாள்", "#8ed8f5", "#fff0d6", "#7fb552", "🪁"], ["fire", "Firefly night", "மின்மினி இரவு", "#141347", "#2f2a78", "#35508a", "✨"], ["starsea", "Starry sea", "விண்மீன் கடல்", "#120f3d", "#5a3a94", "#3a5cab", "🌊"], ["mtemple", "Moonlit temple", "நிலவில் கோயில்", "#141347", "#7a55a8", "#4a3f8a", "🌕"]];
-try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;if(t)document.documentElement.dataset.theme=t}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798070842"></script><script src="icons.js?v=1798070842"></script><script src="content.js?v=1798070842"></script><script src="world.js?v=1798070842"></script><script src="songs.js?v=1798070842"></script><script src="vary.js?v=1798070842"></script><script src="voice.js?v=1798070842"></script><script src="app.js?v=1798070842"></script>
+try{const t=JSON.parse(localStorage.getItem("tamilini.v1")||"{}").th;if(t)document.documentElement.dataset.theme=t}catch(e){};document.body.dataset.sc=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"night":"lagoon"</script><script src="tamil-style.js?v=1798071220"></script><script src="icons.js?v=1798071220"></script><script src="content.js?v=1798071220"></script><script src="world.js?v=1798071220"></script><script src="songs.js?v=1798071220"></script><script src="vary.js?v=1798071220"></script><script src="voice.js?v=1798071220"></script><script src="app.js?v=1798071220"></script>
 <noscript><h1>Tamilmozhi தமிழ்மொழி</h1><p>Tamilmozhi akka is a friendly Tamil teacher for children aged 3 to 12. Learn spoken Tamil with lessons, songs, cinematic stories, games, a 50 level exam and your own cartoon studio. No reading needed.</p></noscript></body></html>

@@ -45,7 +45,7 @@ async function speak(ta,en='',o={}){hush();lastSp=performance.now();const id=say
 /* ---------- voice in ---------- */
 const SR=!inClaude&&(window.SpeechRecognition||window.webkitSpeechRecognition);
 let SRoff=false;const canHear=()=>dict&&!dictOff?'claude':(SR&&!SRoff)||rec80ok()?'browser':'none';let stopHear=null;
-function hear(onP,long){hush();const quiet=long?3200:1700,k=canHear();
+function hear(onP,long){hush();const quiet=long?1900:950,k=canHear();
  return new Promise((res,rej)=>{let fin='',part='',t,done=false,off=[];const out=()=>(fin+' '+part).replace(/\s+/g,' ').trim();
  const end=(err)=>{if(done)return;done=true;clearTimeout(t);off.forEach(f=>f());stopHear=null;const x=out();x||!err?res(x):rej(err)};
  const arm=ms=>{clearTimeout(t);t=setTimeout(()=>stopHear?.(),ms)};
@@ -54,9 +54,9 @@ function hear(onP,long){hush();const quiet=long?3200:1700,k=canHear();
   stopHear=()=>{if(stopping)return;stopping=true;dict.stop().catch(()=>{}).then(()=>end())};
   dict.start({language:'ta'}).catch(e=>{if(['unavailable','not_granted'].includes(e.code))dictOff=true;end(e)});
  }else if(k=='browser'){const r=new SR();r.lang=kid()?.d==2?'ta-IN':'ta-LK';r.interimResults=true;r.continuous=true;
-  r.onresult=e=>{fin='';part='';for(const q of e.results)q.isFinal?fin+=' '+q[0].transcript:part+=q[0].transcript;onP(out());arm(quiet)};
+  r.onresult=e=>{fin='';part='';for(const q of e.results)q.isFinal?fin+=' '+q[0].transcript:part+=q[0].transcript;onP(out());arm(part||long?quiet:450)};
   r.onerror=e=>{if(['not-allowed','service-not-allowed','language-not-supported'].includes(e.error))SRoff=true;end({code:e.error})};r.onend=()=>end();
-  stopHear=()=>{r.stop();setTimeout(end,900)};try{r.start();arm(10000)}catch(e){end({code:'x'})}
+  stopHear=()=>{r.stop();setTimeout(end,250)};try{r.start();arm(10000)}catch(e){end({code:'x'})}
  }else rej({code:'none'})})}
 
 /* ---------- Tamil helpers ---------- */
@@ -3167,7 +3167,7 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],mt=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
  let mr;try{mr=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:undefined)}catch{try{src.disconnect()}catch{}return rej({code:'x'})}
  const parts=[];mr.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
- let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1500:900,wait0=9000;
+ let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1100:650,wait0=9000;
  const finish=async(send)=>{if(done)return;done=true;clearInterval(iv);stopHear=null;try{src.disconnect();an.disconnect();z80.disconnect()}catch{}micIdle80();
   await new Promise(r=>{mr.onstop=r;try{mr.state!='inactive'?mr.stop():r()}catch{r()}});
   const loud=spoke||deadAn||peak===0||peak>Math.max(.01,floor*2);if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');

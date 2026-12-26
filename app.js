@@ -2207,6 +2207,7 @@ function vyHome(){const k=kid(),L=k.studio||[];VY=null;const o=$('#vys');cancelA
 
 /* ---------- listening: one browser microphone session kept open, so the browser asks only once ---------- */
 let SRI=null,SRlive=false,SRcb=null,SRn=0,SRuse=0,SRtimer=0;
+const MOB103=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 function srOpen(lang){if(SRI&&SRlive){if(SRI.lang!=lang){/* language changed: keep the session, results still come */}return true}
  const me=new SR();SRI=me;SRI.lang=lang;SRI.continuous=true;SRI.interimResults=true;SRI.maxAlternatives=1;SRn=0;
  SRI.onresult=e=>{if(me!==SRI)return;SRn=e.results.length;SRcb?.res(e)};
@@ -2225,7 +2226,7 @@ function hear(onP,long){hush();const quiet=long?2200:1000,qf=long?1400:350,k=can
   stopHear=()=>{if(stopping)return;stopping=true;dict.stop().catch(()=>{}).then(()=>end())};
   dict.start({language:'ta'}).catch(e=>{if(['unavailable','not_granted'].includes(e.code))dictOff=true;end(e)});
  }else if(k=='browser'){const lang=kid()?.d==2?'ta-IN':'ta-LK',base=SRlive?SRn:0;
-  SRcb={res:e=>{fin='';part='';for(let i=base;i<e.results.length;i++){const q=e.results[i];q.isFinal?fin+=' '+q[0].transcript:part+=q[0].transcript}onP(out());arm(part.trim()?quiet:qf)},err:e=>end({code:e.error}),gone:()=>end()};
+  let cap103=0;SRcb={res:e=>{if(!cap103&&MOB103()){cap103=setTimeout(()=>{if(!done)stopHear?.()},2000)}fin='';part='';for(let i=base;i<e.results.length;i++){const q=e.results[i];q.isFinal?fin+=' '+q[0].transcript:part+=q[0].transcript}onP(out());arm(part.trim()?quiet:qf)},err:e=>end({code:e.error}),gone:()=>end()};
   stopHear=()=>end();
   if(!srOpen(lang))end({code:'x'});else{arm(10000);setTimeout(()=>{if(!done)stopHear?.()},long?15000:8000)}
  }else rej({code:'none'})})}

@@ -3374,6 +3374,49 @@ function stepHi(box,k){box?.querySelectorAll('figure').forEach(f=>{const n=+f.da
 .stp figure.dn{opacity:.55}
 .stp .sar{color:#c9b3c0;font:700 22px system-ui;margin:0 1px}
 @media(max-width:560px){.stp canvas{width:54px;height:54px}.stp .sar{font-size:16px}}`;document.head.append(st)}
+/* ---------- phones: stories, cartoon playback and dance open in landscape ---------- */
+const LS106={k:''};
+const phone106=()=>(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))&&Math.min(screen.width,screen.height)<600;
+function lsEnter(k){if(!phone106())return;const was=LS106.k;LS106.k=k;document.body.classList.remove('ls-ms','ls-vy','ls-dance');document.body.classList.add('ls106','ls-'+k);
+ if(!was){try{const d=document.documentElement,p=d.requestFullscreen?.({navigationUI:'hide'})||d.webkitRequestFullscreen?.();Promise.resolve(p).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}catch{}}
+ if(!$('#rot106')){document.body.insertAdjacentHTML('beforeend',`<div id="rot106" role="dialog" aria-modal="true" aria-labelledby="rot106h"><div class="rph" aria-hidden="true"><i></i></div><h2 id="rot106h">${T('Turn your phone sideways','போனைச் சாய்த்துப் பிடியுங்கள்')}</h2><p>${T('Stories and dances look best wide.','கதைகளும் நடனமும் அகலமாகப் பார்க்க அழகு.')}</p><button id="rot106x">${T('Keep it upright','இப்படியே பார்க்கிறேன்')}</button></div>`);
+  $('#rot106x').onclick=()=>{document.body.classList.add('ls106up')}}}
+function lsExit(){if(!LS106.k)return;LS106.k='';document.body.classList.remove('ls106','ls106up','ls-ms','ls-vy','ls-dance');
+ try{screen.orientation?.unlock?.()}catch{}try{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else if(document.webkitFullscreenElement)document.webkitExitFullscreen?.()}catch{}}
+{const _pm=playMoral;playMoral=function(i){if(isOpen('ms',i))lsEnter('ms');return _pm.apply(this,arguments)}}
+{const _vp=vyPlay2;vyPlay2=function(n){if($('#vys')&&VY)lsEnter('vy');return _vp.apply(this,arguments)}}
+{const _st=studio;studio=function(t){if(t=='dance')lsEnter('dance');else if(LS106.k=='dance')lsExit();return _st.apply(this,arguments)}}
+setInterval(()=>{const k=LS106.k;if(!k)return;
+ if(k=='ms'&&!document.querySelector('#view .ms'))lsExit();
+ else if(k=='vy'&&!$('#vyply'))lsExit();
+ else if(k=='dance'&&!document.querySelector('#view .tabs [data-t="dance"][aria-selected="true"]'))lsExit()},500);
+{const st=document.createElement('style');st.id='ls106';st.textContent=`
+#rot106{display:none}
+@media (orientation:portrait){body.ls106:not(.ls106up) #rot106{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;text-align:center;background:linear-gradient(160deg,#2a1150,#5b1145);color:#fff}}
+#rot106 h2{margin:14px 0 0;font-size:22px;color:#fff}#rot106 p{margin:0;opacity:.85;font-size:15px}
+#rot106 button{margin-top:14px;background:transparent;border:1.5px solid #ffffff66;color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+#rot106 .rph{width:64px;height:104px;border:4px solid #fff;border-radius:14px;position:relative;animation:rph106 2.2s ease-in-out infinite}
+#rot106 .rph i{position:absolute;left:50%;bottom:6px;width:12px;height:4px;margin-left:-6px;border-radius:4px;background:#fff}
+@keyframes rph106{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#rot106 .rph{animation:none;transform:rotate(-90deg)}}
+@media (orientation:landscape) and (max-height:600px){
+ body.ls-ms #view .ms{position:fixed;inset:0;z-index:9000;margin:0;background:#120a1f;display:grid;grid-template-columns:1fr minmax(200px,30%);grid-template-rows:auto 1fr auto auto;gap:6px 12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden;color:#fff}
+ body.ls-ms #view .ms>.msh{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0;color:#fff}
+ body.ls-ms #view .ms>.msh b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.ls-ms #view .ms>.msh button{padding:6px 12px;font-size:13px}
+ body.ls-ms #view .ms>:nth-child(2){grid-column:1;grid-row:2/5;min-height:0;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:14px;overflow:hidden}
+ body.ls-ms #view .ms .mscap{grid-column:2;grid-row:2;align-self:center;margin:0;background:#ffffff12;border-radius:12px;padding:10px;color:#fff}
+ body.ls-ms #view .ms .mscap .ta{font-size:17px;line-height:1.45;color:#fff}body.ls-ms #view .ms .mscap .rm,body.ls-ms #view .ms .mscap .en{font-size:12.5px;color:#ffffffbb}
+ body.ls-ms #view .ms .msctl{grid-column:2;grid-row:3;margin:0;gap:6px;flex-wrap:nowrap}body.ls-ms #view .ms .msctl button{flex:1;padding:8px 6px;font-size:13px;min-width:0}
+ body.ls-ms #view .ms .msdots{grid-column:2;grid-row:4;margin:0}
+ body.ls-ms #view .ms button:not(.go){color:#3a2a35;background:#fff}body.ls-ms #view .ms button:disabled{opacity:.45}
+ body.ls-dance #vypr{display:none!important}
+ body.ls-ms #ftbar,body.ls-ms #bn,body.ls-ms .bn,body.ls-ms #tabbar{display:none!important}
+ body.ls-vy #vyply{position:fixed;inset:0;z-index:9000;padding:0;display:flex;flex-direction:column;justify-content:center;background:#000}
+ body.ls-vy #vyply .cine{flex:1;min-height:0;max-height:none;width:100%;aspect-ratio:auto;border-radius:0}
+ body.ls-vy #vyply #vycap{margin:4px 70px 6px;font-size:14px;text-align:center;color:#fff}
+ body.ls-vy #vyply .vypc{position:absolute;top:10px;right:max(10px,env(safe-area-inset-right));margin:0}
+}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 /* ---------- start ---------- */

@@ -3539,6 +3539,96 @@ document.addEventListener('pointerout',e=>{if(HOV112&&!HOV112.contains(e.related
 #mh112 h2{text-align:center;margin:6px 0 4px;font-size:21px;color:#2b1d27}#mh112 p{text-align:center;color:#6b5a66;margin:0 0 12px;font-size:14.5px}
 #mh112 ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.45}#mh112 li::marker{color:#c2134f;font-weight:800}
 #mh112 .mhb{display:grid;gap:8px}#mh112 .mhb button{min-height:46px;border-radius:14px;font-weight:800;font-size:15px}`;document.head.append(st)}
+/* ---------- e113: 24/7 help chat (bottom-right): answers common problems step by step ---------- */
+const HP113={
+ mic:{k:/mic|microphone|hear me|detect|not hear|listen|kekk|ketk|kekala|pesura|pesurathu|kathai|ஒலிவாங்கி|மைக்|கேட்க/i,
+  q:['The microphone is not working','ஒலிவாங்கி வேலை செய்யவில்லை'],
+  a:()=>[T('Let\u2019s fix the microphone. Most of the time it is muted in the computer or phone settings.','ஒலிவாங்கியைச் சரிசெய்வோம். பெரும்பாலும் அது அமைப்புகளில் நிறுத்தப்பட்டிருக்கும்.'),
+   '<ol>'+(MUTESTEPS[OS112]||MUTESTEPS.win).map(x=>`<li>${T(x[0],x[1])}</li>`).join('')+`<li>${T('Use Google Chrome or Microsoft Edge. The mic does not work inside other apps\u2019 built-in browsers.','Chrome அல்லது Edge பயன்படுத்துங்கள்.')}</li></ol>`],
+  b:[['mictest',['Run a mic check','ஒலிவாங்கி சோதனை']]]},
+ sound:{k:/no sound|can.?t hear (her|akka)|voice|volume|silent|speaker|saththam|sound varala|kural|ஒலி இல்லை|சத்தம்/i,
+  q:['I can\u2019t hear தமிழ்மொழி அக்கா','அக்காவின் குரல் கேட்கவில்லை'],
+  a:()=>[T('Let\u2019s get her voice back:','அக்காவின் குரலைத் திரும்பப் பெறுவோம்:'),`<ol><li>${T('Turn the device volume up. On iPhone, switch off the silent switch on the side.','சாதனத்தின் ஒலியைக் கூட்டுங்கள். iPhone-இல் பக்கவாட்டு silent switch-ஐ அணையுங்கள்.')}</li><li>${T('Tap anywhere on the page once: browsers play sound only after a tap.','பக்கத்தில் ஒருமுறை தொடுங்கள்.')}</li><li>${T('Check the ♪ button at the top is not crossed out.','மேலே உள்ள ♪ பொத்தானைப் பாருங்கள்.')}</li><li>${T('Still quiet? Reload the page.','இன்னும் இல்லையா? பக்கத்தை மீண்டும் ஏற்றுங்கள்.')}</li></ol>`]},
+ slow:{k:/slow|late|lag|wait|loading|takes long|late ah|மெதுவ|தாமத/i,
+  q:['Replies are slow','பதில் தாமதமாகிறது'],
+  a:()=>[T('Replies need the internet. To make them faster:','பதில்களுக்கு இணையம் தேவை. வேகமாக்க:'),`<ol><li>${T('Use Wi-Fi or a strong mobile signal.','Wi-Fi அல்லது நல்ல இணையம் பயன்படுத்துங்கள்.')}</li><li>${T('Close other tabs and apps that use video or downloads.','மற்ற tabs, செயலிகளை மூடுங்கள்.')}</li><li>${T('Speak clearly, then stop: she answers as soon as you pause.','தெளிவாகப் பேசி நிறுத்துங்கள்.')}</li><li>${T('Reload the page (Ctrl+F5 on a computer).','பக்கத்தை மீண்டும் ஏற்றுங்கள்.')}</li></ol>`]},
+ dark:{k:/dark|black|colou?r|samsung|night|இருட்டு|நிறம்/i,
+  q:['The colours look dark or wrong','நிறங்கள் இருட்டாகத் தெரிகின்றன'],
+  a:()=>[T('Some phones (Samsung Internet) force their own dark mode on websites.','சில போன்கள் தானாக இருட்டு நிறம் போடுகின்றன.'),`<ol><li>${T('In Samsung Internet: ☰ Menu → Settings → Dark mode → turn it off (or choose Light theme for websites).','Samsung Internet: ☰ → Settings → Dark mode → அணையுங்கள்.')}</li><li>${T('Or open tamilmozhi.app in Google Chrome.','அல்லது Chrome-இல் திறவுங்கள்.')}</li></ol>`]},
+ login:{k:/log ?in|sign ?in|password|account|email|login|கணக்கு|கடவுச்சொல்/i,
+  q:['Log in or account help','உள்நுழைவு / கணக்கு உதவி'],
+  a:()=>[T('Accounts are for grown-ups and keep progress safe on every device.','கணக்குகள் பெரியவர்களுக்கானவை; முன்னேற்றம் எல்லா சாதனத்திலும் இருக்கும்.'),`<ol><li>${T('Tap <b>Log in</b> at the top, then <b>Create account</b> with a parent email.','மேலே <b>Log in</b> → <b>Create account</b>.')}</li><li>${T('Forgot the password? Choose <b>Log in</b> → <b>Forgot password</b> and check your email.','கடவுச்சொல் மறந்தால் <b>Forgot password</b>.')}</li><li>${T('Once you log in, your child\u2019s progress is saved online.','உள்நுழைந்தால் முன்னேற்றம் இணையத்தில் சேமிக்கப்படும்.')}</li></ol>`],
+  b:[['login',['Open Log in','உள்நுழை']]]},
+ pay:{k:/pay|price|plan|premium|family|subscri|refund|cancel|money|card|charge|kaasu|panam|விலை|பணம்|திட்டம்/i,
+  q:['Plans, payment or refund','திட்டம், கட்டணம், பணம் திரும்ப'],
+  a:()=>[T('Plans and payments:','திட்டங்களும் கட்டணமும்:'),`<ul><li><b>Free</b> – ${T('1 learner, first lessons and levels','1 கற்பவர், முதல் பாடங்கள்')}</li><li><b>Premium</b> – $${PLANS.premium.m}/${T('month','மாதம்')} ${T('or','அல்லது')} $${PLANS.premium.y}/${T('month yearly','மாதம், ஆண்டுக்கு')}</li><li><b>Family</b> – $${PLANS.family.m}/${T('month','மாதம்')}, ${T('up to 5 children','5 குழந்தைகள் வரை')}</li></ul><p>${T('Payments are handled safely by our reseller Freemius. You can ask for a full refund within 14 days, and cancel any time from the link in your receipt email.','கட்டணம் Freemius மூலம் பாதுகாப்பாக. 14 நாட்களுக்குள் முழுப் பணமும் திரும்பப் பெறலாம்.')}</p>`],
+  b:[['price',['See plans','திட்டங்களைப் பார்']]]},
+ lost:{k:/lost|progress|coins|stars|gone|reset|disappear|missing|போய்விட்ட|காணவில்லை/i,
+  q:['My progress or coins are gone','முன்னேற்றம் காணவில்லை'],
+  a:()=>[T('Progress is saved in this browser. It can look empty if you use another browser or device, or if browsing data was cleared.','முன்னேற்றம் இந்த உலாவியில் சேமிக்கப்படும்.'),`<ol><li>${T('Use the same browser and device as before.','முன்பு பயன்படுத்திய அதே உலாவியைப் பயன்படுத்துங்கள்.')}</li><li>${T('Log in with a parent account to save progress online and use it on any device.','பெற்றோர் கணக்கில் உள்நுழைந்தால் எந்தச் சாதனத்திலும் கிடைக்கும்.')}</li></ol>`],
+  b:[['login',['Open Log in','உள்நுழை']]]},
+ kids:{k:/child|kid|profile|add (a )?(child|kid)|switch|sister|brother|name|age|குழந்தை|பெயர்/i,
+  q:['Add or switch a child','குழந்தையைச் சேர்க்க / மாற்ற'],
+  a:()=>[T('Tap the child\u2019s picture at the top right. There you can switch child, change name and age, or add another child (Family plan for more than one).','மேலே வலப்பக்கம் உள்ள குழந்தையின் படத்தைத் தொடுங்கள்.')],b:[['me',['Open my profile','என் சுயவிவரம்']]]},
+ rotate:{k:/landscape|rotate|portrait|sideways|turn|thirupp|சாய்/i,
+  q:['The screen turns sideways','திரை சாய்கிறது'],
+  a:()=>[T('Stories, drawing and colouring look best sideways on a phone. If you prefer, tap <b>Keep it upright</b>. To stop the phone turning, switch on rotation lock.','கதை, ஓவியம் போனில் அகலமாக அழகு. விரும்பினால் <b>Keep it upright</b> அழுத்துங்கள்.')]},
+ install:{k:/install|app|home screen|download|play store|shortcut|நிறுவ/i,
+  q:['Install it like an app','செயலியாக நிறுவ'],
+  a:()=>[T('Add it to your home screen:','முகப்புத் திரையில் சேர்க்க:'),`<ul><li><b>Android Chrome</b>: ⋮ → <b>Add to Home screen</b></li><li><b>iPhone Safari</b>: ⬆️ Share → <b>Add to Home Screen</b></li><li><b>${T('Computer','கணினி')}</b>: ${T('the install icon at the right of the address bar','முகவரிப் பட்டையின் வலப்பக்க நிறுவல் குறி')}</li></ul>`]},
+ human:{k:/human|person|contact|email|call|talk to (someone|team)|manager|complain|support team|தொடர்பு/i,
+  q:['Talk to a person','ஒருவரிடம் பேச'],
+  a:()=>[T('Write to our team at <a href="mailto:info@tamilmozhi.app">info@tamilmozhi.app</a>. Tell us your device and what happened, and we will reply as soon as we can.','எங்கள் குழுவுக்கு <a href="mailto:info@tamilmozhi.app">info@tamilmozhi.app</a> எழுதுங்கள்.')]}};
+const HPQ113=['mic','sound','slow','pay','login','lost'];
+function hpFind113(t){const x=t.toLowerCase();let best=null,bs=0;for(const[id,h]of Object.entries(HP113)){const m=x.match(new RegExp(h.k.source,'gi'));const sc=m?m.length:0;if(sc>bs){bs=sc;best=id}}return best}
+function helpChat113(){let w=$('#hc113');if(w){w.classList.toggle('open');if(w.classList.contains('open'))w.querySelector('input')?.focus();return}
+ w=document.createElement('div');w.id='hc113';w.className='open';w.setAttribute('role','dialog');w.setAttribute('aria-label',T('Help','உதவி'));
+ w.innerHTML=`<div class="hch"><span class="hcf">${face()}</span><div><b>${T('Tamilmozhi Help','தமிழ்மொழி உதவி')}</b><small><i></i>${T('Here 24 hours, every day','24 மணி நேரமும்')}</small></div><button class="hcx" aria-label="${T('Close','மூடு')}">${IK('x')}</button></div><div class="hcm" id="hcm" aria-live="polite"></div><div class="hcq" id="hcq"></div><form class="hcf2" id="hcform"><input id="hci" autocomplete="off" placeholder="${T('Type your problem…','உங்கள் பிரச்சினையை எழுதுங்கள்…')}" aria-label="${T('Your question','உங்கள் கேள்வி')}"><button aria-label="${T('Send','அனுப்பு')}">${IK('paper-plane')}</button></form>`;
+ document.body.append(w);
+ const M=$('#hcm'),add=(who,html,btns)=>{const d=document.createElement('div');d.className='hcb '+who;d.innerHTML=html+(btns?`<div class="hcbt">${btns.map(([a,l])=>`<button data-a="${a}">${T(l[0],l[1])}</button>`).join('')}</div>`:'');M.append(d);M.scrollTop=M.scrollHeight;
+  d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a))};
+ const act=a=>{if(a=='mictest'){w.classList.remove('open');micTest111()}else if(a=='login'){w.classList.remove('open');(typeof acDlg=='function'&&AC_ON)?acDlg('in'):go('home')}else if(a=='price'){w.classList.remove('open');go('price')}else if(a=='me'){w.classList.remove('open');typeof me=='function'&&me()}else if(HP113[a])answer(a)};
+ const chips=()=>{$('#hcq').innerHTML=HPQ113.map(id=>`<button data-q="${id}">${T(HP113[id].q[0],HP113[id].q[1])}</button>`).join('')+`<button data-q="more">${T('More…','மேலும்…')}</button>`;
+  $('#hcq').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{if(b.dataset.q=='more'){add('me',T('More topics','மேலும்'));add('bot',T('Pick a topic:','ஒன்றைத் தேர்ந்தெடுங்கள்:'),Object.keys(HP113).filter(k=>!HPQ113.includes(k)).map(k=>[k,HP113[k].q]))}else{add('me',esc(T(HP113[b.dataset.q].q[0],HP113[b.dataset.q].q[1])));answer(b.dataset.q)}})};
+ const answer=id=>{const h=HP113[id];const typing=document.createElement('div');typing.className='hcb bot typ';typing.innerHTML='<i></i><i></i><i></i>';M.append(typing);M.scrollTop=M.scrollHeight;
+  setTimeout(()=>{typing.remove();const [p,more]=h.a();add('bot',`<p>${p}</p>${more||''}<p class="hcend">${T('Did that fix it? If not, tell me more or pick another topic.','சரியானதா? இல்லையென்றால் மேலும் சொல்லுங்கள்.')}</p>`,[...(h.b||[]),['human',HP113.human.q]].map(([a,l])=>[a,l]))},550)};
+ const free=async t=>{add('me',esc(t));const id=hpFind113(t);if(id)return answer(id);
+  if(aiOn()){const typing=document.createElement('div');typing.className='hcb bot typ';typing.innerHTML='<i></i><i></i><i></i>';M.append(typing);
+   const r=await ai(`You are the friendly support helper of Tamilmozhi (tamilmozhi.app), a website where the cartoon teacher Tamilmozhi akka teaches children aged 3-12 to speak Tamil (Learn, Talk, Play, Exam, stories, drawing, songs). Plans: Free, Premium $${PLANS.premium.m}/month, Family $${PLANS.family.m}/month; payments via Freemius, 14-day refund. Contact: info@tamilmozhi.app. Answer the parent's question in 2-5 short sentences with clear steps, in the language they used. Question: ${t}\nReturn JSON {"reply":"..."}`).catch(()=>null);typing.remove();
+   if(r?.reply)return add('bot',`<p>${esc(r.reply)}</p>`,[['human',HP113.human.q]])}
+  add('bot',`<p>${T('I am not sure I understood. Pick the topic that is closest, or write to our team.','புரியவில்லை. அருகிலுள்ள தலைப்பைத் தேர்ந்தெடுங்கள்.')}</p>`,[...HPQ113.map(k=>[k,HP113[k].q]),['human',HP113.human.q]])};
+ $('#hcform').onsubmit=e=>{e.preventDefault();const t=$('#hci').value.trim();if(!t)return;$('#hci').value='';free(t)};
+ w.querySelector('.hcx').onclick=()=>w.classList.remove('open');
+ add('bot',`<p>${T(`Hi! I\u2019m here to help${kid()?'':''}. What\u2019s the problem?`,'வணக்கம்! என்ன பிரச்சினை?')}</p>`);chips();setTimeout(()=>$('#hci')?.focus(),50)}
+{const b=document.createElement('button');b.id='hcbtn113';b.setAttribute('aria-label',T('Help, 24 hours','உதவி'));b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12Z"/><path d="M9.3 9.6a2.7 2.7 0 0 1 5.2 1c0 1.8-2.5 2.2-2.5 3.6M12 17.2h.01"/></svg><span>${T('Help','உதவி')}</span>`;
+ b.onclick=()=>helpChat113();addEventListener('load',()=>document.body.append(b));if(document.readyState=='complete')document.body.append(b)}
+{const st=document.createElement('style');st.id='e113';st.textContent=`
+#hcbtn113{position:fixed;right:18px;bottom:20px;z-index:8500;display:inline-flex;align-items:center;gap:7px;height:50px;padding:0 18px 0 14px;border-radius:999px;border:0;background:#a3124f;color:#fff;font-weight:800;font-size:15px;box-shadow:0 8px 24px #a3124f55;cursor:pointer}
+#hcbtn113 svg{width:24px;height:24px}#hcbtn113:hover{background:#8a0f43}
+body.ls106 #hcbtn113,body:has(#vys) #hcbtn113,body:has(#hc113.open) #hcbtn113,body:has(#mh112) #hcbtn113,body:has(#mt111) #hcbtn113{display:none}
+#hc113{position:fixed;right:18px;bottom:20px;z-index:8600;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100dvh - 110px));display:none;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 24px 60px #2b1d2740;overflow:hidden;color:#2b1d27;font-size:14.5px}
+#hc113.open{display:flex;animation:hc113 .22s ease-out}@keyframes hc113{from{opacity:0;transform:translateY(14px) scale(.98)}}
+#hc113 .hch{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(120deg,#a3124f,#6b1a7a);color:#fff}
+#hc113 .hcf{width:40px;height:40px;border-radius:50%;background:#ffe9c7;overflow:hidden;flex:none;display:grid;place-items:center}#hc113 .hcf svg{width:100%;height:100%}
+#hc113 .hch b{display:block;font-size:16px}#hc113 .hch small{display:flex;align-items:center;gap:5px;font-size:12.5px;opacity:.9}#hc113 .hch small i{width:8px;height:8px;border-radius:50%;background:#3ddc84;display:inline-block}
+#hc113 .hch>div{flex:1;min-width:0}#hc113 .hcx{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff22;color:#fff;display:grid;place-items:center;padding:0}#hc113 .hcx svg{width:18px;height:18px}
+#hc113 .hcm{flex:1;overflow:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:8px;background:#fbf7fa}
+#hc113 .hcb{max-width:88%;padding:9px 12px;border-radius:16px;line-height:1.45;word-wrap:break-word}
+#hc113 .hcb p{margin:0 0 6px}#hc113 .hcb p:last-child{margin:0}#hc113 .hcb ol,#hc113 .hcb ul{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px}
+#hc113 .bot{align-self:flex-start;background:#fff;border:1px solid #eee3ea;border-bottom-left-radius:5px}
+#hc113 .me{align-self:flex-end;background:#a3124f;color:#fff;border-bottom-right-radius:5px}
+#hc113 .hcend{color:#7a6873;font-size:13px}
+#hc113 .hcbt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#hc113 .hcbt button,#hc113 .hcq button{border:1.5px solid #e6d3df;background:#fff;color:#a3124f;border-radius:999px;padding:6px 11px;font-weight:700;font-size:13px;cursor:pointer}
+#hc113 .hcbt button,#hc113 .hcq button{width:auto!important;display:inline-flex!important;min-height:0!important;box-shadow:none!important;margin:0!important}#hc113 .hch small{color:#fff!important}#hc113 .hch b{color:#fff!important}
+#hc113 .hcbt button:hover,#hc113 .hcq button:hover{background:#fdf0f5;border-color:#a3124f}
+#hc113 .hcq{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid #f1e6ec;scrollbar-width:none}#hc113 .hcq button{flex:none}
+#hc113 .hcf2{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #f1e6ec}
+#hc113 .hcf2 input{flex:1;min-width:0;height:42px;border-radius:999px;border:1.5px solid #e6d3df;padding:0 14px;font:inherit}
+#hc113 .hcf2 button{width:42px;height:42px;border-radius:50%;border:0;background:#a3124f;color:#fff;display:grid;place-items:center;padding:0}#hc113 .hcf2 button svg{width:18px;height:18px}
+#hc113 .typ{display:flex;gap:4px;padding:12px}#hc113 .typ i{width:7px;height:7px;border-radius:50%;background:#c9b3c0;animation:ty113 1s infinite}#hc113 .typ i:nth-child(2){animation-delay:.15s}#hc113 .typ i:nth-child(3){animation-delay:.3s}
+@keyframes ty113{50%{transform:translateY(-4px);background:#a3124f}}
+@media(max-width:760px){#hcbtn113{bottom:84px;right:12px;height:46px;padding:0 14px 0 12px;font-size:14px}#hc113{right:8px;left:8px;width:auto;bottom:80px;height:calc(100dvh - 150px)}}
+@media(prefers-reduced-motion:reduce){#hc113.open{animation:none}}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 /* ---------- start ---------- */

@@ -2696,7 +2696,7 @@ const acRole=r=>({kid:T('Student','மாணவர்'),teacher:T('Teacher','ஆ
 const AGES=[[0,'3–5'],[1,'6–8'],[2,'9–12']];
 
 function acBtn(){let b=$('#acct');if(!AC_ON)return;if(!b){b=document.createElement('button');b.id='acct';$('#tools').insertBefore(b,$('#me'));b.onclick=()=>ACU?acMine():acDlg('in')}
- b.innerHTML=ACU?`<i>${esc((acName()[0]||'?').toUpperCase())}</i><span>${esc(acName())}</span>`:`<b>${IK('user')}</b><span>${T('Log in','உள்நுழை')}</span>`;b.classList.toggle('on',!!ACU);b.setAttribute('aria-label',ACU?T('My account','என் கணக்கு'):T('Log in or sign up','உள்நுழை'))}
+ b.innerHTML=ACU?`<i>${esc((acName()[0]||'?').toUpperCase())}</i><span>${esc(acName())}</span>`:`<b class="li105"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg></b><span>${T('Log in','உள்நுழை')}</span>`;b.classList.toggle('on',!!ACU);b.setAttribute('aria-label',ACU?T('My account','என் கணக்கு'):T('Log in or sign up','உள்நுழை'))}
 
 async function acInit(){if(!AC_ON)return;acBtn();try{await acLib()}catch{return}
  SB=supabase.createClient(AC_URL,AC_KEY,{auth:{storage:acStore,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -3270,10 +3270,10 @@ html body #brand{gap:10px}html body #brand span{font-size:22px;font-weight:800;l
  html body #stars{background:#fff8e6;border:1px solid #f4e2b5;border-radius:999px;padding:3px 9px;font-weight:700}
 }
 @media (min-width:761px){
- html body #tools #acct:not(.on){width:auto!important;height:40px!important;padding:0 14px 0 11px!important;display:inline-flex!important;align-items:center;gap:6px;background:#fff!important;border:1.5px solid #eadde6!important;border-radius:999px!important;color:#3a2a35;font-weight:700;margin-right:4px;max-width:none}
- html body #tools #acct:not(.on) b{display:grid!important;place-items:center}html body #tools #acct:not(.on) b svg{width:18px;height:18px}
- html body #tools #acct:not(.on) span{display:inline!important;overflow:visible}
- html body #tools #acct:not(.on):hover{background:#f7f0f5!important;border-color:#a3124f!important;color:#a3124f}
+ html body #tools#tools #acct#acct:not(.on){width:auto!important;height:40px!important;padding:0 16px 0 13px!important;display:inline-flex!important;align-items:center;gap:7px;background:#a3124f!important;border:0!important;border-radius:999px!important;color:#fff!important;font-weight:700;font-size:15px;letter-spacing:.1px;margin-right:6px;max-width:none;box-shadow:0 2px 6px rgba(163,18,79,.25)}
+ html body #tools#tools #acct#acct:not(.on) b{display:grid!important;place-items:center}html body #tools#tools #acct#acct:not(.on) b svg{width:18px;height:18px}
+ html body #tools#tools #acct#acct:not(.on) span{display:inline!important;overflow:visible}
+ html body #tools#tools #acct#acct:not(.on):hover{background:#8a0f43!important;color:#fff!important}html body #tools#tools #acct#acct:not(.on) span{color:#fff!important}html body #tools#tools #acct#acct:not(.on) b,html body #tools#tools #acct#acct:not(.on) b svg{color:#fff!important;background:none!important}
 }`;document.head.append(st)}
 /* ---------- My library: everything this child made, with open, edit and delete ---------- */
 let LIBF='all';

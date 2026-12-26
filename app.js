@@ -3115,14 +3115,14 @@ async function mic80(){if(MS80&&MS80.getAudioTracks().some(t=>t.readyState=='liv
 function micIdle80(){clearTimeout(MSt80);MSt80=setTimeout(()=>{if(MS80){MS80.getTracks().forEach(t=>t.stop());MS80=null}},90000)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&MS80){MS80.getTracks().forEach(t=>t.stop());MS80=null}});
 function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{st=await mic80()}catch(e){const n=e?.name||'';log80('rec','getUserMedia',n);return rej({code:/NotAllowed|Security/.test(n)?'not-allowed':/NotFound|Overconstrained/.test(n)?'audio-capture':'x'})}
- const c=audio0()||new AudioContext();try{if(c.state!='running')await c.resume()}catch{}const deadAn=c.state!='running';const src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=1024;src.connect(an);const z80=c.createGain();z80.gain.value=0;an.connect(z80).connect(c.destination);const buf=new Float32Array(an.fftSize);
+ {const tr=st.getAudioTracks()[0];if(tr&&tr.muted){await new Promise(r=>setTimeout(r,350));if(tr.muted){log80('rec','muted');return rej({code:'muted'})}}}const c=audio0()||new AudioContext();try{if(c.state!='running')await c.resume()}catch{}const deadAn=c.state!='running';let SIL112=false;const src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=1024;src.connect(an);const z80=c.createGain();z80.gain.value=0;an.connect(z80).connect(c.destination);const buf=new Float32Array(an.fftSize);
  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],mt=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
  let mr;try{mr=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:undefined)}catch{try{src.disconnect()}catch{}return rej({code:'x'})}
  const parts=[];mr.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
- let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1100:750,wait0=7000;
+ let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?900:520,wait0=7000;
  const finish=async(send)=>{if(done)return;done=true;clearInterval(iv);stopHear=null;try{src.disconnect();an.disconnect();z80.disconnect()}catch{}micIdle80();
   await new Promise(r=>{mr.onstop=r;try{mr.state!='inactive'?mr.stop():r()}catch{r()}});
-  const loud=spoke||deadAn||peak===0||peak>.0015||performance.now()-t0>900;if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
+  if(SIL112){log80('rec','silent',null,peak,performance.now()-t0);return rej({code:'silent'})}try{pose('think')}catch{}const loud=spoke||deadAn||peak===0||peak>.0015||performance.now()-t0>900;if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
   try{const fd=new FormData(),ty=(mr.mimeType||mt||'audio/webm').split(';')[0],ext=ty.includes('mp4')?'m4a':ty.includes('ogg')?'ogg':'webm';fd.append('file',new Blob(parts,{type:ty}),'speech.'+ext);
    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
    const r=await fetch(STT80,{method:'POST',body:fd,signal:ctl.signal,headers:{apikey:TK78,Authorization:'Bearer '+TK78}});clearTimeout(tm);
@@ -3131,7 +3131,7 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
  stopHear=()=>finish(true);
  mr.start(250);onP?.('...');
  iv=setInterval(()=>{if(deadAn){/* no sound meter here: just record a while */spoke=true;if(performance.now()-t0>(long?8000:4000))finish(true);return}an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length),now=performance.now(),el=now-t0;
-  if(el<250){floor=Math.min(.012,Math.max(floor,rms*.9));return}
+  if(el<250){floor=Math.min(.012,Math.max(floor,rms*.9));return}if(!spoke&&el>4000&&peak<.0003){SIL112=true;finish(true);return}
   if(rms>peak)peak=rms;const on=rms>Math.max(.004,floor*1.6);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
   if(spoke&&now-last>quiet)finish(true);else if(!spoke&&el>wait0)finish(true);else if(el>maxMs)finish(true)},50)})}
 /* free browser listening first; if it fails on this device, the server listens (remembered for 3 days) */
@@ -3480,6 +3480,65 @@ async function micTest111(){const d=document.createElement('div');d.id='mt111';d
   const ty=(mr.mimeType||'audio/webm').split(';')[0],b=new Blob(P,{type:ty});o.textContent=`Sending ${Math.round(b.size/1024)} KB…`;
   try{const fd=new FormData();fd.append('file',b,'speech.'+(ty.includes('mp4')?'m4a':'webm'));const t0=performance.now(),r=await fetch(STT80,{method:'POST',body:fd,headers:{apikey:TK78,Authorization:'Bearer '+TK78}});const j=await r.text();let tx=j;try{tx=JSON.parse(j).text??j}catch{}o.textContent=`Server ${r.status} in ${Math.round(performance.now()-t0)} ms · heard: “${String(tx).slice(0,120)}”`}catch(e){o.textContent='Send failed: '+(e?.name||e)}}}
 {const st=document.createElement('style');st.textContent=`#mt111{position:fixed;inset:0;z-index:2147483000;background:#0008;display:grid;place-items:center;padding:16px}#mt111 .mtc{display:block!important;grid-template-columns:none!important;background:#fff;color:#2b1d27;border-radius:20px;padding:20px;max-width:560px;width:100%;font:14px/1.5 system-ui,sans-serif}#mt111 h2{margin:0 0 10px}#mt111 .mtc>*{display:block!important;width:auto!important;max-width:none!important;grid-column:auto!important}#mt111 .mtc>button{display:inline-block!important}#mt111 #mtlp{white-space:pre-wrap!important;word-break:break-word;margin:0 0 6px!important;font:12.5px/1.55 ui-monospace,Consolas,monospace!important;background:#faf5f8;border-radius:10px;padding:8px 10px!important;height:auto!important;max-height:none!important;overflow:visible!important;font-size:13px!important;line-height:1.5!important;opacity:1!important;position:static!important;transform:none!important}#mt111 #mtl div{height:auto!important;font-size:13px!important;opacity:1!important;position:static!important;padding:3px 0;border-bottom:1px solid #f1e6ec;word-break:break-word}.mtm{height:16px;background:#f1e6ec;border-radius:9px;overflow:hidden;margin:14px 0 4px}#mtb{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f9d55,#f0b429,#d0334f)}#mt111 button{margin:8px 8px 0 0;padding:9px 16px;border-radius:12px;font-weight:700}#mto{font-weight:700;word-break:break-word}`;document.head.append(st)}
+/* ---------- e112: muted microphone help, akka who is always with you, PC hover sounds ---------- */
+const OS112=/Android/i.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))?'ios':/Mac/i.test(navigator.platform||navigator.userAgent)?'mac':'win';
+const MUTESTEPS={
+ win:[['Click the search box on the taskbar and type <b>Sound settings</b>','பணிப்பட்டியில் <b>Sound settings</b> எனத் தேடுங்கள்'],['Scroll to <b>Input</b> and pick your microphone','<b>Input</b> பகுதியில் உங்கள் ஒலிவாங்கியைத் தேர்ந்தெடுங்கள்'],['If the microphone icon next to <b>Volume</b> has a line through it, click it to unmute. Set volume to about 80','<b>Volume</b> அருகில் உள்ள ஒலிவாங்கிக் குறியில் கோடு இருந்தால் அழுத்துங்கள். ஒலி அளவு 80'],['Laptop mute key (🎙️ on F-keys) light on? Press it once','மடிக்கணினியின் ஒலிவாங்கி நிறுத்தும் விசையை ஒருமுறை அழுத்துங்கள்']],
+ mac:[['Open <b>System Settings → Sound → Input</b>','<b>System Settings → Sound → Input</b> திறவுங்கள்'],['Pick your microphone and move <b>Input volume</b> to the right','ஒலிவாங்கியைத் தேர்ந்தெடுத்து <b>Input volume</b> கூட்டுங்கள்'],['In <b>Privacy & Security → Microphone</b>, turn on your browser','<b>Privacy & Security → Microphone</b>-இல் உலாவியை இயக்குங்கள்']],
+ android:[['Pull down from the top and check the <b>Microphone access</b> tile is on','மேலிருந்து கீழே இழுத்து <b>Microphone access</b> இயக்கத்தில் உள்ளதா எனப் பாருங்கள்'],['In Chrome, tap 🔒 next to the address, then <b>Permissions → Microphone → Allow</b>','Chrome-இல் 🔒 அழுத்தி <b>Microphone → Allow</b>'],['Close other apps that use the mic (calls, recorders)','ஒலிவாங்கியைப் பயன்படுத்தும் மற்ற செயலிகளை மூடுங்கள்']],
+ ios:[['Open <b>Settings → Safari → Microphone → Allow</b>','<b>Settings → Safari → Microphone → Allow</b>'],['If you are on a call, end it first','அழைப்பில் இருந்தால் முதலில் முடியுங்கள்'],['Reload this page and tap the mic again','பக்கத்தை மீண்டும் ஏற்றி ஒலிவாங்கியை அழுத்துங்கள்']]};
+let MH112=0;
+function micHelp112(kind){if(document.getElementById('mh112'))return;MH112++;const st=MUTESTEPS[OS112];
+ const d=document.createElement('div');d.id='mh112';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','mh112h');
+ d.innerHTML=`<div class="mhc"><div class="mhi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path d="M3 3l18 18" stroke="#d0334f"/></svg></div>
+ <h2 id="mh112h">${kind=='muted'?T('Your microphone is muted','உங்கள் ஒலிவாங்கி நிறுத்தப்பட்டுள்ளது'):T('No sound from your microphone','ஒலிவாங்கியிலிருந்து ஒலி வரவில்லை')}</h2>
+ <p>${T('தமிழ்மொழி அக்கா cannot hear you yet. A grown-up can fix it in a minute:','தமிழ்மொழி அக்காவுக்கு இன்னும் கேட்கவில்லை. பெரியவர் ஒருவர் இதைச் சரிசெய்யலாம்:')}</p>
+ <ol>${st.map(x=>`<li>${T(x[0],x[1])}</li>`).join('')}</ol>
+ <div class="mhb"><button class="go" id="mhok">${T('I fixed it, try again','சரிசெய்தேன், மீண்டும் முயல்')}</button><button id="mhty">${T('Type instead','எழுதுகிறேன்')}</button></div></div>`;
+ document.body.append(d);pose('think');speak('உங்க ஒலிவாங்கி நிறுத்தப்பட்டிருக்கு. பெரியவங்க உதவியோட சரிசெய்யலாம்.','Your microphone seems to be off. A grown-up can turn it on.',{pose:'think'});
+ const close=()=>d.remove();d.onclick=e=>{if(e.target==d)close()};
+ d.querySelector('#mhok').onclick=()=>{close();try{MS80?.getTracks().forEach(t=>t.stop());MS80=null}catch{}setTimeout(()=>document.querySelector('#mic')?.click(),150)};
+ d.querySelector('#mhty').onclick=()=>{close();document.querySelector('#tyi')?.focus()};d.querySelector('#mhok').focus()}
+{const _h=hear;hear=function(){return _h.apply(this,arguments).catch(e=>{if(e?.code=='muted'||e?.code=='silent')micHelp112(e.code);throw e})}}
+{const _mw=micWhy;micWhy=function(e){const c=e?.code||'';if(c=='muted')return T('Your microphone is muted. See the steps on the screen.','உங்கள் ஒலிவாங்கி நிறுத்தப்பட்டுள்ளது.');if(c=='silent')return T('No sound from the microphone. See the steps on the screen.','ஒலிவாங்கியிலிருந்து ஒலி வரவில்லை.');return _mw(e)}}
+
+/* she is always with you: eyes follow the pointer, a little hop when you tap, a wave when you have been quiet */
+let SPK112=0,LASTIN112=Date.now(),NUDGE112=0;
+{const _sp=speak;speak=function(){SPK112++;const p=_sp.apply(this,arguments);Promise.resolve(p).finally(()=>{SPK112=Math.max(0,SPK112-1)});return p}}
+function pupWrap112(){const p=document.getElementById('pup');if(!p)return null;let w=document.getElementById('pup2');if(w)return w;w=document.createElementNS('http://www.w3.org/2000/svg','g');w.id='pup2';while(p.firstChild)w.appendChild(p.firstChild);p.appendChild(w);return w}
+let EYE112=0;
+function look112(x,y){const w=pupWrap112(),e=document.getElementById('eyes');if(!w||!e)return;const r=e.getBoundingClientRect();if(!r.width)return;
+ const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
+ w.setAttribute('transform',`translate(${(dx/d*3.6*k).toFixed(2)} ${(dy/d*2.6*k).toFixed(2)})`);clearTimeout(EYE112);EYE112=setTimeout(()=>w.removeAttribute('transform'),2600)}
+let PM112=0;addEventListener('pointermove',e=>{LASTIN112=Date.now();if(e.pointerType!='mouse'||PM112)return;PM112=requestAnimationFrame(()=>{PM112=0;look112(e.clientX,e.clientY)})},{passive:true});
+addEventListener('pointerdown',e=>{LASTIN112=Date.now();look112(e.clientX,e.clientY)},{passive:true,capture:true});
+addEventListener('keydown',()=>{LASTIN112=Date.now()},{passive:true});
+document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button,a,[role=button],[data-g],.e9z');if(!b)return;const g=document.getElementById('girl');const h=g?.parentElement;if(!h||SPK112>0||stopHear)return;
+ h.classList.remove('hop112');void h.offsetWidth;h.classList.add('hop112');setTimeout(()=>h.classList.remove('hop112'),520)},true);
+const NUDGE=[['என்ன செய்யலாம்? ஒரு கதை கேட்போமா?','What shall we do? Shall we hear a story?'],['என்னோடு பேச வாங்க!','Come and talk with me!'],['ஒரு விளையாட்டு விளையாடலாமா?','Shall we play a game?'],['நான் உங்களுக்காகக் காத்திருக்கேன்!','I am waiting for you!']];
+setInterval(()=>{const now=Date.now();if(document.hidden||SPK112>0||stopHear||now-LASTIN112<35000||now-NUDGE112<120000)return;
+ if(!kid()||document.querySelector('dialog[open],#mh112,#how83,#vys,#view .task,#view .ms,#view .cine,#view #dc,#view #cpg,#view .chat'))return;
+ if(typeof danceT!='undefined'&&danceT)return;try{if(clipEl&&!clipEl.paused)return}catch{}
+ NUDGE112=now;const n=NUDGE[Math.floor(Math.random()*NUDGE.length)];speak(n[0],n[1],{pose:'wave'})},5000);
+
+/* PC: a soft sound when the mouse moves onto a button */
+let HOV112=null,HT112=0;
+function hoverTick112(){if(S.sfx===0)return;const c=audio0?.();if(!c||c.state!='running')return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(1900,t+.04);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035*(S.sfxv??1),t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.08)}
+document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse'||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const b=e.target.closest('button:not(:disabled),a[href],[role=button],[role=tab],.e9z');if(!b||b===HOV112)return;HOV112=b;const n=performance.now();if(n-HT112<60)return;HT112=n;hoverTick112()},true);
+document.addEventListener('pointerout',e=>{if(HOV112&&!HOV112.contains(e.relatedTarget))HOV112=null},true);
+
+{const st=document.createElement('style');st.id='e112';st.textContent=`
+.hop112{animation:hop112 .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes hop112{0%{translate:0 0}35%{translate:0 -10px}70%{translate:0 2px}100%{translate:0 0}}
+@media (prefers-reduced-motion:reduce){.hop112{animation:none}}
+#pup2{transition:transform .18s ease-out}
+#mh112{position:fixed;inset:0;z-index:2147482000;background:#1d0f2acc;display:grid;place-items:center;padding:16px}
+#mh112 .mhc{background:#fff;color:#2b1d27;border-radius:24px;max-width:480px;width:100%;padding:22px 22px 18px;box-shadow:0 20px 60px #0005;text-align:left}
+#mh112 .mhi{width:58px;height:58px;border-radius:50%;background:#fff1f3;color:#c2134f;display:grid;place-items:center;margin:0 auto 6px}#mh112 .mhi svg{width:30px;height:30px}
+#mh112 h2{text-align:center;margin:6px 0 4px;font-size:21px;color:#2b1d27}#mh112 p{text-align:center;color:#6b5a66;margin:0 0 12px;font-size:14.5px}
+#mh112 ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.45}#mh112 li::marker{color:#c2134f;font-weight:800}
+#mh112 .mhb{display:grid;gap:8px}#mh112 .mhb button{min-height:46px;border-radius:14px;font-weight:800;font-size:15px}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 /* ---------- start ---------- */

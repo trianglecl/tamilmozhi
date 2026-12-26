@@ -2437,7 +2437,12 @@ vyPlay=vyPlay2;
  const chk=()=>{if(!land||!lg)return;const vis=land.offsetParent!==null&&getComputedStyle(land).display!='none'&&!document.body.classList.contains('admopen');
   if(!vis){set(false);return}const y=land.scrollTop,lim=Math.max(140,lg.offsetHeight*.35);if(!hang&&y>lim)set(true);else if(hang&&y<lim-60)set(false)};
  land?.addEventListener('scroll',()=>requestAnimationFrame(chk),{passive:true});addEventListener('resize',()=>{if(hang)document.documentElement.style.setProperty('--akhb',hb()+'px')});
- setInterval(chk,700)}
+ setInterval(chk,700);
+ const goDance=()=>{land&&(land.scrollTop=0);set(false);setTimeout(()=>need()&&off(()=>studio('dance'))(),200)};
+ lg?.addEventListener('click',e=>{if(!hang)return;e.preventDefault();e.stopPropagation();goDance()},true);
+ document.addEventListener('click',e=>{if(hang&&!danceT&&e.target.closest?.('#hq0,#bN')){e.preventDefault();e.stopPropagation();goDance()}},true);
+ lg&&(lg.title=T('Dance with me','என்னுடன் ஆடு'));
+ document.head.insertAdjacentHTML('beforeend','<style>body.akhang #lg{pointer-events:auto!important;cursor:pointer}body.akhang #lg:hover{filter:drop-shadow(0 4px 10px rgba(163,18,79,.35))}</style>')}
 
 /* ---------- story studio, part 3: 24 more actions, make your own character, voices, video download ---------- */
 Object.assign(ICONS,{download:'<path d="M128 40v120M80 112l48 48 48-48M48 200h160" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>',

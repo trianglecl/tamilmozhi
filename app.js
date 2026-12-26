@@ -2227,7 +2227,7 @@ function hear(onP,long){hush();const quiet=long?2200:1000,qf=long?1400:350,k=can
  }else if(k=='browser'){const lang=kid()?.d==2?'ta-IN':'ta-LK',base=SRlive?SRn:0;
   SRcb={res:e=>{fin='';part='';for(let i=base;i<e.results.length;i++){const q=e.results[i];q.isFinal?fin+=' '+q[0].transcript:part+=q[0].transcript}onP(out());arm(part.trim()?quiet:qf)},err:e=>end({code:e.error}),gone:()=>end()};
   stopHear=()=>end();
-  if(!srOpen(lang))end({code:'x'});else arm(10000)
+  if(!srOpen(lang))end({code:'x'});else{arm(10000);setTimeout(()=>{if(!done)stopHear?.()},long?15000:8000)}
  }else rej({code:'none'})})}
 /* no Tamil voice in this browser: tell the grown-up once */
 let noVoiceTold=false;
@@ -3131,7 +3131,7 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
 /* free browser listening first; if it fails on this device, the server listens (remembered for 3 days) */
 const srBad80=()=>{try{return Date.now()-(+localStorage.getItem('tm-sr80')||0)<259200000}catch{return false}},srMark80=b=>{try{b?localStorage.setItem('tm-sr80',Date.now()):localStorage.removeItem('tm-sr80')}catch{}};
 {const _h80=hear;hear=function(onP,long){const dictOn=typeof dict!='undefined'&&dict&&!dictOff;if(dictOn)return _h80(onP,long);
- const srOK=SR&&!SRoff&&!srBad80();
+ const MOB102=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));const srOK=SR&&!SRoff&&!srBad80()&&(MOB102||!rec80ok());
  if(srOK){let got=false;const t0=performance.now();return _h80(t=>{if(t&&t!='...')got=true;onP?.(t)},long).then(x=>{log80('sr',x?'ok':got?'partial':'empty',null,null,performance.now()-t0);if(x||got){srMark80(false);return x}if(rec80ok())srMark80(true);return x},e=>{log80('sr','error',e?.code,null,performance.now()-t0);if(e?.code!='aborted'&&rec80ok()){srMark80(true);return hear80(onP,long)}throw e})}
  if(rec80ok())return hear80(onP,long).catch(e=>{if(e?.code=='network'&&SR&&!SRoff)return _h80(onP,long);throw e});
  return _h80(onP,long)}}

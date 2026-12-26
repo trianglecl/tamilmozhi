@@ -3694,11 +3694,11 @@ setTimeout(()=>{const b=document.getElementById('hcbtn113');if(!b||document.getE
 
 /* Beat the drum: the hanging akka slips away, and comes back with a happy bounce once the Top 10 is open */
 let AKH117=0;
-function hideAk117(){const B=document.body;clearTimeout(AKH117);B.classList.remove('akpop117');B.classList.add('akhide117');
- AKH117=setTimeout(()=>{B.classList.remove('akhide117');if(!B.classList.contains('akhang'))return;B.classList.add('akpop117');try{SFX('pop')}catch{}
-  const lg=document.getElementById('lg'),r=lg?.getBoundingClientRect();if(r&&r.width){for(let i=0;i<7;i++){const s=document.createElement('span');s.className='spk117';s.textContent=['✨','💖','⭐'][i%3];
-   s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.45)+'px';s.style.setProperty('--x',(Math.cos(i/7*6.28)*58).toFixed(0)+'px');s.style.setProperty('--y',(Math.sin(i/7*6.28)*48-20).toFixed(0)+'px');s.style.animationDelay=(i*.03)+'s';document.body.append(s);setTimeout(()=>s.remove(),1300)}}
-  setTimeout(()=>B.classList.remove('akpop117'),1300)},10250)}
+function hideAk117(){const B=document.body;clearTimeout(AKH117);B.classList.add('akhide117');
+ AKH117=setTimeout(()=>{B.classList.remove('akhide117');if(!B.classList.contains('akhang'))return;try{SFX('pop')}catch{}
+  setTimeout(()=>{const lg=document.getElementById('lg'),r=lg?.getBoundingClientRect();if(r&&r.width&&B.classList.contains('akhang')){for(let i=0;i<7;i++){const s=document.createElement('span');s.className='spk117';s.textContent=['✨','💖','⭐'][i%3];
+   s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.45)+'px';s.style.setProperty('--x',(Math.cos(i/7*6.28)*58).toFixed(0)+'px');s.style.setProperty('--y',(Math.sin(i/7*6.28)*48-20).toFixed(0)+'px');s.style.animationDelay=(i*.03)+'s';document.body.append(s);setTimeout(()=>s.remove(),1300)}}},500)
+  },10250)}
 
 {const st=document.createElement('style');st.id='e117';st.textContent=`
 #hcbtn113.k117{padding:0 18px 0 5px;gap:9px;height:60px;overflow:visible}
@@ -3717,13 +3717,11 @@ function hideAk117(){const B=document.body;clearTimeout(AKH117);B.classList.remo
 @keyframes talk117{0%{opacity:1}50%{opacity:0}}
 #hcbtn113.hi117::after{content:'${'Ask me anything!'}';position:absolute;right:6px;bottom:calc(100% + 10px);background:#fff;color:#a3124f;font-weight:800;font-size:14px;padding:8px 13px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 22px #2b1d2733;white-space:nowrap;animation:pop117 .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop117{from{opacity:0;transform:translateY(8px) scale(.8)}}
-html body.akhang.akhide117 #lg{animation:akout117 .4s ease-in forwards!important;pointer-events:none!important}
-@keyframes akout117{0%{transform:none;opacity:1}30%{transform:translateY(6px) scale(1.04,.94)}100%{transform:translateY(-140%) scale(.4);opacity:0}}
-html body.akhang.akpop117 #lg{animation:akin117 1.15s cubic-bezier(.25,1.4,.5,1) both!important}
-@keyframes akin117{0%{transform:translateY(-140%) scale(.4) rotate(-20deg);opacity:0}45%{transform:translateY(10%) scale(1.08,.92) rotate(6deg);opacity:1}62%{transform:translateY(-6%) scale(.96,1.05) rotate(-5deg)}78%{transform:translateY(2%) rotate(3deg)}100%{transform:none}}
+html body.akhang #lg{transition:translate .9s cubic-bezier(.34,1.3,.64,1),opacity .45s ease-out,scale .9s cubic-bezier(.34,1.3,.64,1)}
+html body.akhang.akhide117 #lg{translate:0 -130%;scale:.7;opacity:0;pointer-events:none!important;transition:translate .45s cubic-bezier(.5,0,.75,0),opacity .35s ease-in .1s,scale .45s ease-in}
 .spk117{position:fixed;z-index:9000;pointer-events:none;font-size:18px;translate:-50% -50%;animation:spk117 1.1s ease-out forwards}
 @keyframes spk117{0%{transform:translate(0,0) scale(.3);opacity:0}25%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1);opacity:0}}
-@media (prefers-reduced-motion:reduce){#hcbtn113 .m117,.m117 .f2,html body.akhang.akpop117 #lg,.spk117{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#hcbtn113 .m117,.m117 .f2,.spk117{animation:none!important}html body.akhang #lg{transition:none!important}}
 .o16w s{color:#6f5f69!important;font-size:18px!important;font-weight:600!important;text-decoration-thickness:1.5px!important;text-decoration-color:#6f5f69b3!important}
 .plan.hot .o16w s{color:#ffffffd9!important;text-decoration-color:#ffffffb3!important}
 `;document.head.append(st)}

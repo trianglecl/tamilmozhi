@@ -20,7 +20,7 @@ function cap(ta,en){$('#sayT').textContent=T(en||roman(ta),ta);$('#sayE').textCo
 
 /* ---------- தமிழ்மொழி அக்கா's body ---------- */
 const girl=$('#girl'),mouth=$('#mouth'),MOUTHS=['M182 194Q200 210 218 194Q200 204 182 194Z','M186 194Q200 190 214 194Q210 212 200 212Q190 212 186 194Z','M190 194Q200 188 210 194Q212 208 200 209Q188 208 190 194Z','M183 195Q200 191 217 195Q200 205 183 195Z'];
-let mT;const mTalking=()=>LIP.on;const pose=p=>{if(document.body.classList.contains('akhang')&&(girl.style.getPropertyValue('--dt')||Date.now()<(window.STILL114||0)))p='';girl.setAttribute('class',p||'');if(p=='cheer')petals();LIP.rest()},talk=on=>LIP.talk(document.body.classList.contains('akhang')&&Date.now()<(window.STILL114||0)?0:on);
+let mT;const mTalking=()=>LIP.on;const pose=p=>{if(girl.style.getPropertyValue('--dt')&&document.body.classList.contains('akhang'))p='';girl.setAttribute('class',p||'');if(p=='cheer')petals();LIP.rest()},talk=on=>LIP.talk(on);
 let AC;function tone(kind){if(G1){if(kind=='ok')G1.ok++;else if(kind=='soft')G1.bad++}toneTalk(kind);SFX(kind=='ok'?'ok':kind=='soft'?'soft':'thud')}
 
 /* ---------- voice out ---------- */
@@ -360,7 +360,7 @@ function home(){const k=kid();pose('hi');garland(k);const d=new Date(),dn=d.getM
  drawBoard();cap('வணக்கம்! இன்னைக்கு நாம தமிழ் கத்துக்கலாம்.',`Hello, ${k.nm||funName(k)}! Let us learn Tamil today.`)}
 function drawBoard(shut){const b=$('#bd');if(!b)return;const l=rows();
  b.innerHTML=`<ol>${Array.from({length:10},(_,i)=>{const x=l[i];return x?`<li class="${i<3?'top':''} ${x.me?'mine':''} ${shut?'shut':''}"><b>${i+1}</b>${pic(x.v)}<span>${nameOf(x)}<br><small>${LANDS[x.c].split(' · ')[T(1,0)]} · ${T('Level','நிலை')} ${x.l}${x.y?T(' · typed',' · தட்டச்சு'):''}</small></span><b>${x.p}</b></li>`:`<li class="${shut?'shut':''}"><b>${i+1}</b><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="5 8"/></svg><small>${boardState=='load'?'...':T('This place is waiting for you','இந்த இடம் உங்களுக்காக!')}</small><b></b></li>`}).join('')}</ol>${revealed?'':`<div class="silk"><img class="av sdr" alt="" src="${poseImg('drum1')}"><h2>${T('Who made the Top 10?','யார் அந்தப் பத்துப் பேர்?')}</h2><button id="rv" style="background:var(--gold);color:#35091c;font-size:20px;box-shadow:0 4px 0 #b87900">${T('Beat the drum to open','பறை அடித்துத் திறவுங்கள்!')}</button></div>`}`;
- const v=$('#rv');if(v)v.addEventListener('click',()=>{if(document.body.classList.contains('akhang')){window.STILL114=Date.now()+7000;girl.setAttribute('class','');try{LIP.talk(0)}catch{}}},true);if(v)v.onclick=reveal}
+ const v=$('#rv');if(v)v.addEventListener('click',()=>{if(document.body.classList.contains('akhang'))hideAk117()},true);if(v)v.onclick=reveal}
 let drmT=null;function drummer(){clearTimeout(drmT);document.querySelectorAll('.drm').forEach(e=>e.remove());const c=$('#bd')?.parentNode;if(!c)return;const d=document.createElement('div');d.className='drm';d.innerHTML=`<img class="av f1" alt="" src="${poseImg('drum1')}"><img class="av f2" alt="" src="${poseImg('drum2')}"><span>${T('Dum dum dum!','டும் டும் டும்!')}</span>`;$('#bd').before(d);const my=run,end=Date.now()+10000;girl.classList.add('drmL');(async()=>{while(Date.now()<end&&my==run&&d.isConnected){tone('drum');await wait(300)}})();drmT=setTimeout(()=>{d.classList.add('out');girl.classList.remove('drmL');setTimeout(()=>d.remove(),450);revealed=false;if(tab=='home'){drawBoard();pose('hi')}},10000)}
 async function reveal(){const r=run;revealed=true;pose('drum');hush();setTimeout(drummer,0);cap('முதல் பத்துப் பேர்!','Drum roll! The Top 10 are...');drawBoard(true);$('#bd').scrollIntoView({block:'start',behavior:'smooth'});
  const L=[...document.querySelectorAll('#bd li')].reverse();for(const x of L){tone('drum');await wait(170);tone('drum');await wait(230);if(r!=run)return;x.classList.remove('shut');x.scrollIntoView({block:'nearest'})}
@@ -3507,18 +3507,18 @@ let SPK112=0,LASTIN112=Date.now(),NUDGE112=0;
 {const _sp=speak;speak=function(){SPK112++;const p=_sp.apply(this,arguments);Promise.resolve(p).finally(()=>{SPK112=Math.max(0,SPK112-1)});return p}}
 function pupWrap112(){const p=document.getElementById('pup');if(!p)return null;let w=document.getElementById('pup2');if(w)return w;w=document.createElementNS('http://www.w3.org/2000/svg','g');w.id='pup2';while(p.firstChild)w.appendChild(p.firstChild);p.appendChild(w);return w}
 let EYE112=0;
-function look112(x,y){const w=pupWrap112(),e=document.getElementById('eyes');if(!w||!e)return;const r=e.getBoundingClientRect();if(!r.width)return;
+function look112(x,y){const w=pupWrap112(),e=document.getElementById('eyes');if(!w||!e)return;if(document.body.classList.contains('akhang')){w.removeAttribute('transform');return}const r=e.getBoundingClientRect();if(!r.width)return;
  const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
  w.setAttribute('transform',`translate(${(dx/d*3.6*k).toFixed(2)} ${(dy/d*2.6*k).toFixed(2)})`);clearTimeout(EYE112);EYE112=setTimeout(()=>w.removeAttribute('transform'),2600)}
 let PM112=0;addEventListener('pointermove',e=>{LASTIN112=Date.now();if(e.pointerType!='mouse'||PM112)return;PM112=requestAnimationFrame(()=>{PM112=0;look112(e.clientX,e.clientY)})},{passive:true});
 addEventListener('pointerdown',e=>{LASTIN112=Date.now();look112(e.clientX,e.clientY)},{passive:true,capture:true});
 addEventListener('keydown',()=>{LASTIN112=Date.now()},{passive:true});
-document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button,a,[role=button],[data-g],.e9z');if(!b)return;const g=document.getElementById('girl');const h=g?.parentElement;if(!h||SPK112>0||stopHear)return;
+document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button,a,[role=button],[data-g],.e9z');if(!b)return;const g=document.getElementById('girl');const h=g?.parentElement;if(!h||SPK112>0||stopHear||document.body.classList.contains('akhang'))return;
  h.classList.remove('hop112');void h.offsetWidth;h.classList.add('hop112');setTimeout(()=>h.classList.remove('hop112'),520)},true);
 const NUDGE=[['என்ன செய்யலாம்? ஒரு கதை கேட்போமா?','What shall we do? Shall we hear a story?'],['என்னோடு பேச வாங்க!','Come and talk with me!'],['ஒரு விளையாட்டு விளையாடலாமா?','Shall we play a game?'],['நான் உங்களுக்காகக் காத்திருக்கேன்!','I am waiting for you!']];
 setInterval(()=>{const now=Date.now();if(document.hidden||SPK112>0||stopHear||now-LASTIN112<35000||now-NUDGE112<120000)return;
  if(!kid()||document.querySelector('dialog[open],#mh112,#how83,#vys,#view .task,#view .ms,#view .cine,#view #dc,#view #cpg,#view .chat'))return;
- if(typeof danceT!='undefined'&&danceT)return;try{if(clipEl&&!clipEl.paused)return}catch{}
+ if(typeof danceT!='undefined'&&danceT)return;if(document.body.classList.contains('akhang'))return;try{if(clipEl&&!clipEl.paused)return}catch{}
  NUDGE112=now;const n=NUDGE[Math.floor(Math.random()*NUDGE.length)];speak(n[0],n[1],{pose:'wave'})},5000);
 
 /* PC: a soft sound when the mouse moves onto a button */
@@ -3573,7 +3573,7 @@ const HP113={
  rotate:{k:/landscape|rotate|portrait|sideways|turn|thirupp|சாய்/i,
   q:['The screen turns sideways','திரை சாய்கிறது'],
   a:()=>[T('Stories, drawing and colouring look best sideways on a phone. If you prefer, tap <b>Keep it upright</b>. To stop the phone turning, switch on rotation lock.','கதை, ஓவியம் போனில் அகலமாக அழகு. விரும்பினால் <b>Keep it upright</b> அழுத்துங்கள்.')]},
- install:{k:/install|app|home screen|download|play store|shortcut|நிறுவ/i,
+ install:{k:/install|app(?![a-z])|home screen|download|play store|shortcut|நிறுவ/i,
   q:['Install it like an app','செயலியாக நிறுவ'],
   a:()=>[T('Add it to your home screen:','முகப்புத் திரையில் சேர்க்க:'),`<ul><li><b>Android Chrome</b>: ⋮ → <b>Add to Home screen</b></li><li><b>iPhone Safari</b>: ⬆️ Share → <b>Add to Home Screen</b></li><li><b>${T('Computer','கணினி')}</b>: ${T('the install icon at the right of the address bar','முகவரிப் பட்டையின் வலப்பக்க நிறுவல் குறி')}</li></ul>`]},
  human:{k:/human|person|contact|email|call|talk to (someone|team)|manager|complain|support team|தொடர்பு/i,
@@ -3581,6 +3581,7 @@ const HP113={
   a:()=>[T('Write to our team at <a href="mailto:info@tamilmozhi.app">info@tamilmozhi.app</a>. Tell us your device and what happened, and we will reply as soon as we can.','எங்கள் குழுவுக்கு <a href="mailto:info@tamilmozhi.app">info@tamilmozhi.app</a> எழுதுங்கள்.')]}};
 const HPQ113=['mic','sound','slow','pay','login','lost'];
 function hpFind113(t){const x=t.toLowerCase();let best=null,bs=0;for(const[id,h]of Object.entries(HP113)){const m=x.match(new RegExp(h.k.source,'gi'));const sc=m?m.length:0;if(sc>bs){bs=sc;best=id}}return best}
+let HIST113=[];
 function helpChat113(){let w=$('#hc113');if(w){w.classList.toggle('open');if(w.classList.contains('open'))w.querySelector('input')?.focus();return}
  w=document.createElement('div');w.id='hc113';w.className='open';w.setAttribute('role','dialog');w.setAttribute('aria-label',T('Help','உதவி'));
  w.innerHTML=`<div class="hch"><span class="hcf">${face()}</span><div><b>${T('Tamilmozhi Help','தமிழ்மொழி உதவி')}</b><small><i></i>${T('Here 24 hours, every day','24 மணி நேரமும்')}</small></div><button class="hcx" aria-label="${T('Close','மூடு')}">${IK('x')}</button></div><div class="hcm" id="hcm" aria-live="polite"></div><div class="hcq" id="hcq"></div><form class="hcf2" id="hcform"><input id="hci" autocomplete="off" placeholder="${T('Type your problem…','உங்கள் பிரச்சினையை எழுதுங்கள்…')}" aria-label="${T('Your question','உங்கள் கேள்வி')}"><button aria-label="${T('Send','அனுப்பு')}">${IK('paper-plane')}</button></form>`;
@@ -3592,10 +3593,11 @@ function helpChat113(){let w=$('#hc113');if(w){w.classList.toggle('open');if(w.c
   $('#hcq').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{if(b.dataset.q=='more'){add('me',T('More topics','மேலும்'));add('bot',T('Pick a topic:','ஒன்றைத் தேர்ந்தெடுங்கள்:'),Object.keys(HP113).filter(k=>!HPQ113.includes(k)).map(k=>[k,HP113[k].q]))}else{add('me',esc(T(HP113[b.dataset.q].q[0],HP113[b.dataset.q].q[1])));answer(b.dataset.q)}})};
  const answer=id=>{const h=HP113[id];const typing=document.createElement('div');typing.className='hcb bot typ';typing.innerHTML='<i></i><i></i><i></i>';M.append(typing);M.scrollTop=M.scrollHeight;
   setTimeout(()=>{typing.remove();const [p,more]=h.a();add('bot',`<p>${p}</p>${more||''}<p class="hcend">${T('Did that fix it? If not, tell me more or pick another topic.','சரியானதா? இல்லையென்றால் மேலும் சொல்லுங்கள்.')}</p>`,[...(h.b||[]),['human',HP113.human.q]].map(([a,l])=>[a,l]))},550)};
- const free=async t=>{add('me',esc(t));const id=hpFind113(t);if(id)return answer(id);
-  if(aiOn()){const typing=document.createElement('div');typing.className='hcb bot typ';typing.innerHTML='<i></i><i></i><i></i>';M.append(typing);
-   const r=await ai(`You are the friendly support helper of Tamilmozhi (tamilmozhi.app), a website where the cartoon teacher Tamilmozhi akka teaches children aged 3-12 to speak Tamil (Learn, Talk, Play, Exam, stories, drawing, songs). Plans: Free, Premium $${PLANS.premium.m}/month, Family $${PLANS.family.m}/month; payments via Freemius, 14-day refund. Contact: info@tamilmozhi.app. Answer the parent's question in 2-5 short sentences with clear steps, in the language they used. Question: ${t}\nReturn JSON {"reply":"..."}`).catch(()=>null);typing.remove();
-   if(r?.reply)return add('bot',`<p>${esc(r.reply)}</p>`,[['human',HP113.human.q]])}
+ const free=async t=>{add('me',esc(t));const id=hpFind113(t);if(id&&hpStrong117(t,id))return answer(id);
+  {const typing=document.createElement('div');typing.className='hcb bot typ';typing.innerHTML='<i></i><i></i><i></i>';M.append(typing);M.scrollTop=M.scrollHeight;w.classList.add('talk117');
+   const r=await chatAI117(t,HIST113).catch(()=>null);typing.remove();w.classList.remove('talk117');
+   if(r){HIST113.push({role:'user',content:t},{role:'assistant',content:r});if(HIST113.length>12)HIST113.splice(0,HIST113.length-12);return add('bot',fmt117(r),[['human',HP113.human.q]])}}
+  if(id)return answer(id);
   add('bot',`<p>${T('I am not sure I understood. Pick the topic that is closest, or write to our team.','புரியவில்லை. அருகிலுள்ள தலைப்பைத் தேர்ந்தெடுங்கள்.')}</p>`,[...HPQ113.map(k=>[k,HP113[k].q]),['human',HP113.human.q]])};
  $('#hcform').onsubmit=e=>{e.preventDefault();const t=$('#hci').value.trim();if(!t)return;$('#hci').value='';free(t)};
  w.querySelector('.hcx').onclick=()=>w.classList.remove('open');
@@ -3658,6 +3660,73 @@ setInterval(()=>{document.querySelectorAll('.o16k,.o16pk').forEach(e=>{if(off116
 @media(max-width:760px){#vypr.o16{height:34px}#vypr.o16 .o16b{gap:8px;font-size:12.5px;justify-content:flex-start;padding:0 40px 0 8px}.o16s,.o16t b{display:none}.o16t em{font-size:13px;padding:1px 7px}.o16c{gap:3px}.o16c i{min-width:0;padding:1px 4px}.o16c b{font-size:13px}.o16c small{font-size:9px}.o16g{padding:3px 8px 3px 10px;font-size:12px}}
 @media(max-width:460px){#vypr .o16c i:nth-child(4){display:none}}@media(max-width:360px){.o16g{display:none}}
 @media(prefers-reduced-motion:reduce){.o16t em{animation:none}}`;document.head.append(st)}
+/* ---------- e117: help chat answers any question (AI on tamilmozhi.app through the Supabase "chat" function), தமிழ்மொழி அக்கா as the animated chat mascot, hanging akka hides during Beat the drum ---------- */
+const CHAT117='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/chat';
+function hpStrong117(t,id){const h=HP113[id];if(!h)return false;const re=new RegExp('(^|[^a-z\\u0B80-\\u0BFF])('+h.k.source+')','i');if(!re.test(t))return false;
+ const n=t.trim().split(/\s+/).length;return n<=7||/\b(not|can.?t|cannot|isn.?t|doesn.?t|won.?t|problem|issue|help|working|wrong|error|stuck|varala|vaarala|aakala|illa|ila|panna mudiyala)\b|இல்லை|முடியவில்லை/i.test(t)}
+function fmt117(r){const L=esc(String(r)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n+/).map(x=>x.trim()).filter(Boolean);let o='',ls='';
+ for(const x of L){const m=x.match(/^(?:[-•*]|\d+[.)])\s+(.*)/);if(m){const t=/^\d/.test(x)?'ol':'ul';if(ls!=t){if(ls)o+=`</${ls}>`;o+=`<${t}>`;ls=t}o+=`<li>${m[1]}</li>`}else{if(ls){o+=`</${ls}>`;ls=''}o+=`<p>${x}</p>`}}
+ return o+(ls?`</${ls}>`:'')}
+async function chatAI117(t,hist){
+ if(aiOn()){const H=hist.slice(-6).map(m=>(m.role=='user'?'Q: ':'A: ')+m.content).join('\n');
+  const r=await ai(`You are தமிழ்மொழி அக்கா's friendly 24-hour helper on Tamilmozhi (tamilmozhi.app), where children aged 3-12 learn to speak Tamil (Learn, Talk, Play, Exam, stories, drawing, songs). Plans: Free, Premium $${PLANS.premium.m}/month, Family $${PLANS.family.m}/month, payments by Freemius, 14-day refund, email info@tamilmozhi.app. Answer ANY question kindly and correctly: app problems with short numbered steps, Tamil words and meanings, homework-style questions, general knowledge. Keep it safe for children, 2-6 short sentences, in the language the person used. Never ask for passwords or card numbers.\n${H}\nQ: ${t}\nReturn JSON {"reply":"..."}`);return r?.reply||null}
+ const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);
+ try{const r=await fetch(CHAT117,{method:'POST',signal:c.signal,headers:{'content-type':'application/json',authorization:'Bearer '+TK78,apikey:TK78},
+   body:JSON.stringify({q:String(t).slice(0,600),h:hist.slice(-8).map(m=>({role:m.role,content:String(m.content).slice(0,800)})),lang:T('en','ta'),page:tab||''})});
+  if(!r.ok)return null;const j=await r.json();return j?.reply||null}catch{return null}finally{clearTimeout(to)}}
+
+/* animated mascot: three frames of தமிழ்மொழி அக்கா's head (still, talking, blinking) */
+let M117=null;
+function frames117(){if(M117)return M117;try{const b=poseImg('',{h:1}),pre='data:image/svg+xml,',raw=decodeURIComponent(b.slice(pre.length));
+  const tk=raw.split(MOUTHS[0]).join(MOUTHS[1]),bl=raw.replace(/<\/style>/,'#eyes{transform:scaleY(.1);transform-box:fill-box;transform-origin:50% 60%}</style>');
+  M117=[b,pre+encodeURIComponent(tk),pre+encodeURIComponent(bl)]}catch(e){M117=[face().match(/src="([^"]+)"/)?.[1]||'','','']}return M117}
+function mascot117(){const f=frames117();return`<span class="m117" aria-hidden="true"><img class="f0" alt="" src="${f[0]}">${f[1]?`<img class="f1" alt="" src="${f[1]}">`:''}${f[2]?`<img class="f2" alt="" src="${f[2]}">`:''}</span>`}
+function dress117(){const b=document.getElementById('hcbtn113');if(b&&!b.querySelector('.m117')){b.innerHTML=`${mascot117()}<span class="l117">${T('Help','உதவி')}</span>`;b.classList.add('k117')}
+ const w=document.getElementById('hc113');if(w){const h=w.querySelector('.hch .hcf');if(h&&!h.querySelector('.m117'))h.innerHTML=mascot117();
+  const t=w.querySelector('.hch b');if(t&&!t.dataset.k117){t.dataset.k117=1;t.textContent='தமிழ்மொழி அக்கா';const s=w.querySelector('.hch small');if(s)s.innerHTML=`<i></i>${T('Ask me anything · 24 hours','எதையும் கேளுங்கள் · 24 மணி நேரமும்')}`}
+  const m=w.querySelector('#hcm');if(m&&!m.dataset.k117){m.dataset.k117=1;new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.classList?.contains('bot')&&!n.classList.contains('typ')){w.classList.add('say117');clearTimeout(w._s117);w._s117=setTimeout(()=>w.classList.remove('say117'),1500)}}).observe(m,{childList:true})}
+  const i=w.querySelector('#hci');if(i&&!i.dataset.k117){i.dataset.k117=1;i.placeholder=T('Ask me anything…','எதையும் கேளுங்கள்…')}}}
+{const _hc=helpChat113;helpChat113=function(){const r=_hc.apply(this,arguments);dress117();return r}}
+addEventListener('load',()=>setTimeout(dress117,60));if(document.readyState=='complete')setTimeout(dress117,60);
+/* a friendly "Ask me!" bubble once per visit */
+setTimeout(()=>{const b=document.getElementById('hcbtn113');if(!b||document.getElementById('hc113')?.classList.contains('open')||sessionStorage.getItem('hi117'))return;try{sessionStorage.setItem('hi117',1)}catch{}
+ b.classList.add('hi117');setTimeout(()=>b.classList.remove('hi117'),4200)},7000);
+
+/* Beat the drum: the hanging akka slips away, and comes back with a happy bounce once the Top 10 is open */
+let AKH117=0;
+function hideAk117(){const B=document.body;clearTimeout(AKH117);B.classList.remove('akpop117');B.classList.add('akhide117');
+ AKH117=setTimeout(()=>{B.classList.remove('akhide117');if(!B.classList.contains('akhang'))return;B.classList.add('akpop117');try{SFX('pop')}catch{}
+  const lg=document.getElementById('lg'),r=lg?.getBoundingClientRect();if(r&&r.width){for(let i=0;i<7;i++){const s=document.createElement('span');s.className='spk117';s.textContent=['✨','💖','⭐'][i%3];
+   s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.45)+'px';s.style.setProperty('--x',(Math.cos(i/7*6.28)*58).toFixed(0)+'px');s.style.setProperty('--y',(Math.sin(i/7*6.28)*48-20).toFixed(0)+'px');s.style.animationDelay=(i*.03)+'s';document.body.append(s);setTimeout(()=>s.remove(),1300)}}
+  setTimeout(()=>B.classList.remove('akpop117'),1300)},10250)}
+
+{const st=document.createElement('style');st.id='e117';st.textContent=`
+#hcbtn113.k117{padding:0 18px 0 5px;gap:9px;height:60px;overflow:visible}
+#hcbtn113 .m117{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff4df,#ffd99a);box-shadow:inset 0 0 0 2.5px #fff;animation:bob117 3.2s ease-in-out infinite}
+#hcbtn113:hover .m117{animation:wig117 .6s ease-in-out}
+#hcbtn113 .l117{font-size:15.5px}
+.m117{position:relative;display:block;overflow:hidden;flex:none}
+.m117 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.m117 .f1,.m117 .f2{opacity:0}
+.m117 .f2{animation:blink117 4.6s infinite}
+#hc113 .hcf .m117{width:100%;height:100%}
+#hc113.talk117 .m117 .f1,#hc113.say117 .m117 .f1{animation:talk117 .32s steps(1) infinite}
+@keyframes bob117{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes wig117{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}60%{transform:rotate(9deg)}}
+@keyframes blink117{0%,93%,100%{opacity:0}94.5%,97%{opacity:1}}
+@keyframes talk117{0%{opacity:1}50%{opacity:0}}
+#hcbtn113.hi117::after{content:'${'Ask me anything!'}';position:absolute;right:6px;bottom:calc(100% + 10px);background:#fff;color:#a3124f;font-weight:800;font-size:14px;padding:8px 13px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 22px #2b1d2733;white-space:nowrap;animation:pop117 .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop117{from{opacity:0;transform:translateY(8px) scale(.8)}}
+html body.akhang.akhide117 #lg{animation:akout117 .4s ease-in forwards!important;pointer-events:none!important}
+@keyframes akout117{0%{transform:none;opacity:1}30%{transform:translateY(6px) scale(1.04,.94)}100%{transform:translateY(-140%) scale(.4);opacity:0}}
+html body.akhang.akpop117 #lg{animation:akin117 1.15s cubic-bezier(.25,1.4,.5,1) both!important}
+@keyframes akin117{0%{transform:translateY(-140%) scale(.4) rotate(-20deg);opacity:0}45%{transform:translateY(10%) scale(1.08,.92) rotate(6deg);opacity:1}62%{transform:translateY(-6%) scale(.96,1.05) rotate(-5deg)}78%{transform:translateY(2%) rotate(3deg)}100%{transform:none}}
+.spk117{position:fixed;z-index:9000;pointer-events:none;font-size:18px;translate:-50% -50%;animation:spk117 1.1s ease-out forwards}
+@keyframes spk117{0%{transform:translate(0,0) scale(.3);opacity:0}25%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#hcbtn113 .m117,.m117 .f2,html body.akhang.akpop117 #lg,.spk117{animation:none!important}}
+.o16w s{color:#6f5f69!important;font-size:18px!important;font-weight:600!important;text-decoration-thickness:1.5px!important;text-decoration-color:#6f5f69b3!important}
+.plan.hot .o16w s{color:#ffffffd9!important;text-decoration-color:#ffffffb3!important}
+`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

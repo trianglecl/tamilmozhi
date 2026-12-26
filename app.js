@@ -325,7 +325,7 @@ async function me(){if(!need())return;const my=room1('My profile','என் ப
  <div class="pst">${[[k.st||0,'stars','விண்மீன்கள்','star'],[k.gt||0,'days','நாள்கள்','flower-2'],[Object.keys(k.done||{}).length,'lessons','பாடங்கள்','book-open'],[xl,'exams passed','தேர்வுகள்','graduation-cap']].map((x,i)=>`<div>${tile(x[3],i)}<b>${x[0]}</b><small>${T(x[1],x[2])}</small></div>`).join('')}</div>
  <div class="tsay">${face()}<p>${T(nt[1],nt[0])}</p></div>
  <h2>${T(`My badges: ${won} of ${MEDAL.length}`,`என் பதக்கங்கள்: ${won}/${MEDAL.length}`)}</h2>${near?`<p class="en">${T(`Nearly yours: ${near[0][0]}. ${near[0][2]}.`,`அடுத்தது: ${near[0][1]}. ${near[0][3]}.`)}</p>`:''}${medalHTML(k,near)}
- <button class="pflib" id="pflib">${tile('folder-heart',4)}<span><b>${T('My library','என் நூலகம்')}</b><small id="pflibn">${T('Pictures, songs, stories and games you made','நீங்கள் உருவாக்கியவை')}</small></span>${IK('chevron-right')}</button>`;$('#pflib').onclick=()=>library();libItems().then(L=>{const e=$('#pflibn');if(e&&L.length)e.textContent=T(L.length+(L.length==1?' thing':' things')+' you made',L.length+' படைப்புகள்')});
+ <button class="pflib" id="pflib">${tile('image',4)}<span><b>${T('My library','என் நூலகம்')}</b><small id="pflibn">${T('Pictures, songs, stories and games you made','நீங்கள் உருவாக்கியவை')}</small></span>${IK('chevron-right')}</button>`;$('#pflib').onclick=()=>library();libItems().then(L=>{const e=$('#pflibn');if(e&&L.length)e.textContent=T(L.length+(L.length==1?' thing':' things')+' you made',L.length+' படைப்புகள்')});
  $('#p1').onclick=()=>profile(true);$('#p2').onclick=who;view.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>readStory(k.sto[b.dataset.so]));view.querySelectorAll('[data-go1]').forEach(b=>b.onclick=()=>made(k.mg[b.dataset.go1]));const L=await myWorks();if(my!=run)return;const e=$('#mwk');if(!e)return;e.innerHTML=L.map((w,i)=>`<div class="wcd">${w.k=='song'?`<button class="recb pl sm1" data-p1="${i}" aria-label="${T('Listen','கேளுங்கள்')}">${IK('play')}</button>`:thumb(w)}<small>${new Date(w.t).toLocaleDateString('en-GB')}</small>${REPL[w.id]?`<em>★ ${T((RPL[REPL[w.id].r]||RPL[0])[1],(RPL[REPL[w.id].r]||RPL[0])[0])}</em>`:w.sent?`<em>${T('Sent','அனுப்பியது')}</em>`:`<button data-s1="${i}">${IK('paper-plane')} ${T('Send','அனுப்பு')}</button>`}<div class="row">${w.k=='song'?'':`<button data-e1="${i}">${T('Open','திற')}</button>`}<button data-d1="${i}">${T('Remove','நீக்கு')}</button></div></div>`).join('')||`<p>${T('Nothing here yet. Colour, draw, sing or write something!','இன்னும் ஒன்றும் இல்லை. வண்ணம் தீட்டுங்கள், வரையுங்கள், பாடுங்கள்!')}</p>`;e.insertAdjacentHTML('beforeend',`<div class="wcd add"><button data-n1="0">${tile('palette',0)}${T('Colour','வண்ணம்')}</button><button data-n1="1">${tile('pencil',3)}${T('Draw','வரை')}</button><button data-n1="2">${tile('mic',1)}${T('Sing','பாடு')}</button><button data-n1="3">${tile('type',2)}${T('Write','எழுது')}</button></div>`);
  e.querySelectorAll('[data-n1]').forEach(b=>b.onclick=()=>[artRoom,()=>drawPad(),()=>recorder(),()=>writer()][b.dataset.n1]());e.querySelectorAll('[data-p1]').forEach(b=>b.onclick=()=>playWork(L[b.dataset.p1],b));e.querySelectorAll('[data-s1]').forEach(b=>b.onclick=()=>sendWork(L[b.dataset.s1]));e.querySelectorAll('[data-e1]').forEach(b=>b.onclick=()=>{const w=L[b.dataset.e1];w.k=='color'?colorPad(w):w.k=='draw'?drawPad(w):writer(w.kd,w)});e.querySelectorAll('[data-d1]').forEach(b=>b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=T('Sure?','உறுதியா?');return}await dropWork(L[b.dataset.d1].id);me()})}
 
@@ -452,7 +452,7 @@ function task(it,o){const my=run,say=Array.isArray(it),fix=!!it.w,open=!!it.q,ri
   const last=o.exam||good||tries>=3;
   const pr=pick(PRAISE);
   fb.innerHTML=`<h3 class="w${good?2:1}">${good?T(pr[1],pr[0]):mid?T('Nearly there!','கிட்டத்தட்ட சரி!'):T('No problem, let\'s say it together!','பரவாயில்லை, சேர்ந்து சொல்லலாம்!')}</h3>${html}${tip&&tip[0]?`<div>${esc(T(tip[1]||tip[0],tip[0]))}</div>`:''}${last&&rid?pic(it.pic,'pic'):''}${last?`<button class="go" id="nx">${T('Next','அடுத்து')}</button>`:''}`;
-  if(last){$('#nx').onclick=finish;$('#sk').hidden=true;$('#nx').focus({preventScroll:true})}fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(last){$('#nx').onclick=()=>{$('#nx').disabled=true;done({score:best,typed})};$('#sk').hidden=true;$('#nx').focus({preventScroll:true})}fb.scrollIntoView({block:'nearest',behavior:'smooth'});
   if(good){tone('ok');addStars(o.exam?0:3);speak(pr[0],pr[1],{pose:'cheer'})}
   else if(o.exam){tone('soft');speak('வாங்க, அடுத்த கேள்விக்குப் போகலாம்.','Come, let us go to the next question.',{pose:''})}
   else{tone('soft');addStars(1);speak(open?'நல்ல முயற்சி! இன்னும் ஒரு வசனம் சேர்த்துக் கூறுங்கள்.':`என்னோடு சேர்ந்து கூறுங்கள்: ${target}`,open?'Good try! Add a little more.':'Say it with me: '+roman(target),{slow:1,pose:'teach'})}};
@@ -1431,13 +1431,15 @@ function playMoral(i){if(!isOpen('ms',i))return lockDlg('ms',i,()=>playMoral(i))
   <button class="go swgo" id="mq">${T('Answer தமிழ்மொழி அக்கா\u2019s questions','தமிழ்மொழி அக்காவின் கேள்விகள்')} ❓</button></div>`;
   $('#msx').onclick=()=>{hush();stories()};$('#mq').onclick=()=>quiz();petals();pose('proud');const ok=await speak(`இந்தக் கதை சொல்ற பாடம். ${s.m.join(' ')}`,`The lesson of this story: ${s.me}`,{pose:'proud'});if(ok&&my==run&&$('#mq'))setTimeout(()=>my==run&&$('#mq')&&quiz(),900)};
  const quiz=()=>{let q=0,ok=0;const ask=()=>{if(my!=run)return;if(q==s.q.length)return fin();const Q=s.q[q],O=shuf(Q[2].map((o,j)=>[o,j]));
-  view.innerHTML=`<div class="ms"><div class="msh"><b>${T('Question','கேள்வி')} ${q+1} / ${s.q.length}</b><span>${'⭐'.repeat(ok)}</span></div><div class="msqq"><span class="msqf">${face()}</span><div><div class="ta">${Q[0]}</div><div class="en">${Q[1]}</div></div></div>
-   <div class="msop">${O.map(([o,j])=>`<button data-j="${j}"><span>${o[1]}</span><b>${o[0]}</b><small>${esc(roman(o[0]))}</small></button>`).join('')}</div></div>`;
+  view.innerHTML=`<div class="ms msq2"><div class="mq2h"><b>${T('Question','கேள்வி')} ${q+1}<span> / ${s.q.length}</span></b><div class="mq2p">${s.q.map((_,j)=>`<i class="${j<q?'dn':j==q?'on':''}"></i>`).join('')}</div></div>
+   <div class="mq2q"><span class="msqf">${face()}</span><div><div class="ta">${Q[0]}</div><div class="en">${Q[1]}</div></div></div>
+   <div class="mq2o">${O.map(([o,j])=>`<button data-j="${j}"><span class="e" aria-hidden="true">${o[1]}</span><b>${o[0]}</b><small>${esc(roman(o[0]))}</small><i class="mk" aria-hidden="true"></i></button>`).join('')}</div></div>`;
   speak(Q[0],Q[1],{pose:'think'});view.querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{view.querySelectorAll('[data-j]').forEach(z=>z.disabled=true);const g=b.dataset.j=='0';b.classList.add(g?'yes':'no');if(!g)view.querySelector('[data-j="0"]').classList.add('yes');if(g)ok++;tone(g?'ok':'soft');await dear(g);if(my!=run)return;await wait(500);q++;ask()})};
   const fin=()=>{const k=kid();k.ms={...(k.ms||{}),[i]:Math.max(ok,k.ms?.[i]||0)};save();if(ok)addStars(ok*2);petals();
-   view.innerHTML=`<div class="ms"><div class="msm" style="--a:${s.c[0]};--b:${s.c[1]}"><div class="msbig">${'⭐'.repeat(ok)}${'☆'.repeat(3-ok)}</div><h2>${ok==3?T('All correct!','எல்லாம் சரி!'):T(`${ok} of 3 correct`,`3-இல் ${ok} சரி`)}</h2><p>${T(`You won ${ok*2} coins.`,`${ok*2} காசுகள் பெற்றீர்கள்.`)}</p></div>
-   <div class="row msctl"><button id="mr">🔁 ${T('Hear it again','மீண்டும் கேள்')}</button><button class="go" id="mo">${T('More stories','மேலும் கதைகள்')} ›</button></div></div>`;
-   $('#mr').onclick=()=>playMoral(i);$('#mo').onclick=()=>stories();speak(ok==3?'அருமை! எல்லாக் கேள்விகளுக்கும் சரியான பதில்!':'நல்ல முயற்சி! மீண்டும் கேட்போமா?',ok==3?'Wonderful! You answered every question!':'Good try! Shall we listen again?',{pose:ok==3?'cheer':'love'})};ask()};
+   view.innerHTML=`<div class="ms mse2"><div class="mse2c"><div class="mse2s">${[0,1,2].map(j=>`<svg viewBox="0 0 24 24" class="${j<ok?'on':''}" style="--d:${j*.2}s" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>`).join('')}</div>
+   <h2>${ok==3?T('All correct!','எல்லாம் சரி!'):ok?T(`${ok} of 3 correct`,`3-இல் ${ok} சரி`):T('Good try!','நல்ல முயற்சி!')}</h2><p class="mse2t">${esc(T(s.e,s.t))}</p>${ok?`<div class="mse2coin">${T(`+${ok*2} coins`,`+${ok*2} காசுகள்`)}</div>`:''}
+   <div class="mse2b"><button id="msagain">${IK('refresh-cw')}<span>${T('Hear it again','மீண்டும் கேள்')}</span></button><button id="mshome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>${T('Home','முகப்பு')}</span></button><button class="go" id="msmore"><span>${T('More stories','மேலும் கதைகள்')}</span>${IK('chevron-right')}</button></div></div></div>`;
+   $('#msagain').onclick=()=>playMoral(i);$('#msmore').onclick=()=>stories();$('#mshome').onclick=()=>go('home');speak(ok==3?'அருமை! எல்லாக் கேள்விகளுக்கும் சரியான பதில்!':'நல்ல முயற்சி! மீண்டும் கேட்போமா?',ok==3?'Wonderful! You answered every question!':'Good try! Shall we listen again?',{pose:ok==3?'cheer':'love'})};ask()};
  show()}
 
 /* ---------- cinematic stories: drawn characters, camera shots, parallax ---------- */
@@ -3115,10 +3117,10 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],mt=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
  let mr;try{mr=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:undefined)}catch{try{src.disconnect()}catch{}return rej({code:'x'})}
  const parts=[];mr.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
- let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1100:650,wait0=9000;
+ let done=false,spoke=false,last=0,peak=0,floor=.004,t0=performance.now(),iv=0;const maxMs=long?15000:7000,quiet=long?1100:750,wait0=7000;
  const finish=async(send)=>{if(done)return;done=true;clearInterval(iv);stopHear=null;try{src.disconnect();an.disconnect();z80.disconnect()}catch{}micIdle80();
   await new Promise(r=>{mr.onstop=r;try{mr.state!='inactive'?mr.stop():r()}catch{r()}});
-  const loud=spoke||deadAn||peak===0||peak>Math.max(.003,floor*1.4);if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
+  const loud=spoke||deadAn||peak===0||peak>.0015||performance.now()-t0>900;if(!loud){log80('rec','nospeech',null,peak,performance.now()-t0);return res('')}onP?.('...');
   try{const fd=new FormData(),ty=(mr.mimeType||mt||'audio/webm').split(';')[0],ext=ty.includes('mp4')?'m4a':ty.includes('ogg')?'ogg':'webm';fd.append('file',new Blob(parts,{type:ty}),'speech.'+ext);
    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
    const r=await fetch(STT80,{method:'POST',body:fd,signal:ctl.signal,headers:{apikey:TK78,Authorization:'Bearer '+TK78}});clearTimeout(tm);
@@ -3127,8 +3129,8 @@ function hear80(onP,long){hush();return new Promise(async(res,rej)=>{let st;try{
  stopHear=()=>finish(true);
  mr.start(250);onP?.('...');
  iv=setInterval(()=>{if(deadAn){/* no sound meter here: just record a while */spoke=true;if(performance.now()-t0>(long?8000:4000))finish(true);return}an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length),now=performance.now(),el=now-t0;
-  if(el<300){floor=Math.max(floor,rms*.9);return}
-  if(rms>peak)peak=rms;const on=rms>Math.max(.0045,floor*1.8);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
+  if(el<250){floor=Math.min(.012,Math.max(floor,rms*.9));return}
+  if(rms>peak)peak=rms;const on=rms>Math.max(.004,floor*1.6);if(on){if(!spoke){spoke=true;onP?.('🎙️ ...')}last=now}
   if(spoke&&now-last>quiet)finish(true);else if(!spoke&&el>wait0)finish(true);else if(el>maxMs)finish(true)},50)})}
 /* free browser listening first; if it fails on this device, the server listens (remembered for 3 days) */
 const srBad80=()=>{try{return Date.now()-(+localStorage.getItem('tm-sr80')||0)<259200000}catch{return false}},srMark80=b=>{try{b?localStorage.setItem('tm-sr80',Date.now()):localStorage.removeItem('tm-sr80')}catch{}};
@@ -3318,7 +3320,7 @@ async function library(){if(!need())return;const my=room1('My library','என�
 /* the studio's close button comes back to the library when it was opened from there */
 {const _vc=vyClose;vyClose=function(){const fromLib=$('#tt')?.textContent==T('My library','என் நூலகம்');_vc.apply(this,arguments);if(fromLib&&!$('#vys'))library()}}
 VYM.play.push(['folder-heart',['My library','என் நூலகம்'],['Pictures, songs and stories I made','நான் உருவாக்கியவை'],vyNeed(()=>library())]);
-{const _pl=play;play=function(){_pl.apply(this,arguments);if(!kid())return;view.insertAdjacentHTML('afterbegin',`<button class="lbpl" id="lbpl">${tile('folder-heart',4)}<span><b>${T('My library','என் நூலகம்')}</b><small>${T('Everything you made','நீங்கள் உருவாக்கியவை')}</small></span>${IK('chevron-right')}</button>`);$('#lbpl').onclick=()=>library()}}
+{const _pl=play;play=function(){_pl.apply(this,arguments);if(!kid())return;view.insertAdjacentHTML('afterbegin',`<button class="lbpl" id="lbpl">${tile('image',4)}<span><b>${T('My library','என் நூலகம்')}</b><small>${T('Everything you made','நீங்கள் உருவாக்கியவை')}</small></span>${IK('chevron-right')}</button>`);$('#lbpl').onclick=()=>library()}}
 Object.assign(ICONS,{'folder-heart':'<path d="M32 72v120a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16h-84l-24-24H48a16 16 0 0 0-16 16Z" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><path d="M128 184s-36-20-36-44a18 18 0 0 1 36-6 18 18 0 0 1 36 6c0 24-36 44-36 44Z" fill="currentColor"/>','layout-grid':'<g fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"><rect x="40" y="40" width="72" height="72" rx="10"/><rect x="144" y="40" width="72" height="72" rx="10"/><rect x="40" y="144" width="72" height="72" rx="10"/><rect x="144" y="144" width="72" height="72" rx="10"/></g>'});
 {const st=document.createElement('style');st.id='lib101';st.textContent=`
 .lib .lbh h2{margin:0 0 4px}.lib .lbh p{margin:0 0 14px;color:#6b5a66}
@@ -3377,19 +3379,20 @@ function stepHi(box,k){box?.querySelectorAll('figure').forEach(f=>{const n=+f.da
 /* ---------- phones: stories, cartoon playback and dance open in landscape ---------- */
 const LS106={k:''};
 const phone106=()=>(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))&&Math.min(screen.width,screen.height)<600;
-function lsEnter(k){if(!phone106())return;const was=LS106.k;LS106.k=k;document.body.classList.remove('ls-ms','ls-vy','ls-dance');document.body.classList.add('ls106','ls-'+k);
+function lsEnter(k){if(!phone106())return;const was=LS106.k;LS106.k=k;document.body.classList.remove('ls-ms','ls-vy','ls-art');document.body.classList.add('ls106','ls-'+k);
  if(!was){try{const d=document.documentElement,p=d.requestFullscreen?.({navigationUI:'hide'})||d.webkitRequestFullscreen?.();Promise.resolve(p).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}catch{}}
- if(!$('#rot106')){document.body.insertAdjacentHTML('beforeend',`<div id="rot106" role="dialog" aria-modal="true" aria-labelledby="rot106h"><div class="rph" aria-hidden="true"><i></i></div><h2 id="rot106h">${T('Turn your phone sideways','போனைச் சாய்த்துப் பிடியுங்கள்')}</h2><p>${T('Stories and dances look best wide.','கதைகளும் நடனமும் அகலமாகப் பார்க்க அழகு.')}</p><button id="rot106x">${T('Keep it upright','இப்படியே பார்க்கிறேன்')}</button></div>`);
+ if(!$('#rot106')){document.body.insertAdjacentHTML('beforeend',`<div id="rot106" role="dialog" aria-modal="true" aria-labelledby="rot106h"><div class="rph" aria-hidden="true"><i></i></div><h2 id="rot106h">${T('Turn your phone sideways','போனைச் சாய்த்துப் பிடியுங்கள்')}</h2><p>${T('Stories and drawing look best wide.','கதைகளும் ஓவியமும் அகலமாக அழகு.')}</p><button id="rot106x">${T('Keep it upright','இப்படியே பார்க்கிறேன்')}</button></div>`);
   $('#rot106x').onclick=()=>{document.body.classList.add('ls106up')}}}
-function lsExit(){if(!LS106.k)return;LS106.k='';document.body.classList.remove('ls106','ls106up','ls-ms','ls-vy','ls-dance');
+function lsExit(){if(!LS106.k)return;LS106.k='';document.body.classList.remove('ls106','ls106up','ls-ms','ls-vy','ls-art');
  try{screen.orientation?.unlock?.()}catch{}try{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else if(document.webkitFullscreenElement)document.webkitExitFullscreen?.()}catch{}}
 {const _pm=playMoral;playMoral=function(i){if(isOpen('ms',i))lsEnter('ms');return _pm.apply(this,arguments)}}
 {const _vp=vyPlay2;vyPlay2=function(n){if($('#vys')&&VY)lsEnter('vy');return _vp.apply(this,arguments)}}
-{const _st=studio;studio=function(t){if(t=='dance')lsEnter('dance');else if(LS106.k=='dance')lsExit();return _st.apply(this,arguments)}}
+{const _dp=drawPad;drawPad=function(){lsEnter('art');const r=_dp.apply(this,arguments);setTimeout(()=>dispatchEvent(new Event('resize')),400);return r}}
+{const _cp=colorPad;colorPad=function(){lsEnter('art');const r=_cp.apply(this,arguments);setTimeout(()=>dispatchEvent(new Event('resize')),400);return r}}
 setInterval(()=>{const k=LS106.k;if(!k)return;
  if(k=='ms'&&!document.querySelector('#view .ms'))lsExit();
  else if(k=='vy'&&!$('#vyply'))lsExit();
- else if(k=='dance'&&!document.querySelector('#view .tabs [data-t="dance"][aria-selected="true"]'))lsExit()},500);
+ else if(k=='art'&&!document.querySelector('#view #dc,#view #cpg'))lsExit()},500);
 {const st=document.createElement('style');st.id='ls106';st.textContent=`
 #rot106{display:none}
 @media (orientation:portrait){body.ls106:not(.ls106up) #rot106{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;text-align:center;background:linear-gradient(160deg,#2a1150,#5b1145);color:#fff}}
@@ -3400,23 +3403,66 @@ setInterval(()=>{const k=LS106.k;if(!k)return;
 @keyframes rph106{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){#rot106 .rph{animation:none;transform:rotate(-90deg)}}
 @media (orientation:landscape) and (max-height:600px){
- body.ls-ms #view .ms{position:fixed;inset:0;z-index:9000;margin:0;background:#120a1f;display:grid;grid-template-columns:1fr minmax(200px,30%);grid-template-rows:auto 1fr auto auto;gap:6px 12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden;color:#fff}
- body.ls-ms #view .ms>.msh{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0;color:#fff}
- body.ls-ms #view .ms>.msh b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- body.ls-ms #view .ms>.msh button{padding:6px 12px;font-size:13px}
- body.ls-ms #view .ms>:nth-child(2){grid-column:1;grid-row:2/5;min-height:0;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:14px;overflow:hidden}
- body.ls-ms #view .ms .mscap{grid-column:2;grid-row:2;align-self:center;margin:0;background:#ffffff12;border-radius:12px;padding:10px;color:#fff}
- body.ls-ms #view .ms .mscap .ta{font-size:17px;line-height:1.45;color:#fff}body.ls-ms #view .ms .mscap .rm,body.ls-ms #view .ms .mscap .en{font-size:12.5px;color:#ffffffbb}
- body.ls-ms #view .ms .msctl{grid-column:2;grid-row:3;margin:0;gap:6px;flex-wrap:nowrap}body.ls-ms #view .ms .msctl button{flex:1;padding:8px 6px;font-size:13px;min-width:0}
- body.ls-ms #view .ms .msdots{grid-column:2;grid-row:4;margin:0}
+ body.ls-ms #view .ms:has(.mscap){position:fixed;inset:0;z-index:9000;margin:0;background:#120a1f;display:grid;grid-template-columns:1fr minmax(200px,30%);grid-template-rows:auto 1fr auto auto;gap:6px 12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden;color:#fff}
+ body.ls-ms #view .ms:has(.mscap)>.msh{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0;color:#fff}
+ body.ls-ms #view .ms:has(.mscap)>.msh b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.ls-ms #view .ms:has(.mscap)>.msh button{padding:6px 12px;font-size:13px}
+ body.ls-ms #view .ms:has(.mscap)>:nth-child(2){grid-column:1;grid-row:2/5;min-height:0;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:14px;overflow:hidden}
+ body.ls-ms #view .ms:has(.mscap) .mscap{grid-column:2;grid-row:2;align-self:center;margin:0;background:#ffffff12;border-radius:12px;padding:10px;color:#fff}
+ body.ls-ms #view .ms:has(.mscap) .mscap .ta{font-size:17px;line-height:1.45;color:#fff}body.ls-ms #view .ms:has(.mscap) .mscap .rm,body.ls-ms #view .ms:has(.mscap) .mscap .en{font-size:12.5px;color:#ffffffbb}
+ body.ls-ms #view .ms:has(.mscap) .msctl{grid-column:2;grid-row:3;margin:0;gap:6px;flex-wrap:nowrap}body.ls-ms #view .ms:has(.mscap) .msctl button{flex:1;padding:8px 6px;font-size:13px;min-width:0}
+ body.ls-ms #view .ms:has(.mscap) .msdots{grid-column:2;grid-row:4;margin:0}
  body.ls-ms #view .ms button:not(.go){color:#3a2a35;background:#fff}body.ls-ms #view .ms button:disabled{opacity:.45}
- body.ls-dance #vypr{display:none!important}
  body.ls-ms #ftbar,body.ls-ms #bn,body.ls-ms .bn,body.ls-ms #tabbar{display:none!important}
  body.ls-vy #vyply{position:fixed;inset:0;z-index:9000;padding:0;display:flex;flex-direction:column;justify-content:center;background:#000}
  body.ls-vy #vyply .cine{flex:1;min-height:0;max-height:none;width:100%;aspect-ratio:auto;border-radius:0}
  body.ls-vy #vyply #vycap{margin:4px 70px 6px;font-size:14px;text-align:center;color:#fff}
  body.ls-vy #vyply .vypc{position:absolute;top:10px;right:max(10px,env(safe-area-inset-right));margin:0}
+ body.ls-ms #view .ms:not(:has(.mscap)){position:fixed;inset:0;z-index:9000;margin:0;background:#160c24;overflow:auto;padding:10px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left))}
+ body.ls-ms #view .ms:not(:has(.mscap)) .msh b,body.ls-ms #view .ms:not(:has(.mscap)) .msh{color:#fff}
+ body.ls-art #view{position:fixed;inset:0;z-index:9000;background:#fffaf2;display:grid;grid-template-columns:auto minmax(230px,1fr);grid-auto-rows:min-content;column-gap:12px;row-gap:6px;align-content:start;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));overflow:auto}
+ body.ls-art #view>*{grid-column:2;margin:0!important;min-width:0}
+ body.ls-art #view>#dc,body.ls-art #view>.cpg{grid-column:1;grid-row:1/span 30;align-self:start;height:calc(100dvh - 16px)!important;width:auto!important;max-width:62vw;aspect-ratio:4/3;margin:0!important}
+ body.ls-art #view>.cpg{display:flex;align-items:center;justify-content:center;overflow:hidden}body.ls-art #view>.cpg .cpw{height:100%;width:auto;max-width:100%}body.ls-art #view>.cpg svg{height:100%;width:auto;max-width:100%}
+ body.ls-art #view>.gh h2{font-size:17px}body.ls-art #view>.gh button{padding:5px 10px;font-size:12.5px}
+ body.ls-art #view .row.atl button{padding:7px 9px;font-size:13px}
 }`;document.head.append(st)}
+{const st=document.createElement('style');st.id='mq108';st.textContent=`
+.msq2,.mse2{max-width:760px;margin:0 auto}
+.mq2h{display:flex;align-items:center;gap:14px;margin:2px 0 12px}
+.mq2h b{font-size:17px;color:#2b1d27}.mq2h b span{opacity:.6;font-weight:700}
+.mq2p{display:flex;gap:6px;flex:1}.mq2p i{flex:1;max-width:60px;height:6px;border-radius:9px;background:#e9dde6}.mq2p i.dn{background:#1f9d55}.mq2p i.on{background:#c2134f}
+.mq2q{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #eee3ea;border-radius:20px;padding:14px 18px;box-shadow:0 3px 0 #eee3ea;color:#2b1d27}
+.mq2q .msqf{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#ffe9c7;display:grid;place-items:center}.mq2q .msqf svg{width:100%;height:100%}
+.mq2q .ta{font-size:21px;font-weight:800;line-height:1.35;color:#2b1d27}.mq2q .en{font-size:14.5px;color:#6b5a66;margin-top:2px}
+.mq2o{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.mq2o button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:14px 10px;border-radius:20px;background:#fff;border:2px solid #eadde6;box-shadow:0 4px 0 #eadde6;color:#2b1d27;text-align:center;transition:transform .12s,border-color .15s;min-width:0}
+.mq2o button:not(:disabled):hover{border-color:#c2134f;transform:translateY(-2px)}
+.mq2o .e{font-size:40px;line-height:1}.mq2o b{font-size:20px;line-height:1.25;overflow-wrap:anywhere;color:#2b1d27}.mq2o small{font-size:13px;color:#7a6873;overflow-wrap:anywhere}
+#view .mq2o button:disabled{opacity:1!important;cursor:default}#view .mq2o button:disabled:not(.yes):not(.no){opacity:.45!important}
+#view .mq2o button.yes{border-color:#1f9d55!important;background:#eefaf3!important;color:#14532d!important;box-shadow:0 4px 0 #bfe6cf!important}#view .mq2o button.no{border-color:#d0334f!important;background:#fff1f3!important;color:#7a1328!important;box-shadow:0 4px 0 #f4c7cf!important}#view .mq2o button.yes b,#view .mq2o button.yes small{color:#14532d!important}#view .mq2o button.no b,#view .mq2o button.no small{color:#7a1328!important}
+.mq2o .mk{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;display:none}
+.mq2o .yes .mk{display:block;background:#1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/16px no-repeat}
+.mq2o .no .mk{display:block;background:#d0334f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/14px no-repeat}
+.mse2{display:flex;align-items:center;justify-content:center;min-height:min(70vh,520px)}
+.mse2c{width:100%;max-width:520px;text-align:center;background:#fff;border:1.5px solid #eee3ea;border-radius:26px;padding:26px 22px 22px;box-shadow:0 10px 30px #2b1d2714;color:#2b1d27}
+.mse2s{display:flex;justify-content:center;gap:10px}.mse2s svg{width:54px;height:54px;fill:#ece3ea;animation:st108 .5s var(--d) both cubic-bezier(.3,1.6,.5,1)}.mse2s svg.on{fill:#ffc531;filter:drop-shadow(0 3px 0 #e0a100)}.mse2s svg:nth-child(2){transform:translateY(-8px);width:62px;height:62px}
+@keyframes st108{from{transform:scale(0) rotate(-30deg);opacity:0}}
+.mse2c h2{margin:14px 0 2px;font-size:26px;color:#2b1d27}.mse2t{margin:0;color:#7a6873;font-size:14.5px}
+.mse2coin{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:999px;background:#fff6d8;border:1.5px solid #f2cc5a;color:#6a4b00;font-weight:800;font-size:14px}
+.mse2b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.mse2b button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 14px;border-radius:14px;font-weight:800;font-size:15px;white-space:nowrap;min-width:0}
+.mse2b button svg{width:18px;height:18px;flex:none}.mse2b button span{overflow:hidden;text-overflow:ellipsis}
+.mse2b .go{grid-column:1/-1;order:-1;min-height:54px;font-size:16.5px}
+@media (orientation:landscape) and (max-height:600px){
+ body.ls-ms .msq2{max-width:none;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;gap:10px;height:100%}
+ body.ls-ms .mq2h{margin:0;color:#fff}body.ls-ms .mq2h b{color:#fff}body.ls-ms .mq2h .mq2p i{background:#ffffff30}body.ls-ms .mq2h .mq2p i.dn{background:#2ecc71}body.ls-ms .mq2h .mq2p i.on{background:#ff4f8f}
+ body.ls-ms .mq2q{margin:0;padding:10px 16px}body.ls-ms .mq2q .msqf{width:46px;height:46px}body.ls-ms .mq2q .ta{font-size:19px}body.ls-ms .mq2q .en{font-size:13.5px}
+ body.ls-ms .mq2o{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));min-height:0}body.ls-ms .mq2o button{min-height:0;height:100%;padding:8px}body.ls-ms .mq2o .e{font-size:34px}body.ls-ms .mq2o b{font-size:19px}
+ body.ls-ms .mse2{min-height:100%}body.ls-ms .mse2c{padding:16px 18px;max-width:560px}body.ls-ms .mse2s svg{width:42px;height:42px}body.ls-ms .mse2s svg:nth-child(2){width:48px;height:48px}
+ body.ls-ms .mse2c h2{margin-top:8px;font-size:22px}body.ls-ms .mse2b{grid-template-columns:1fr 1fr 1.3fr;margin-top:14px}body.ls-ms .mse2b .go{grid-column:auto;order:0;min-height:48px}
+}
+.gmc [data-g] .h83t{right:auto!important;left:10px}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 /* ---------- start ---------- */

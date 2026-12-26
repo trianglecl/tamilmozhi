@@ -325,8 +325,8 @@ async function me(){if(!need())return;const my=room1('My profile','என் ப
  <div class="pst">${[[k.st||0,'stars','விண்மீன்கள்','star'],[k.gt||0,'days','நாள்கள்','flower-2'],[Object.keys(k.done||{}).length,'lessons','பாடங்கள்','book-open'],[xl,'exams passed','தேர்வுகள்','graduation-cap']].map((x,i)=>`<div>${tile(x[3],i)}<b>${x[0]}</b><small>${T(x[1],x[2])}</small></div>`).join('')}</div>
  <div class="tsay">${face()}<p>${T(nt[1],nt[0])}</p></div>
  <h2>${T(`My badges: ${won} of ${MEDAL.length}`,`என் பதக்கங்கள்: ${won}/${MEDAL.length}`)}</h2>${near?`<p class="en">${T(`Nearly yours: ${near[0][0]}. ${near[0][2]}.`,`அடுத்தது: ${near[0][1]}. ${near[0][3]}.`)}</p>`:''}${medalHTML(k,near)}
- <h2 style="margin-top:26px">${T('Things I made','நான் உருவாக்கியவை')}</h2><div id="mwk" class="wal"></div>${k.sto?.length||k.mg?.length?`<div class="gr">${(k.sto||[]).map((s,i)=>`<button data-so="${i}">${tile('book-open',i)}<b>${esc(T(s.title_en||s.title,s.title))}</b><small>${T('Story','கதை')}</small></button>`).join('')}${(k.mg||[]).map((g,i)=>`<button data-go1="${i}">${tile('gamepad-2',i+1)}<b>${esc(T(g.e,g.t))}</b><small>${T('My game','என் விளையாட்டு')}</small></button>`).join('')}</div>`:''}`;
- $('#p1').onclick=()=>profile(true);$('#p2').onclick=who;view.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>readStory(k.sto[b.dataset.so]));view.querySelectorAll('[data-go1]').forEach(b=>b.onclick=()=>made(k.mg[b.dataset.go1]));const L=await myWorks();if(my!=run)return;const e=$('#mwk');e.innerHTML=L.map((w,i)=>`<div class="wcd">${w.k=='song'?`<button class="recb pl sm1" data-p1="${i}" aria-label="${T('Listen','கேளுங்கள்')}">${IK('play')}</button>`:thumb(w)}<small>${new Date(w.t).toLocaleDateString('en-GB')}</small>${REPL[w.id]?`<em>★ ${T((RPL[REPL[w.id].r]||RPL[0])[1],(RPL[REPL[w.id].r]||RPL[0])[0])}</em>`:w.sent?`<em>${T('Sent','அனுப்பியது')}</em>`:`<button data-s1="${i}">${IK('paper-plane')} ${T('Send','அனுப்பு')}</button>`}<div class="row">${w.k=='song'?'':`<button data-e1="${i}">${T('Open','திற')}</button>`}<button data-d1="${i}">${T('Remove','நீக்கு')}</button></div></div>`).join('')||`<p>${T('Nothing here yet. Colour, draw, sing or write something!','இன்னும் ஒன்றும் இல்லை. வண்ணம் தீட்டுங்கள், வரையுங்கள், பாடுங்கள்!')}</p>`;e.insertAdjacentHTML('beforeend',`<div class="wcd add"><button data-n1="0">${tile('palette',0)}${T('Colour','வண்ணம்')}</button><button data-n1="1">${tile('pencil',3)}${T('Draw','வரை')}</button><button data-n1="2">${tile('mic',1)}${T('Sing','பாடு')}</button><button data-n1="3">${tile('type',2)}${T('Write','எழுது')}</button></div>`);
+ <button class="pflib" id="pflib">${tile('folder-heart',4)}<span><b>${T('My library','என் நூலகம்')}</b><small id="pflibn">${T('Pictures, songs, stories and games you made','நீங்கள் உருவாக்கியவை')}</small></span>${IK('chevron-right')}</button>`;$('#pflib').onclick=()=>library();libItems().then(L=>{const e=$('#pflibn');if(e&&L.length)e.textContent=T(L.length+(L.length==1?' thing':' things')+' you made',L.length+' படைப்புகள்')});
+ $('#p1').onclick=()=>profile(true);$('#p2').onclick=who;view.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>readStory(k.sto[b.dataset.so]));view.querySelectorAll('[data-go1]').forEach(b=>b.onclick=()=>made(k.mg[b.dataset.go1]));const L=await myWorks();if(my!=run)return;const e=$('#mwk');if(!e)return;e.innerHTML=L.map((w,i)=>`<div class="wcd">${w.k=='song'?`<button class="recb pl sm1" data-p1="${i}" aria-label="${T('Listen','கேளுங்கள்')}">${IK('play')}</button>`:thumb(w)}<small>${new Date(w.t).toLocaleDateString('en-GB')}</small>${REPL[w.id]?`<em>★ ${T((RPL[REPL[w.id].r]||RPL[0])[1],(RPL[REPL[w.id].r]||RPL[0])[0])}</em>`:w.sent?`<em>${T('Sent','அனுப்பியது')}</em>`:`<button data-s1="${i}">${IK('paper-plane')} ${T('Send','அனுப்பு')}</button>`}<div class="row">${w.k=='song'?'':`<button data-e1="${i}">${T('Open','திற')}</button>`}<button data-d1="${i}">${T('Remove','நீக்கு')}</button></div></div>`).join('')||`<p>${T('Nothing here yet. Colour, draw, sing or write something!','இன்னும் ஒன்றும் இல்லை. வண்ணம் தீட்டுங்கள், வரையுங்கள், பாடுங்கள்!')}</p>`;e.insertAdjacentHTML('beforeend',`<div class="wcd add"><button data-n1="0">${tile('palette',0)}${T('Colour','வண்ணம்')}</button><button data-n1="1">${tile('pencil',3)}${T('Draw','வரை')}</button><button data-n1="2">${tile('mic',1)}${T('Sing','பாடு')}</button><button data-n1="3">${tile('type',2)}${T('Write','எழுது')}</button></div>`);
  e.querySelectorAll('[data-n1]').forEach(b=>b.onclick=()=>[artRoom,()=>drawPad(),()=>recorder(),()=>writer()][b.dataset.n1]());e.querySelectorAll('[data-p1]').forEach(b=>b.onclick=()=>playWork(L[b.dataset.p1],b));e.querySelectorAll('[data-s1]').forEach(b=>b.onclick=()=>sendWork(L[b.dataset.s1]));e.querySelectorAll('[data-e1]').forEach(b=>b.onclick=()=>{const w=L[b.dataset.e1];w.k=='color'?colorPad(w):w.k=='draw'?drawPad(w):writer(w.kd,w)});e.querySelectorAll('[data-d1]').forEach(b=>b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=T('Sure?','உறுதியா?');return}await dropWork(L[b.dataset.d1].id);me()})}
 
 /* ---------- the home page, in words a child understands ---------- */
@@ -3273,6 +3273,78 @@ html body #brand{gap:10px}html body #brand span{font-size:22px;font-weight:800;l
  html body #tools #acct:not(.on) span{display:inline!important;overflow:visible}
  html body #tools #acct:not(.on):hover{background:#f7f0f5!important;border-color:#a3124f!important;color:#a3124f}
 }`;document.head.append(st)}
+/* ---------- My library: everything this child made, with open, edit and delete ---------- */
+let LIBF='all';
+const LIBK={all:['All','எல்லாம்','layout-grid'],pic:['Pictures','படங்கள்','palette'],song:['Songs','பாடல்கள்','music'],text:['Writing','எழுத்து','type'],story:['Stories','கதைகள்','clapperboard'],game:['Games','விளையாட்டுகள்','gamepad-2']};
+async function libItems(){const k=kid();if(!k)return[];const W=await myWorks(),L=[];
+ W.forEach(w=>L.push({id:w.id,g:w.k=='color'||w.k=='draw'?'pic':w.k=='song'?'song':'text',t:w.t||0,w,
+  name:w.k=='color'?T('Colouring','வண்ணப் படம்'):w.k=='draw'?T('Drawing','ஓவியம்'):w.k=='song'?T('My song','என் பாடல்'):T('My writing','என் எழுத்து')}));
+ (k.studio||[]).forEach((s,i)=>L.push({id:'st'+i,g:'story',t:s.t||0,i,s,kind:'studio',name:s.title||T('My cartoon story','என் கார்ட்டூன் கதை')}));
+ (k.sto||[]).forEach((s,i)=>L.push({id:'so'+i,g:'story',t:s.t||0,i,s,kind:'sto',name:T(s.title_en||s.title,s.title)}));
+ (k.mg||[]).forEach((g,i)=>L.push({id:'mg'+i,g:'game',t:g.t0||0,i,s:g,kind:'mg',name:T(g.e,g.t)}));
+ return L.sort((a,b)=>(b.t||0)-(a.t||0))}
+function libThumb(x){if(x.w)return x.g=='song'?`<span class="lbic lbsg">${IK('music')}</span>`:x.g=='text'?`<span class="lbtx">${esc(String(x.w.x||'').slice(0,110))}</span>`:thumb(x.w);
+ if(x.kind=='studio')return`<span class="lbsv">${vyThumb(x.s.sc?.[0]||{bg:'river',a:[]})}</span>`;
+ return`<span class="lbic ${x.kind=='mg'?'lbgm':'lbbk'}">${IK(x.kind=='mg'?'gamepad-2':'book-open')}</span>`}
+const libDate=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+async function library(){if(!need())return;const my=room1('My library','என் நூலகம்','love');cap('நீங்க செஞ்சது எல்லாம் இங்கே இருக்கு!','Everything you made is here!');
+ view.innerHTML=`<div class="lib"><div class="lbh"><div><h2>${T('My library','என் நூலகம்')}</h2><p>${T('Pictures, songs, writing, stories and games you made.','நீங்கள் உருவாக்கிய படங்கள், பாடல்கள், கதைகள்.')}</p></div></div><div id="lbb"><p class="lbw">…</p></div></div>`;
+ const all=await libItems();if(my!=run||!$('#lbb'))return;
+ const cnt=g=>g=='all'?all.length:all.filter(x=>x.g==g).length;if(LIBF!='all'&&!cnt(LIBF))LIBF='all';
+ const L=LIBF=='all'?all:all.filter(x=>x.g==LIBF);
+ const mk=`<div class="lbmk"><b>${T('Make something new','புதிதாக உருவாக்குங்கள்')}</b><div>${[['palette',0,'Colour','வண்ணம்'],['pencil',3,'Draw','வரை'],['mic',1,'Sing','பாடு'],['type',2,'Write','எழுது'],['clapperboard',4,'Story','கதை']].map((x,i)=>`<button data-lm="${i}">${tile(x[0],x[1])}<span>${T(x[2],x[3])}</span></button>`).join('')}</div></div>`;
+ $('#lbb').innerHTML=(all.length?`<div class="lbf" role="tablist">${Object.entries(LIBK).filter(([g])=>cnt(g)).map(([g,v])=>`<button role="tab" aria-selected="${g==LIBF}" data-lf="${g}">${IK(v[2])}${T(v[0],v[1])}<i>${cnt(g)}</i></button>`).join('')}</div>
+ <div class="lbg">${L.map((x,n)=>`<div class="lbc" data-n="${n}"><button class="lbo" data-lo="${n}" aria-label="${T('Open','திற')}">${libThumb(x)}</button><div class="lbm"><b>${esc(x.name)}</b><small>${T(LIBK[x.g][0],LIBK[x.g][1])}${x.t?' · '+libDate(x.t):''}</small></div>
+  <div class="lba"><button data-le="${n}">${IK(x.g=='song'?'play':x.kind=='sto'||x.kind=='mg'?'book-open':'pencil')} ${x.g=='song'?T('Play','இயக்கு'):x.kind=='sto'||x.kind=='mg'?T('Open','திற'):T('Edit','திருத்து')}</button>${x.kind=='sto'||x.kind=='mg'||x.kind=='studio'?`<button data-lr="${n}" aria-label="${T('Rename','பெயர் மாற்று')}">${IK('type')}</button>`:''}<button class="lbd" data-ld="${n}" aria-label="${T('Delete','நீக்கு')}">${IK('trash-2')}</button></div></div>`).join('')}</div>`
+ :`<div class="lbe">${face()}<h3>${T('Your library is empty','உங்கள் நூலகம் காலியாக உள்ளது')}</h3><p>${T('Everything you colour, draw, sing, write or make will be kept here.','நீங்கள் உருவாக்குவது எல்லாம் இங்கே சேமிக்கப்படும்.')}</p></div>`)+mk;
+ const B=$('#lbb');
+ B.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{LIBF=b.dataset.lf;library()});
+ B.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>[artRoom,()=>drawPad(),()=>recorder(),()=>writer(),()=>vyStudio()][+b.dataset.lm]());
+ const open=x=>{if(x.w){const w=x.w;if(w.k=='song')return;w.k=='color'?colorPad(w):w.k=='draw'?drawPad(w):writer(w.kd,w);return}
+  if(x.kind=='studio'){vyStudio();const k=kid();if($('#vys')&&k.studio[x.i])vyEdit(structuredClone(k.studio[x.i]),x.i);return}
+  if(x.kind=='sto')return readStory(x.s);if(x.kind=='mg')return made(x.s)};
+ B.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.lo];if(x.g=='song')playWork(x.w,B.querySelector(`[data-le="${b.dataset.lo}"]`));else open(x)});
+ B.querySelectorAll('[data-le]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.le];x.g=='song'?playWork(x.w,b):open(x)});
+ B.querySelectorAll('[data-lr]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.lr],m=b.closest('.lbc').querySelector('.lbm');if(m.querySelector('input'))return;
+  m.querySelector('b').outerHTML=`<input class="lbin" maxlength="40" value="${esc(x.name)}" aria-label="${T('New name','புதிய பெயர்')}">`;const I=m.querySelector('input');I.focus();I.select();let done=0;
+  const fin=ok=>{if(done)return;done=1;const nm=I.value.trim().slice(0,40);if(ok&&nm&&nm!=x.name){if(x.kind=='studio')x.s.title=nm;else if(x.kind=='sto'){x.s.title=nm;x.s.title_en=nm}else if(x.kind=='mg'){x.s.e=nm;x.s.t=nm}save()}library()};
+  I.onkeydown=e=>{if(e.key=='Enter')fin(1);if(e.key=='Escape')fin(0)};I.onblur=()=>fin(1)});
+ B.querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{const x=L[+b.dataset.ld];
+  if(!b.dataset.ok){B.querySelectorAll('.lbd[data-ok]').forEach(o=>{delete o.dataset.ok;o.innerHTML=IK('trash-2');o.classList.remove('sure')});b.dataset.ok=1;b.classList.add('sure');b.innerHTML=`${IK('trash-2')} ${T('Delete?','நீக்கவா?')}`;clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.classList.remove('sure');b.innerHTML=IK('trash-2')}},4000);return}
+  const k=kid();if(x.w)await dropWork(x.w.id);else{const A=x.kind=='studio'?k.studio:x.kind=='sto'?k.sto:k.mg;const i=A.indexOf(x.s);if(i>=0)A.splice(i,1);save()}
+  tone?.('ok');library()})}
+/* the studio's close button comes back to the library when it was opened from there */
+{const _vc=vyClose;vyClose=function(){const fromLib=$('#tt')?.textContent==T('My library','என் நூலகம்');_vc.apply(this,arguments);if(fromLib&&!$('#vys'))library()}}
+VYM.play.push(['folder-heart',['My library','என் நூலகம்'],['Pictures, songs and stories I made','நான் உருவாக்கியவை'],vyNeed(()=>library())]);
+{const _pl=play;play=function(){_pl.apply(this,arguments);if(!kid())return;view.insertAdjacentHTML('afterbegin',`<button class="lbpl" id="lbpl">${tile('folder-heart',4)}<span><b>${T('My library','என் நூலகம்')}</b><small>${T('Everything you made','நீங்கள் உருவாக்கியவை')}</small></span>${IK('chevron-right')}</button>`);$('#lbpl').onclick=()=>library()}}
+Object.assign(ICONS,{'folder-heart':'<path d="M32 72v120a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16h-84l-24-24H48a16 16 0 0 0-16 16Z" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><path d="M128 184s-36-20-36-44a18 18 0 0 1 36-6 18 18 0 0 1 36 6c0 24-36 44-36 44Z" fill="currentColor"/>','layout-grid':'<g fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"><rect x="40" y="40" width="72" height="72" rx="10"/><rect x="144" y="40" width="72" height="72" rx="10"/><rect x="40" y="144" width="72" height="72" rx="10"/><rect x="144" y="144" width="72" height="72" rx="10"/></g>'});
+{const st=document.createElement('style');st.id='lib101';st.textContent=`
+.lib .lbh h2{margin:0 0 4px}.lib .lbh p{margin:0 0 14px;color:#6b5a66}
+.lbf{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.lbf button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1.5px solid #eadde6;background:#fff;font-weight:700;font-size:14px;color:#3a2a35}
+.lbf button svg{width:16px;height:16px}.lbf button i{font-style:normal;background:#f4eaf0;border-radius:999px;padding:1px 7px;font-size:12px}
+.lbf button[aria-selected=true]{background:#a3124f;border-color:#a3124f;color:#fff}.lbf button[aria-selected=true] i{background:#ffffff33}
+.lbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.lbc{background:#fff;border:1.5px solid #eee3ea;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 #eee3ea}
+.lbo{all:unset;cursor:pointer;display:block;aspect-ratio:4/3;background:#fbf6f9;overflow:hidden;position:relative}
+.lbo:focus-visible{outline:3px solid #a3124f;outline-offset:-3px}
+.lbo img,.lbo svg,.lbsv,.lbsv svg{width:100%;height:100%;object-fit:contain;display:block}
+.lbic{display:grid;place-items:center;width:100%;height:100%;color:#fff}.lbic svg{width:46px;height:46px}
+.lbsg{background:linear-gradient(135deg,#14907a,#0d6b5c)}.lbgm{background:linear-gradient(135deg,#3f4fc8,#2b3591)}.lbbk{background:linear-gradient(135deg,#e07a1a,#b85a0c)}
+.lbtx{display:block;padding:12px;font-size:15px;line-height:1.45;color:#3a2a35;height:100%;box-sizing:border-box;overflow:hidden;background:repeating-linear-gradient(#fff 0 26px,#f1e6ec 26px 27px)}
+.lbm{padding:9px 11px 4px;min-width:0}.lbin{width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:15px;padding:3px 7px;border:1.5px solid #a3124f;border-radius:8px}.lbm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbm small{color:#7a6873;font-size:12.5px}
+.lba{display:flex;gap:6px;padding:6px 10px 11px;margin-top:auto}
+.lba button{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 10px;border-radius:10px;border:1.5px solid #eadde6;background:#fff;font-weight:700;font-size:13px;color:#3a2a35;min-width:34px}
+.lba button svg{width:15px;height:15px}.lba button:first-child{flex:1}
+.lba .lbd{color:#b4233c}.lba .lbd.sure{background:#b4233c;border-color:#b4233c;color:#fff}
+.lbe{text-align:center;padding:18px 10px}.lbe h3{margin:8px 0 4px}.lbe p{color:#6b5a66;margin:0}
+.lbmk{margin-top:22px;padding:14px;border:1.5px dashed #e6d6e0;border-radius:18px;background:#fffafc}.lbmk>b{display:block;margin-bottom:10px}
+.lbmk>div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.lbmk button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:14px;border:1.5px solid #eee3ea;background:#fff;font-weight:700;font-size:13px}
+.lbpl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;margin:0 0 14px;border-radius:16px;border:1.5px solid #eadde6;background:#fff}
+.lbpl span{flex:1}.lbpl b{display:block;font-size:16px}.lbpl small{color:#7a6873}.lbpl>svg{width:20px;height:20px;color:#a3124f}
+.pflib{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:22px;padding:12px 16px;border-radius:18px;border:1.5px solid #eadde6;background:#fff}
+.pflib span{flex:1}.pflib b{display:block;font-size:17px}.pflib small{color:#7a6873}.pflib>svg{width:20px;height:20px;color:#a3124f}
+@media(max-width:560px){.lbf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:2px}.lbf button{flex:none}.lbg{grid-template-columns:repeat(2,1fr);gap:10px}.lbmk>div{grid-template-columns:repeat(3,1fr)}.lba button:first-child{font-size:12px;padding:0 6px}}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 /* ---------- start ---------- */

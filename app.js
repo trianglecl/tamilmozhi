@@ -2664,7 +2664,8 @@ function wireMic(mic,live,cb,long){const paint=()=>{if(canHear()=='none')live.te
   setTimeout(()=>spIdle().then(()=>setTimeout(()=>{if(run!=myRun||!mic.isConnected||stopHear||mic.disabled||mic.closest('[hidden]'))return;if(getComputedStyle(mic).display=='none')return;go()},450)),300)};
  mic.onclick=()=>{autos=2;go()};auto()}
 /* every time the app opens it starts on the welcome page; Start (or any tab) goes into the app */
-var LANDF=true,LANDF0=true;
+var LANDF=true,LANDF0=true;try{if(kid())LANDF=false}catch{}
+{const _ap=acPull;acPull=async function(){const r=await _ap.apply(this,arguments);try{if(LANDF&&kid()&&document.body.classList.contains('land')&&!dlg.open){LANDF=false;go('home')}}catch{}return r}}
 function landStart(){if(kid()){LANDF=false;go('home')}else{LANDF=false;profile()}}
 {const _g=go;go=function(k){if(k!='home')LANDF=false;return _g.apply(this,arguments)}}
 {const _p=profile;profile=function(){LANDF=false;return _p.apply(this,arguments)}}
@@ -3265,6 +3266,12 @@ html body #brand{gap:10px}html body #brand span{font-size:22px;font-weight:800;l
  html body #me:not(.go) span{display:none}html body #me:not(.go){padding:4px!important;border-radius:50%!important}
  html body #tools>button:not(#me):not(.go):not(#set){background:transparent!important;border:0!important;box-shadow:none!important}
  html body #stars{background:#fff8e6;border:1px solid #f4e2b5;border-radius:999px;padding:3px 9px;font-weight:700}
+}
+@media (min-width:761px){
+ html body #tools #acct:not(.on){width:auto!important;height:40px!important;padding:0 14px 0 11px!important;display:inline-flex!important;align-items:center;gap:6px;background:#fff!important;border:1.5px solid #eadde6!important;border-radius:999px!important;color:#3a2a35;font-weight:700;margin-right:4px;max-width:none}
+ html body #tools #acct:not(.on) b{display:grid!important;place-items:center}html body #tools #acct:not(.on) b svg{width:18px;height:18px}
+ html body #tools #acct:not(.on) span{display:inline!important;overflow:visible}
+ html body #tools #acct:not(.on):hover{background:#f7f0f5!important;border-color:#a3124f!important;color:#a3124f}
 }`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});

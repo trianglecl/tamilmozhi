@@ -3964,7 +3964,7 @@ function fbOpen131(){const st={r:0,k:'idea'};dlg.className='';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb131]');if(b){e.preventDefault();e.stopPropagation();fbOpen131()}},true);
 /* place the banner on Home (under the big tiles) and in Learning progress; add Feedback to the footers */
 function put131(){const v=document.getElementById('view');
- const b6=v?.querySelector(':scope>.b6');if(b6&&!v.querySelector('.sun131')){const at=v.querySelector(':scope>.hcar');at?at.insertAdjacentHTML('beforebegin',bnr131()):b6.insertAdjacentHTML('afterend',bnr131())}
+ const b6=v?.querySelector(':scope>.b6'),tb=document.querySelector('.tmbn'),cur=document.getElementById('sunH131');if(b6&&tb){if(!cur){tb.insertAdjacentHTML('beforebegin',bnr131());tb.previousElementSibling.id='sunH131'}}else cur?.remove()
  v?.querySelectorAll('.vft nav').forEach(n=>{if(!n.querySelector('[data-fb131]'))n.insertAdjacentHTML('beforeend',`<button data-fb131>${T('Feedback','கருத்து')}</button>`)});
  const f=document.querySelector('#ft nav, #ft .in');if(f&&!document.querySelector('#ft [data-fb131]'))f.insertAdjacentHTML('beforeend',`<button class="fb131l" data-fb131>${T('Send feedback','கருத்து சொல்லுங்கள்')}</button>`)}
 {const _d=dashboard;dashboard=function(){const r=_d.apply(this,arguments);try{const h=dlg.querySelector('.stack2>.row');if(h&&!dlg.querySelector('.sun131'))h.insertAdjacentHTML('afterend',bnr131())}catch{}return r}}
@@ -3976,10 +3976,10 @@ addEventListener('load',()=>{put131();const v=document.getElementById('view');if
 .sun131 .q131b i{font-style:normal;font-weight:700;font-size:.8rem;justify-self:start;margin-top:4px;padding:3px 10px;border-radius:99px;background:#ffc02e;color:#3a1500}
 .sun131 .q131c{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:700;background:#fff;color:#a3166a;cursor:pointer}
 .sun131 .q131c svg{width:16px;height:16px}.sun131 .q131c:hover{background:#fff4f8}
-dialog .sun131{margin:4px 0 8px}
+dialog .sun131{margin:4px 0 8px}#sunH131{box-sizing:border-box;width:min(1272px,calc(100% - 28px));margin:18px auto}
 @media (max-width:640px){.sun131{grid-template-columns:auto 1fr;padding:12px 14px;gap:10px}.sun131 .q131a{width:38px;height:38px}.sun131 .q131c{grid-column:1/-1;justify-content:center}}
-.fb131 .fbs{margin:0;opacity:.8}.fb131 .fbr{gap:6px}.fb131 .fbr button{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:2px solid #eadcef;background:#fff;color:#c9b9d4;cursor:pointer}
-.fb131 .fbr button.on{color:#f2a900;border-color:#ffd56a;background:#fff8e1}.fb131 .fbr button.on svg{fill:#ffc02e}
+.fb131 .fbs{margin:0;opacity:.8}.fb131 .fbr{gap:8px;margin-top:6px}.fb131 .fbr button{width:46px;height:46px;padding:0;margin:0;border-radius:12px;display:flex;align-items:center;justify-content:center;line-height:0;border:2px solid #eadcef;background:#fff;color:#c9b9d4;cursor:pointer}
+.fb131 .fbr button svg{width:24px;height:24px;margin:0;position:static;transform:none;flex:none}.fb131 .fbr button.on{color:#f2a900;border-color:#ffd56a;background:#fff8e1}.fb131 .fbr button.on svg{fill:#ffc02e}
 .fb131 textarea,.fb131 input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:2px solid #eadcef;font:inherit}
 .fb131 label{font-weight:700}.fb131 .fbn{margin:0;min-height:1.2em;color:#a3166a;font-weight:600}
 .fbok{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 0}.fbok>svg{width:54px;height:54px;color:#1d9a5b}

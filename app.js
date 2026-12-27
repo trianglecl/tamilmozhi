@@ -3664,7 +3664,7 @@ setInterval(()=>{document.querySelectorAll('.o16k,.o16pk').forEach(e=>{if(off116
 const CHAT117='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/chat';
 function hpStrong117(t,id){const h=HP113[id];if(!h)return false;const re=new RegExp('(^|[^a-z\\u0B80-\\u0BFF])('+h.k.source+')','i');if(!re.test(t))return false;
  const n=t.trim().split(/\s+/).length;return n<=7||/\b(not|can.?t|cannot|isn.?t|doesn.?t|won.?t|problem|issue|help|working|wrong|error|stuck|varala|vaarala|aakala|illa|ila|panna mudiyala)\b|இல்லை|முடியவில்லை/i.test(t)}
-function fmt117(r){const L=esc(String(r)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n+/).map(x=>x.trim()).filter(Boolean);let o='',ls='';
+function fmt117(r){const L=esc(String(r)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g,'$1<i>$2</i>').split(/\n+/).map(x=>x.trim()).filter(Boolean);let o='',ls='';
  for(const x of L){const m=x.match(/^(?:[-•*]|\d+[.)])\s+(.*)/);if(m){const t=/^\d/.test(x)?'ol':'ul';if(ls!=t){if(ls)o+=`</${ls}>`;o+=`<${t}>`;ls=t}o+=`<li>${m[1]}</li>`}else{if(ls){o+=`</${ls}>`;ls=''}o+=`<p>${x}</p>`}}
  return o+(ls?`</${ls}>`:'')}
 async function chatAI117(t,hist){

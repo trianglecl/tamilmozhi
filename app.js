@@ -3869,14 +3869,15 @@ function mic123(){const f=document.getElementById('hcform');if(!f||f.querySelect
 {const _d=dear;dear=function(good,x){const w=Array.isArray(x)&&x[0]?x:null;if(good||!w)return _d.apply(this,arguments);const p=pickN(NOPE);
  return speak(p[0],`${p[1]} It is ${roman(w[0])} (${w[1]}).`,{pose:'teach'}).then(ok=>ok===false?ok:speak(w[0],`${p[1]} It is ${roman(w[0])} (${w[1]}).`,{pose:'teach'}))}}
 /* ---------- e127: தமிழ்மொழி அக்கா answers every tap that opens something (page, panel, menu); help chat on phones only on the home page ---------- */
-let CAP127={ta:'',en:'',t:0},CLK127=0,SAID127=0;
-{const _c=cap;cap=function(ta,en){CAP127={ta,en,t:Date.now()};return _c.apply(this,arguments)}}
+let CAP127={ta:'',en:'',t:0},CLK127=0,SAID127=0,PRE127='';
+let SPD127=0,INS127=0,PG127='';const SPT127=new Set();{const _s=speak;speak=function(ta){SPD127=Date.now();if(typeof ta=='string'){SPT127.add(ta);setTimeout(()=>SPT127.delete(ta),20000)}INS127++;try{return _s.apply(this,arguments)}finally{INS127--}}}
+{const _c=cap;cap=function(ta,en){const pg=!INS127&&!SPT127.has(ta);CAP127={ta,en,t:Date.now(),pg};if(pg&&ta)PG127=ta;return _c.apply(this,arguments)}}
 const quiet127=()=>(typeof SPK112!='undefined'&&SPK112>0)||(typeof stopHear!='undefined'&&stopHear)||document.getElementById('hc113')?.classList.contains('open');
-function react127(t0){if(quiet127()||lastSp>t0||Date.now()-SAID127<2500)return;
- if(CAP127.t>=t0-30&&CAP127.ta&&/[\u0B80-\u0BFF]/.test(CAP127.ta)){SAID127=Date.now();speak(CAP127.ta,CAP127.en)}
+function react127(t0){if(quiet127()||SPD127>=t0||Date.now()-SAID127<2500)return;
+ if(CAP127.t>=t0-30&&CAP127.ta&&CAP127.pg&&CAP127.ta!==PRE127&&/[\u0B80-\u0BFF]/.test(CAP127.ta)){SAID127=Date.now();speak(CAP127.ta,CAP127.en)}
  else{try{pose(pick(['hi','wave','think']))}catch{}}}
 document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button,a[href],[role=button],[data-go]');if(!b||b.closest('#hc113,#hcbtn113,#sp119,.op,.lets2,input,textarea,select'))return;
- const t0=CLK127=Date.now();setTimeout(()=>react127(t0),650)},true);
+ PRE127=PG127;const t0=CLK127=Date.now();setTimeout(()=>react127(t0),650)},true);
 /* menus that drop down (Learn, Play) */
 {const LINES={learn:['எதைக் கற்கலாம்?','What shall we learn?'],play:['என்ன விளையாடலாம்?','What shall we play?']};let last=0;
  const watch=()=>document.querySelectorAll('.vydd').forEach(w=>{if(w.dataset.w127)return;w.dataset.w127=1;const k=w.querySelector('#n-book')?'learn':'play';
@@ -3928,7 +3929,61 @@ addEventListener('load',()=>setTimeout(async()=>{try{const c=navigator.connectio
  for(const [f,o,n] of PRI130){if(VM129[f])continue;const b=VM129[f]=URL.createObjectURL(new Blob([ab.slice(o,o+n)],{type:'audio/mpeg'}));for(const k of (UK129[f]||[]))if(CLIP[k]===f)CLIP[k]=b}}catch{}},300));
 /* answer a tap as soon as the new page has its caption, not after a fixed wait */
 document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button,a[href],[role=button],[data-go]');if(!b||b.closest('#hc113,#hcbtn113,#sp119,.op,.lets2,input,textarea,select'))return;
- const t0=CLK127;let n=0;const chk=()=>{if(CLK127!==t0||lastSp>t0||SAID127>=t0)return;if(CAP127.t>=t0-30&&CAP127.ta){react127(t0);return}if(++n<12)setTimeout(chk,50)};setTimeout(chk,30)},true);
+ const t0=CLK127;let n=0;const chk=()=>{if(CLK127!==t0||SPD127>=t0||SAID127>=t0)return;if(CAP127.t>=t0-30&&CAP127.ta){react127(t0);return}if(++n<12)setTimeout(chk,50)};setTimeout(chk,30)},true);
+/* ---------- e131: "new every Sunday" banner on Home and Learning progress; a feedback form that goes to the team ---------- */
+const FB131='https://euuyvsdafwxbcizrjkvq.supabase.co/rest/v1/feedback';
+function sun131(){const d=new Date();d.setHours(0,0,0,0);const n=(7-d.getDay())%7;d.setDate(d.getDate()+n);return[n,d]}
+function bnr131(){const[n,d]=sun131(),dt=d.toLocaleDateString(T('en-GB','ta'),{day:'numeric',month:'short'});
+ const when=n==0?T('Today is update day!','இன்று புதிய வரவு நாள்!'):n==1?T('Next update: tomorrow','அடுத்த வரவு: நாளை'):T(`Next update: Sunday ${dt}`,`அடுத்த வரவு: ஞாயிறு ${dt}`);
+ return`<section class="sun131" aria-label="${T('New every Sunday','ஒவ்வொரு ஞாயிறும் புதியவை')}"><div class="q131a">${IK('sparkles')}</div>
+ <div class="q131b"><b>${T('Something new every Sunday','ஒவ்வொரு ஞாயிறும் புதியவை')}</b><span>${T('New games, new stories, new questions and new updates.','புதிய விளையாட்டுகள், புதிய கதைகள், புதிய கேள்விகள், புதிய வசதிகள்.')}</span><i>${when}</i></div>
+ <button class="q131c" data-fb131>${IK('paper-plane')} ${T('Send feedback','கருத்து சொல்லுங்கள்')}</button></section>`}
+function fbOpen131(){const st={r:0,k:'idea'};dlg.className='';
+ const K=[['idea','Idea','யோசனை'],['problem','Problem','பிரச்சினை'],['praise','Praise','பாராட்டு'],['other','Other','மற்றவை']];
+ dlg.innerHTML=`<div class="stack2 fb131"><div class="row" style="justify-content:space-between;align-items:center"><h2>${T('Send feedback','கருத்து சொல்லுங்கள்')}</h2><button id="fbx" aria-label="Close">${IK('x')}</button></div>
+ <p class="fbs">${T('Tell the Tamilmozhi team what you like, what is hard, or what you want next. A grown-up can help.','உங்களுக்கு என்ன பிடிச்சது, என்ன கஷ்டம், அடுத்து என்ன வேணும் என்று சொல்லுங்கள்.')}</p>
+ <div><b>${T('How do you like Tamilmozhi?','தமிழ்மொழி எப்படி இருக்கு?')}</b><div class="row fbr" role="radiogroup">${[1,2,3,4,5].map(i=>`<button data-r="${i}" role="radio" aria-checked="false" aria-label="${i} / 5">${IK('star')}</button>`).join('')}</div></div>
+ <div><b>${T('What is it about?','எதைப் பற்றி?')}</b><div class="row chs">${K.map(x=>`<button class="ch" data-fk="${x[0]}" aria-pressed="${x[0]==st.k}">${T(x[1],x[2])}</button>`).join('')}</div></div>
+ <label>${T('Your message','உங்கள் கருத்து')}<textarea id="fbm" rows="4" maxlength="2000" placeholder="${T('Type here…','இங்கே எழுதுங்கள்…')}"></textarea></label>
+ <label>${T('Email for a reply (optional)','பதிலுக்கு மின்னஞ்சல் (விருப்பம்)')}<input id="fbe" type="email" maxlength="200" autocomplete="email"></label>
+ <p class="fbn" id="fbn" role="status"></p><button class="go" id="fbs">${IK('paper-plane')} ${T('Send','அனுப்பு')}</button></div>`;
+ if(!dlg.open)dlg.showModal();
+ $('#fbx').onclick=()=>dlg.close();
+ dlg.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.r=+b.dataset.r;dlg.querySelectorAll('[data-r]').forEach(z=>{const on=+z.dataset.r<=st.r;z.classList.toggle('on',on);z.setAttribute('aria-checked',+z.dataset.r==st.r)})});
+ dlg.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{st.k=b.dataset.fk;dlg.querySelectorAll('[data-fk]').forEach(z=>z.setAttribute('aria-pressed',z==b))});
+ $('#fbs').onclick=async()=>{const m=$('#fbm').value.trim(),e=$('#fbe').value.trim(),n=$('#fbn');
+  if(!m){n.textContent=T('Please write a few words first.','முதலில் சில வார்த்தைகள் எழுதுங்கள்.');$('#fbm').focus();return}
+  if(e&&!/^\S+@\S+\.\S+$/.test(e)){n.textContent=T('That email does not look right.','மின்னஞ்சல் சரியாக இல்லை.');return}
+  const b=$('#fbs');b.disabled=true;n.textContent=T('Sending…','அனுப்புகிறது…');
+  try{const r=await fetch(FB131,{method:'POST',headers:{'content-type':'application/json',apikey:TK78,authorization:'Bearer '+TK78,prefer:'return=minimal'},
+    body:JSON.stringify({rating:st.r||null,kind:st.k,message:m.slice(0,2000),contact:e.slice(0,200)||null,page:(location.hash||'#home').slice(0,100),lang:S.ui||'en'})});
+   if(!r.ok)throw 0;
+   dlg.querySelector('.fb131').innerHTML=`<div class="fbok">${IK('circle-check')}<h2>${T('Thank you!','நன்றி!')}</h2><p>${T('Your feedback reached the Tamilmozhi team.','உங்கள் கருத்து தமிழ்மொழி குழுவுக்குச் சென்றது.')}</p><button class="go" id="fbd">${T('Close','மூடவும்')}</button></div>`;
+   $('#fbd').onclick=()=>dlg.close();try{speak('நன்றி!','Thank you!',{pose:'love'})}catch{}}
+  catch{b.disabled=false;n.textContent=T('Could not send. Please try again, or email info@tamilmozhi.app','அனுப்ப முடியவில்லை. மீண்டும் முயலுங்கள், அல்லது info@tamilmozhi.app க்கு எழுதுங்கள்.')}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fb131]');if(b){e.preventDefault();e.stopPropagation();fbOpen131()}},true);
+/* place the banner on Home (under the big tiles) and in Learning progress; add Feedback to the footers */
+function put131(){const v=document.getElementById('view');
+ const b6=v?.querySelector(':scope>.b6');if(b6&&!v.querySelector('.sun131')){const at=v.querySelector(':scope>.hcar');at?at.insertAdjacentHTML('beforebegin',bnr131()):b6.insertAdjacentHTML('afterend',bnr131())}
+ v?.querySelectorAll('.vft nav').forEach(n=>{if(!n.querySelector('[data-fb131]'))n.insertAdjacentHTML('beforeend',`<button data-fb131>${T('Feedback','கருத்து')}</button>`)});
+ const f=document.querySelector('#ft nav, #ft .in');if(f&&!document.querySelector('#ft [data-fb131]'))f.insertAdjacentHTML('beforeend',`<button class="fb131l" data-fb131>${T('Send feedback','கருத்து சொல்லுங்கள்')}</button>`)}
+{const _d=dashboard;dashboard=function(){const r=_d.apply(this,arguments);try{const h=dlg.querySelector('.stack2>.row');if(h&&!dlg.querySelector('.sun131'))h.insertAdjacentHTML('afterend',bnr131())}catch{}return r}}
+addEventListener('load',()=>{put131();const v=document.getElementById('view');if(v)new MutationObserver(put131).observe(v,{childList:true})});
+{const st=document.createElement('style');st.textContent=`
+.sun131{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:16px 0;padding:14px 18px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#5f22d6,#a3166a 60%,#e2572b);box-shadow:0 8px 22px rgba(95,34,214,.22)}
+.sun131 .q131a{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.18)}.sun131 .q131a svg{width:26px;height:26px}
+.sun131 .q131b{display:grid;gap:2px;min-width:0}.sun131 .q131b b{font-size:1.08rem}.sun131 .q131b span{opacity:.92;font-size:.92rem;line-height:1.35}
+.sun131 .q131b i{font-style:normal;font-weight:700;font-size:.8rem;justify-self:start;margin-top:4px;padding:3px 10px;border-radius:99px;background:#ffc02e;color:#3a1500}
+.sun131 .q131c{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:700;background:#fff;color:#a3166a;cursor:pointer}
+.sun131 .q131c svg{width:16px;height:16px}.sun131 .q131c:hover{background:#fff4f8}
+dialog .sun131{margin:4px 0 8px}
+@media (max-width:640px){.sun131{grid-template-columns:auto 1fr;padding:12px 14px;gap:10px}.sun131 .q131a{width:38px;height:38px}.sun131 .q131c{grid-column:1/-1;justify-content:center}}
+.fb131 .fbs{margin:0;opacity:.8}.fb131 .fbr{gap:6px}.fb131 .fbr button{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:2px solid #eadcef;background:#fff;color:#c9b9d4;cursor:pointer}
+.fb131 .fbr button.on{color:#f2a900;border-color:#ffd56a;background:#fff8e1}.fb131 .fbr button.on svg{fill:#ffc02e}
+.fb131 textarea,.fb131 input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:2px solid #eadcef;font:inherit}
+.fb131 label{font-weight:700}.fb131 .fbn{margin:0;min-height:1.2em;color:#a3166a;font-weight:600}
+.fbok{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 0}.fbok>svg{width:54px;height:54px;color:#1d9a5b}
+.fb131l{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

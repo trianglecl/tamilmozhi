@@ -4564,24 +4564,31 @@ async function turn133(body,mine,text){const my=LT133.run;LT133.busy=true;mood13
  LT133.expect=r.fix||'';LT133.turn++;$('#ltpg').style.width=Math.min(100,LT133.turn/10*100)+'%';
  const rep=String(r.reply||'').trim();LT133.h.push({role:'assistant',content:rep});
  const her=line133('ak',`<b class="ltn">${T('தமிழ்மொழி அக்கா','தமிழ்மொழி அக்கா')}</b> <span class="ltx">${words133(rep,r.good||[],'gd')}</span>${r.en&&S.ui!='ta'?`<small class="lten">${esc(r.en)}</small>`:''}${r.fix?`<div class="ltfix"><small>${T('Say it like this','இப்படிச் சொல்லுங்கள்')}</small><b>${words133(r.fix,r.good||[],'gd')}</b><button class="ltib sm" data-rp>${IK('volume-2')}</button></div>`:''}`);
- her?.querySelector('[data-rp]')?.addEventListener('click',()=>say133(r.fix,null,'happy'));
+ her?.querySelector('[data-rp]')?.addEventListener('click',()=>{if(!LT133.busy)say133(r.fix,null,'happy')});
  LT133.busy=false;$('#ltmic').disabled=false;await say133(rep,her?.querySelector('.ltx'),r.mood||'happy');if(my!=LT133.run)return;
  if(LT133.turn>=10){done133();return}listen133(true)}
 function win133(){LT133.good++;$('#ltsc').innerHTML=`${IK('star')} ${LT133.good}`;const a=$('#lta');a.classList.remove('win');void a.offsetWidth;a.classList.add('win');try{tone('ok')}catch{}mood133('laugh')}
 /* she speaks; the word she is saying lights up, her mouth moves */
-async function say133(text,el,mood){const my=LT133.run;mood133(mood);const a=$('#lta'),sp=el?[...el.querySelectorAll('span')]:[],lens=sp.map(s=>s.textContent.length+1),tot=lens.reduce((x,y)=>x+y,0)||1;
- let t0=0,dur=0,timer=0;const mark=p=>{let c=0,k=0;for(;k<sp.length;k++){c+=lens[k];if(c/tot>=p)break}sp.forEach((s,i)=>s.classList.toggle('now',i==k))};
- const anim=on=>{clearInterval(timer);if(!on){a?.classList.remove('talk');sp.forEach(s=>s.classList.remove('now'));return}let f=0;timer=setInterval(()=>{if(!a?.isConnected)return clearInterval(timer);f++;a.classList.toggle('talk',f%2==1)},115)};
+/* fast voice for live talk: each sentence is made at once (quick voice model) and played as soon as it arrives */
+const TTSF133='https://euuyvsdafwxbcizrjkvq.supabase.co/functions/v1/tts';
+async function fast133(t){try{const r=await fetch(TTSF133,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+TK78,apikey:TK78},body:JSON.stringify({text:t,voice:'Nggzl2QAXh3OijoXD116',model:'eleven_flash_v2_5',steady:true,direct:true})});if(!r.ok)return null;
+ if((r.headers.get('content-type')||'').includes('audio'))return URL.createObjectURL(await r.blob());const j=await r.json();return j.url||null}catch{return null}}
+async function say133(text,el,mood){const my=LT133.run;mood133(mood);const a=$('#lta'),sp=el?[...el.querySelectorAll('span')]:[];
+ const parts=String(text).split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);let wi=0;const seg=parts.map(p=>{const n=p.split(/\s+/).length,r=[wi,wi+n];wi+=n;return r});
+ const urls=parts.map(p=>/[\u0B80-\u0BFF]/.test(p)?fast133(p):Promise.resolve(null));
+ let timer=0;const anim=on=>{clearInterval(timer);if(!on){a?.classList.remove('talk');return}let f=0;timer=setInterval(()=>{if(!a?.isConnected)return clearInterval(timer);f++;a.classList.toggle('talk',f%2==1)},115)};
+ const mark=(k,p)=>{const[s0,s1]=seg[k];const w=sp.slice(s0,s1),lens=w.map(x=>x.textContent.length+1),tot=lens.reduce((x,y)=>x+y,0)||1;let c=0,j=0;for(;j<w.length;j++){c+=lens[j];if(c/tot>=p)break}sp.forEach(x=>x.classList.remove('now'));w[Math.min(j,w.length-1)]?.classList.add('now')};
  status133(T('தமிழ்மொழி அக்கா is speaking…','தமிழ்மொழி அக்கா பேசுகிறாங்க…'),'say');
- const u=await vurl132(text);if(my!=LT133.run)return;
- await new Promise(res=>{let fin=false;const end=()=>{if(fin)return;fin=true;anim(0);res()};
-  if(u){const au=new Audio(u);LT133.aud=au;au.onplay=()=>anim(1);au.ontimeupdate=()=>{if(au.duration)mark(au.currentTime/au.duration)};au.onended=end;au.onerror=end;au.onpause=()=>{if(!au.ended)end()};au.play().catch(end);setTimeout(end,30000)}
-  else{try{const s=speechSynthesis,x=new SpeechSynthesisUtterance(text);x.lang='ta-IN';x.onend=end;x.onerror=end;x.onboundary=e=>{if(e.charIndex!=null)mark(e.charIndex/(text.length||1))};anim(1);s.cancel();s.speak(x);setTimeout(end,1500+text.length*120)}catch{end()}}});
- LT133.aud=null}
+ for(let k=0;k<parts.length;k++){const u=await urls[k];if(my!=LT133.run)return;
+  await new Promise(res=>{let fin=false;const end=()=>{if(fin)return;fin=true;anim(0);res()};
+   if(u){const au=new Audio(u);LT133.aud=au;au.onplay=()=>anim(1);au.ontimeupdate=()=>{if(au.duration)mark(k,au.currentTime/au.duration)};au.onended=end;au.onerror=end;au.onpause=()=>{if(!au.ended)end()};au.play().catch(end);setTimeout(end,25000)}
+   else{try{const s=speechSynthesis,x=new SpeechSynthesisUtterance(parts[k]);x.lang='ta-IN';x.onend=end;x.onerror=end;x.onboundary=e=>{if(e.charIndex!=null)mark(k,e.charIndex/(parts[k].length||1))};anim(1);s.cancel();s.speak(x);setTimeout(end,1500+parts[k].length*120)}catch{end()}}});
+  if(u&&u.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(u),2000)}
+ sp.forEach(x=>x.classList.remove('now'));LT133.aud=null}
 async function listen133(auto){if(!LT133.on||LT133.busy)return;const k=typeof canHear=='function'?canHear():'none';if(k=='none'){status133(T('Type your answer below.','கீழே உங்கள் பதிலை எழுதுங்கள்.'));$('#ltin')?.focus();return}
  const my=LT133.run;mood133('listen');LT133.listening=true;$('#ltmic').classList.add('on');status133(LT133.expect?T('Your turn: say the green sentence!','உங்கள் முறை: பச்சை வாக்கியத்தைச் சொல்லுங்கள்!'):T('Listening… speak now','கேட்கிறேன்… பேசுங்கள்'),'hear');
  const live=line133('kid',`<b class="ltn">${T('You','நீங்கள்')}</b> <span class="ltx">…</span>`,'live');
- let txt='';try{txt=await hear(p=>{if(live)live.querySelector('.ltx').textContent=p||'…'},true)}catch(e){txt=''}
+ let txt='';try{txt=await hear(p=>{if(live)live.querySelector('.ltx').textContent=p||'…'},false)}catch(e){txt=''}
  LT133.listening=false;$('#ltmic')?.classList.remove('on');if(my!=LT133.run)return;live?.remove();
  if(!txt){mood133('happy');status133(T('I did not hear you. Tap the microphone and speak.','கேட்கவில்லை. ஒலிவாங்கியைத் தொட்டுப் பேசுங்கள்.'));return}send133(txt)}
 function done133(){status133('');mood133('laugh');line133('end',`<div class="ltdone"><h3>${T('Super talking!','அருமையாகப் பேசினீர்கள்!')}</h3><p>${T(`You got ${LT133.good} green coins.`,`${LT133.good} பச்சை காசுகள் பெற்றீர்கள்.`)}</p><div class="row"><button class="go" id="ltag">${IK('refresh-cw')} ${T('Talk again','மீண்டும் பேசு')}</button><button class="ltib wide" id="ltcl">${T('Close','மூடு')}</button></div></div>`);

@@ -453,7 +453,7 @@ function task(it,o){const my=run,say=Array.isArray(it),fix=!!it.w,open=!!it.q,ri
   const pr=pick(PRAISE);
   fb.innerHTML=`<h3 class="w${good?2:1}">${good?T(pr[1],pr[0]):mid?T('Nearly there!','கிட்டத்தட்ட சரி!'):T('No problem, let\'s say it together!','பரவாயில்லை, சேர்ந்து சொல்லலாம்!')}</h3>${html}${tip&&tip[0]?`<div>${esc(T(tip[1]||tip[0],tip[0]))}</div>`:''}${last&&rid?pic(it.pic,'pic'):''}${last?`<button class="go" id="nx">${T('Next','அடுத்து')}</button>`:''}`;
   if(last){$('#nx').onclick=()=>{$('#nx').disabled=true;done({score:best,typed})};$('#sk').hidden=true;$('#nx').focus({preventScroll:true})}fb.scrollIntoView({block:'nearest',behavior:'smooth'});
-  if(good){tone('ok');addStars(o.exam?0:3);speak(pr[0],pr[1],{pose:'cheer'})}
+  if(good){tone('ok');addStars(o.exam?0:3);const sp128=speak(pr[0],pr[1],{pose:'cheer'});if(last)auto128($('#nx'),sp128)}
   else if(o.exam){tone('soft');speak('வாங்க, அடுத்த கேள்விக்குப் போகலாம்.','Come, let us go to the next question.',{pose:''})}
   else{tone('soft');addStars(1);speak(open?'நல்ல முயற்சி! இன்னும் ஒரு வசனம் சேர்த்துக் கூறுங்கள்.':`என்னோடு சேர்ந்து கூறுங்கள்: ${target}`,open?'Good try! Add a little more.':'Say it with me: '+roman(target),{slow:1,pose:'teach'})}};
  wireMic(mic,live,t=>{typed=false;return check(t)},open);
@@ -3886,6 +3886,19 @@ document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.cl
 {const mark=()=>document.body.classList.toggle('pg-home127',!!document.querySelector('#view .b6'));
  addEventListener('load',()=>{mark();const v=document.getElementById('view');if(v)new MutationObserver(mark).observe(v,{childList:true})});if(document.readyState=='complete'){mark();const v=document.getElementById('view');if(v)new MutationObserver(mark).observe(v,{childList:true})}
  const st=document.createElement('style');st.textContent=`@media (max-width:760px){body:not(.pg-home127) #hcbtn113{display:none!important}}`;document.head.append(st)}
+/* ---------- e128: after a right answer, Next fills up over 3 seconds and moves on by itself ---------- */
+async function auto128(b,sp){if(!b)return;const v=document.getElementById('view');let stop=false;
+ const cancel=e=>{if(e.isTrusted&&!e.target.closest('#nx'))stop=true};v?.addEventListener('pointerdown',cancel,true);
+ try{await Promise.race([sp,wait(6000)])}catch{}
+ if(stop||!b.isConnected||b.disabled){v?.removeEventListener('pointerdown',cancel,true);return}
+ b.classList.add('au128');const t0=Date.now();
+ await new Promise(res=>{const iv=setInterval(()=>{if(stop||!b.isConnected||b.disabled){clearInterval(iv);return res()}if(Date.now()-t0>=3000){clearInterval(iv);res()}},100)});
+ v?.removeEventListener('pointerdown',cancel,true);b.classList.remove('au128');
+ if(!stop&&b.isConnected&&!b.disabled)b.click()}
+{const st=document.createElement('style');st.textContent=`#nx.au128{position:relative;overflow:hidden}
+#nx.au128::after{content:'';position:absolute;left:0;bottom:0;height:5px;width:100%;background:#ffffffb0;transform-origin:left;animation:au128 3s linear forwards}
+@keyframes au128{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#nx.au128::after{animation:none;transform:none}}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

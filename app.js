@@ -105,7 +105,7 @@ async function judge(q,said){const loc=openLocal(q,said);const r=await ai(`${RUL
 // PREVIEW: shows the gift preview button to parents.
 const PREVIEW=true;
 // m = US dollars a month; chat and exam = how many a day
-const PLANS={free:{n:['Free','இலவசம்'],m:0,kids:1,chat:10,exam:1,make:1},premium:{n:['Premium','Premium'],m:7.99,y:4.99,kids:1,chat:Infinity,exam:Infinity,make:Infinity},family:{n:['Family','குடும்பம்'],m:14.99,y:9.99,kids:5,chat:Infinity,exam:Infinity,make:Infinity},school:{n:['School','பள்ளி'],m:null,kids:40,chat:Infinity,exam:Infinity,make:Infinity}};
+const PLANS={free:{n:['Free','இலவசம்'],m:0,kids:1,chat:5,exam:1,make:1},premium:{n:['Premium','Premium'],m:9.99,y:5.99,kids:1,chat:Infinity,exam:Infinity,make:Infinity},family:{n:['Family','குடும்பம்'],m:17.99,y:11.99,kids:5,chat:Infinity,exam:Infinity,make:Infinity},school:{n:['School','பள்ளி'],m:null,kids:40,chat:Infinity,exam:Infinity,make:Infinity}};
 
 const LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="Needs a plan" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>';
 const plan=()=>{const p=(typeof ACP!='undefined'&&ACP&&ACP.plan&&ACP.plan!='free'&&PLANS[ACP.plan])?ACP.plan:TPLAN();return PLANS[p]&&PLANS[p].on!==false?p:'free'},paid=()=>plan()!='free';
@@ -115,7 +115,7 @@ function gate(msg){hush();dlg.className='';dlg.innerHTML=`<div class="stack2"><h
 function adult(then){const a=6+Math.floor(Math.random()*4),b=12+Math.floor(Math.random()*7);dlg.className='';dlg.innerHTML=`<form class="stack2"><h2>${T('For parents','பெற்றோருக்கு')}</h2><label for="ag1">${T('To continue, answer:','தொடர, விடை கூறுங்கள்:')} ${a} × ${b} =</label><input type="text" inputmode="numeric" id="ag1" autocomplete="off"><div id="ag2" aria-live="polite"></div><div class="row"><button class="go">${T('Continue','தொடரவும்')}</button><button type="button" id="ag3">${T('Close','மூடவும்')}</button></div></form>`;if(!dlg.open)dlg.showModal();$('#ag1').focus();$('#ag3').onclick=()=>dlg.close();dlg.querySelector('form').onsubmit=e=>{e.preventDefault();+$('#ag1').value==a*b?then():$('#ag2').textContent=T('Not quite. Please try again.','சரியில்லை. மீண்டும் முயலுங்கள்.')}}
 const plans=()=>{if(dlg.open)dlg.close();go('price')};
 function price(){pose('teach');cap('திட்டங்களைப் பாருங்க.','Here are the plans.');
- const F={free:[T('1 learner','1 கற்பவர்'),T('5 first lessons, 10 exam levels','முதல் 5 பாடங்கள், 10 தேர்வு நிலைகள்'),T('10 talk replies a day','நாளுக்கு 10 பதில்கள்'),T('1 exam a day','நாளுக்கு 1 தேர்வு'),T('1 story or made game a day','நாளுக்கு 1 கதை அல்லது விளையாட்டு'),T('Some games, dresses, dances and songs','சில விளையாட்டு, உடை, நடனம், பாட்டு'),T('Open more with coins','காசுகளால் மேலும் திறக்கலாம்')],premium:[T('1 learner','1 கற்பவர்'),T('Unlimited lessons and exams','வரம்பில்லாப் பாடங்கள், தேர்வுகள்'),T('Every game, song, dress, dance, makeup and colouring page','எல்லா விளையாட்டு, பாட்டு, உடை, நடனம், ஒப்பனை'),T('Play online with friends','நண்பர்களுடன் இணைய விளையாட்டு'),T('Unlimited AI talk','வரம்பில்லா AI உரையாடல்'),T('Story world and game maker','கதை உலகம், விளையாட்டு உருவாக்கம்'),T('Picture to Tamil','படத்திலிருந்து தமிழ்')],family:[T('Up to 5 family members','5 குடும்ப உறுப்பினர்கள் வரை'),T('Everything in Premium','Premium-இல் உள்ள அனைத்தும்'),T('Own plan and progress for each','ஒவ்வொருவருக்கும் தனிப் பாடத்திட்டம்'),T('One parent dashboard','ஒரே பெற்றோர் பலகை')],school:[T('For Tamil schools and classes','தமிழ்ப் பள்ளிகளுக்கு'),T('Price by number of students','மாணவர் எண்ணிக்கைக்கு ஏற்ப'),T('Write to info@tamilmozhi.app','info@tamilmozhi.app-க்கு எழுதுங்கள்')]};
+ const F={free:[T('1 learner','1 கற்பவர்'),T('2 first lessons, 5 exam levels','முதல் 2 பாடங்கள், 5 தேர்வு நிலைகள்'),T('5 talk replies a day','நாளுக்கு 5 பதில்கள்'),T('1 exam a day','நாளுக்கு 1 தேர்வு'),T('1 story or made game a day','நாளுக்கு 1 கதை அல்லது விளையாட்டு'),T('A few games, dresses, dances and songs to try','முயன்று பார்க்கச் சில விளையாட்டு, உடை, நடனம், பாட்டு'),T('Open more with coins','காசுகளால் மேலும் திறக்கலாம்')],premium:[T('1 learner','1 கற்பவர்'),T('Unlimited lessons and exams','வரம்பில்லாப் பாடங்கள், தேர்வுகள்'),T('Every game, song, dress, dance, makeup and colouring page','எல்லா விளையாட்டு, பாட்டு, உடை, நடனம், ஒப்பனை'),T('Play online with friends','நண்பர்களுடன் இணைய விளையாட்டு'),T('Unlimited AI talk','வரம்பில்லா AI உரையாடல்'),T('Story world and game maker','கதை உலகம், விளையாட்டு உருவாக்கம்'),T('Picture to Tamil','படத்திலிருந்து தமிழ்')],family:[T('Up to 5 family members','5 குடும்ப உறுப்பினர்கள் வரை'),T('Everything in Premium','Premium-இல் உள்ள அனைத்தும்'),T('Own plan and progress for each','ஒவ்வொருவருக்கும் தனிப் பாடத்திட்டம்'),T('One parent dashboard','ஒரே பெற்றோர் பலகை')],school:[T('For Tamil schools and classes','தமிழ்ப் பள்ளிகளுக்கு'),T('Price by number of students','மாணவர் எண்ணிக்கைக்கு ஏற்ப'),T('Write to info@tamilmozhi.app','info@tamilmozhi.app-க்கு எழுதுங்கள்')]};
  view.innerHTML=`<div class="stack2"><h2>${T('Choose a plan','திட்டத்தைத் தேர்ந்தெடுங்கள்')}</h2>${BILLSW()}<div class="plans">${Object.entries(PLANS).filter(([k,P])=>P.on!==false||plan()==k).map(([k,P])=>`<div class="plan ${k=='family'?'hot':''}"><h3>${T(...P.n)}</h3><div class="prc">${PRICEHTML(P)}</div><ul>${(TFEAT(k)||F[k]).map(x=>`<li>${x}</li>`).join('')}</ul>${plan()==k?`<button class="cur" disabled>${IK('circle-check')} ${T('Your plan','உங்கள் திட்டம்')}</button>`:`<button data-pn="${k}" ${k=='family'?'':'class="go"'}>${k=='free'?T('Use Free','இலவசம்'):T('Activate','இயக்கவும்')}</button>`}</div>`).join('')}</div><p><small>${TFOOT()??T('Prices are in US dollars. Checkout is not connected yet, so activating a plan is free for now.','விலைகள் அமெரிக்க டாலரில். கட்டணம் இன்னும் இணைக்கப்படவில்லை; இப்போது இலவசமாக இயங்கும்.')}</small></p></div>`;view.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>choosePlan(b.dataset.pn));wireBill()}
 
 /* ---------- screens ---------- */
@@ -568,7 +568,7 @@ g:{f:['Running race','Tug of war','Stone paper scissors','Balloon pop','Memory p
 c:{f:['s0','s1','s7','a1','a2'],s:{s5:20,s10:20,s2:20,s11:30,a0:30}},
 t:{f:[0,1,2,9,14],s:{10:20,12:20,16:20,23:20,4:30,11:30}},
 b:{f:['auto',...SCENERY.map(s=>s[0])],s:{}}};
-const costOf=(k,i)=>{{const o=TCOST(k,i);if(o!==undefined)return o}if(k=='l')return LESSONS[i].l==1?0:LESSONS[i].l==2||i==9?30:'P';if(k=='s')return[0,20,'P','P','P'][i%5];if(k=='x')return i<11?0:i<21?20:'P';if(k=='d'&&DRESSES[i]?.g)return 0;const t=TIER[k];return t.f.some(x=>x==i)?0:t.s[i]??'P'};
+const costOf=(k,i)=>{{const o=TCOST(k,i);if(o!==undefined)return o}if(k=='l')return i<2?0:i==2?30:'P';if(k=='s')return i%10==0?0:i%20==5?20:'P';if(k=='x')return i<6?0:i<9?20:'P';if(k=='d'&&DRESSES[i]?.g)return 0;const t=TIER[k];return t.f.some(x=>x==i)?0:t.s[i]??'P'};
 const wallet=k=>Math.max(0,(k?.st||0)-(k?.sp||0));
 const isOpen=(k,i)=>{const c=costOf(k,i),x=kid();return!c||paid()||!!x?.un?.[k+':'+i]||(k=='d'&&x?.dr==i)||(k=='l'&&x?.done?.[i]!=null)||(k=='x'&&x?.xm?.[i])};
 const CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7l5 4 4-7 4 7 5-4-2 12H5z"/></svg>';
@@ -1358,7 +1358,7 @@ view.addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(!b)re
 function storyMake(){if(!need())return;if(document.body.classList.contains('land')){panel(false);view.scrollTop=0}$('#tt').textContent=T('Story world','கதை உலகம்');run++;const my=run;hush();view.scrollTop=0;pose('love');const k=kid(),h=stHero();let c=[null,null,null],step=0,busy=false;
  const Q=[['எங்கே போகலாம்?','Where shall we go?'],['யாரைச் சந்திப்போம்?','Who will you meet?'],['நண்பருக்கு என்ன ஆனது?','What happened to your friend?'],['உங்கள் கதை தயார்!','Your story is ready!']];
  const ask=()=>speak(Q[step][0],Q[step][1],{pose:step==3?'cheer':'teach'});
- const card=(i,x,j)=>i==0?`<button class="swc sp" data-q="0-${j}" style="--a:${x[4]};--b:${x[5]}"><span class="swe">${x[3]}</span><b>${T(x[0],x[1])}</b><small>${x[1]}</small></button>`
+ const card=(i,x,j)=>swCard139(i,x,j);const card0=(i,x,j)=>i==0?`<button class="swc sp" data-q="0-${j}" style="--a:${x[4]};--b:${x[5]}"><span class="swe">${x[3]}</span><b>${T(x[0],x[1])}</b><small>${x[1]}</small></button>`
   :i==1?`<button class="swc sa" data-q="1-${j}"><span class="swe big">${x[2]}</span><b>${T(x[0],x[1])}</b><small>${x[1]}</small></button>`
   :`<button class="swc st" data-q="2-${j}"><span class="swe">${x[5]}</span><b>${T(`Friend ${x[0]}`,x[1])}</b><small>${x[2]}</small></button>`;
  const L=[PLACE,PAL,TROUBLE];
@@ -1373,9 +1373,9 @@ function storyMake(){if(!need())return;if(document.body.classList.contains('land
   ${step<3?`<div class="swg g${step}">${L[step].map((x,j)=>card(step,x,j)).join('')}</div>`:ready()}
   <div class="row swn">${step?`<button id="swb">${IK('chevron-left')} ${T('Back','பின்')}</button>`:''}<button id="rd">🎲 ${T('Surprise me','வியப்பூட்டு')}</button></div>${shelf()}</div>`;
   view.querySelectorAll('[data-q]').forEach(b=>{const[i,j]=b.dataset.q.split('-').map(Number);b.setAttribute('aria-pressed',c[i]==j);b.onclick=()=>{if(busy)return;busy=true;c[i]=j;b.classList.add('pk');SFX('pop');const x=L[i][j];speak(i==2?x[1]:x[1],i==2?x[2]:x[0]);setTimeout(()=>{busy=false;if(my!=run)return;step=Math.min(3,i+1);while(step<3&&c[step]!=null)step++;draw();if(step==3)ask()},650)}});
-  view.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{step=+b.dataset.st;draw();ask()});
+  locks('sw','.swg [data-q]',b=>'q'+b.dataset.q);view.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{step=+b.dataset.st;draw();ask()});
   $('#swb')&&($('#swb').onclick=()=>{step=Math.max(0,step-1);draw();ask()});
-  $('#rd').onclick=()=>{c=L.map(X=>Math.floor(Math.random()*X.length));step=3;SFX('star');draw();ask()};
+  $('#rd').onclick=()=>{c=L.map((X,i)=>{const o=X.map((_,j)=>j).filter(j=>isOpen('sw','q'+i+'-'+j));return o[Math.floor(Math.random()*o.length)]??0});step=3;SFX('star');draw();ask()};
   view.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>readStory(k.sto[b.dataset.o]));
   const mk=$('#mk');if(mk)mk.onclick=async()=>{if(left('make')<1)return gate(T('You made today\'s free story. Come back tomorrow!','இன்றைய இலவசக் கதை முடிந்தது. நாளை வாருங்கள்!'));spend('make');const p=PLACE[c[0]],f=PAL[c[1]],t=TROUBLE[c[2]],own=$('#sx')?.value||'';let s=null;
    if(aiOn()){mk.disabled=true;$('#sm').textContent=T('தமிழ்மொழி அக்கா is writing your story...','தமிழ்மொழி அக்கா கதை எழுதுகிறாள்...');pose('think');const lv=['very short, 4 to 6 word sentences','short simple sentences','two sentences per page, some feelings','richer sentences and a small surprise'][age()];
@@ -5190,6 +5190,65 @@ const TH138=(()=>{
 const _ct138=cineThumb;
 cineThumb=function(i){const f=TH138[i];if(!f)return _ct138(i);
  return`<svg class="msth" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f(i).replace('url(#t8f0)',`url(#t8f${i})`)}</svg><i class="msply"></i>`};
+/* ---------- e139: about 85% of features on the paid plan + illustrated Story world cards ---------- */
+Object.assign(TIER,{
+ d:{f:[0,1],s:{3:30}},
+ n:{f:[0,1],s:{2:30}},
+ m:{f:[0],s:{1:30}},
+ g:{f:['Balloon pop','Memory pairs','Colouring book'],s:{'Running race':30,'Drawing':30}},
+ c:{f:['s0'],s:{a1:30}},
+ t:{f:[0,1],s:{2:30}},
+ b:{f:['auto',SCENERY[0]?.[0]],s:{[SCENERY[1]?.[0]]:20}},
+ ms:{f:[0],s:{}},
+ sw:{f:['q0-0','q1-0','q2-0'],s:{}}});
+
+/* ---------- Story world picture cards ---------- */
+const SW139=(()=>{
+ const put=(k,x,y,s,fl=0)=>CB[k]?`<g transform="translate(${x} ${y}) scale(${fl?-s:s} ${s})">${CB[k]}</g>`:'';
+ const sky=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="200" fill="url(#${id})"/>`;
+ const sun=(x,y,c='#ffd34d')=>`<circle cx="${x}" cy="${y}" r="34" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="20" fill="${c}"/>`;
+ const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><ellipse rx="26" ry="10"/><circle cx="-9" cy="-6" r="10"/><circle cx="6" cy="-10" r="13"/></g>`;
+ const pine=(x,y,s=1,c='#2f8a46')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-8" width="6" height="12" fill="#7a4b24"/><path d="M0-58L-18-24H-8L-22 0H22L8-24H18Z" fill="${c}"/></g>`;
+ const tree=(x,y,s=1,c='#4f9e3a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-22" width="8" height="24" rx="3" fill="#7a4b24"/><circle cy="-38" r="22" fill="${c}"/><circle cx="-14" cy="-26" r="14" fill="${c}"/><circle cx="14" cy="-26" r="14" fill="${c}"/></g>`;
+ const ground=(y,c1,c2)=>`<path d="M0 ${y}Q80 ${y-14} 160 ${y-4}T320 ${y-8}V200H0Z" fill="${c1}"/><path d="M0 ${y+18}Q120 ${y+8} 320 ${y+16}V200H0Z" fill="${c2}"/>`;
+ const stars=n=>[...Array(n)].map((_,i)=>`<circle cx="${(i*67)%320}" cy="${(i*37)%110+8}" r="${i%3?1.4:2.2}" fill="#fff" opacity="${.5+(i%3)*.2}"/>`).join('');
+ const P=[
+  /* forest */ ()=>`${sky('sf','#bfe8ff','#e9fbe6')}${sun(262,44)}${cloud(70,40)}<path d="M0 120Q90 80 170 112T320 100V200H0Z" fill="#a7dbb3"/>${tree(36,146,1.4,'#3f8a2e')}${pine(286,150,1.3)}${tree(250,150,1,'#5aa845')}${ground(150,'#7cc35a','#5aa845')}${put('t:mushroom',150,176,.5)}${put('t:mushroom',112,182,.34)}${pine(80,160,.9,'#2a7a3c')}`,
+  /* sea */ ()=>`${sky('ss','#8fd7ff','#e8f8ff')}${sun(60,46)}${cloud(220,36)}<rect y="104" width="320" height="56" fill="#3aa7e0"/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*60-10} ${116+(i%2)*14}q12-7 24 0t24 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}<path d="M0 156Q160 140 320 158V200H0Z" fill="#f6dca0"/>${put('t:boat',220,122,.42)}${put('t:palm',60,184,.42)}<path d="M150 178q10-14 20 0z" fill="#f7b6c8"/><path d="M152 178q8-10 16 0" stroke="#e07a9a" stroke-width="1.5" fill="none"/>`,
+  /* moon */ ()=>`${sky('sm','#1b1a55','#4b3f9c')}${stars(26)}<circle cx="236" cy="70" r="42" fill="#fff4c2"/><circle cx="222" cy="58" r="8" fill="#ecdca0"/><circle cx="250" cy="84" r="6" fill="#ecdca0"/><circle cx="246" cy="56" r="4" fill="#ecdca0"/><path d="M0 168Q160 140 320 170V200H0Z" fill="#8d86c9"/>${put('t:rocket',92,164,.62)}<g fill="#ffd34d">${[[40,40],[150,26],[290,150]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>`).join('')}</g>`,
+  /* mountain */ ()=>`${sky('sn','#bfe3f5','#f4fbff')}${sun(272,42)}${cloud(150,54,1.1)}<path d="M-10 160L90 54 190 160Z" fill="#7d8aa8"/><path d="M90 54L66 80 80 76 92 86 104 74 114 80Z" fill="#fff"/><path d="M120 160L220 70 330 160Z" fill="#94a3c0"/><path d="M220 70L200 92 214 86 224 96 236 86 244 92Z" fill="#fff"/>${ground(158,'#8bc26a','#6aa84f')}${pine(40,178,1.1)}${pine(280,180,1.2)}${pine(250,184,.8,'#3f9a52')}`,
+  /* market */ ()=>`${sky('sk','#ffe7b8','#fff6e2')}${sun(276,40,'#ffb84a')}<rect x="30" y="74" width="260" height="96" rx="6" fill="#c98a4b"/><path d="M22 66H298L290 92H30Z" fill="#e2463b"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${30+i*38} 66h19l-2 26h-17z" fill="#fff"/>`).join('')}<rect x="40" y="128" width="240" height="40" rx="6" fill="#8a5a34"/>${put('🥭',78,134,.62)}${put('🥭',100,136,.56)}${put('🍌',150,128,.8)}${put('t:watermelon',214,134,.4)}${put('t:coconut',256,132,.42)}<rect y="168" width="320" height="32" fill="#e0a36a"/>`];
+ const PALBG=[['#e8f0ff','#c9d7f5'],['#e4f8e8','#bfe6c8'],['#eaf6dc','#c6e3a6'],['#fdf0f6','#f4d2e2'],['#fff1df','#f3d3a6'],['#e5f3ff','#bcd9f2']];
+ const PALK=['🐘','🦜','🐢','🐰','🐒','b:peacock'],PALS=[.95,1.05,1.05,1,1.1,.85];
+ const A=(j)=>{const[a,b]=PALBG[j%6];return`${sky('sa'+j,a,b)}<circle cx="160" cy="92" r="70" fill="#fff" opacity=".55"/>${[0,1,2,3].map(i=>`<circle cx="${30+i*86}" cy="${30+(i%2)*120}" r="${6+i%3*3}" fill="#fff" opacity=".6"/>`).join('')}<ellipse cx="160" cy="176" rx="70" ry="9" fill="#000" opacity=".1"/>${put(PALK[j],160,176,PALS[j])}`};
+ const TR=[
+  ()=>`${sky('t0','#24215f','#5a4aa8')}${stars(30)}<path d="M0 170Q160 150 320 172V200H0Z" fill="#3b3478"/>${put('t:house',160,178,.7)}${put('t:star',70,70,.5)}${put('t:star',250,52,.4)}`,
+  ()=>`${sky('t1','#fff1d6','#ffd9a0')}<circle cx="160" cy="96" r="70" fill="#fff" opacity=".55"/><ellipse cx="160" cy="160" rx="96" ry="18" fill="#fff"/><ellipse cx="160" cy="160" rx="80" ry="12" fill="#f3e3c8"/><g transform="translate(160 150) rotate(-12)">${put('🍌',0,0,2.6)}</g>${put('🥭',80,160,1)}${put('🍏',240,162,1)}`,
+  ()=>`${sky('t2','#c7ecff','#effaff')}${ground(150,'#86c95c','#62a845')}${put('🌳',220,166,.42)}${put('t:ball',110,170,.85)}<path d="M150 70q6-14 12 0q-6 6 -6 12M156 92v1" stroke="#3a3a55" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  ()=>`${sky('t3','#56607a','#8d97b0')}${put('t:cloud',100,70,.75)}${put('t:cloud',230,56,.6)}<path d="M176 70l-14 30h14l-10 28 28-38h-14l10-20z" fill="#ffd34d"/>${[...Array(14)].map((_,i)=>`<path d="M${(i*29)%320} ${90+(i*17)%60}l-5 12" stroke="#dbe9ff" stroke-width="2" stroke-linecap="round"/>`).join('')}${put('t:umbrella',160,196,1)}`,
+  ()=>`${sky('t4','#7cc8ff','#e6f6ff')}${cloud(70,140,1.4)}${cloud(250,160,1.2)}${cloud(220,46)}<path d="M120 190Q180 150 196 104" stroke="#fff" stroke-width="2" fill="none"/>${put('🪁',200,140,1.05)}`];
+ const svg=s=>`<svg class="sw139" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+ return(i,x,j)=>{const art=i==0?(P[j]||P[0])():i==1?A(j):(TR[j]||TR[0])();
+  const nm=i==0?T(x[0],x[1]):i==1?T(x[0],x[1]):T(`Friend ${x[0]}`,x[1]),sub=i==2?x[2]:x[1];
+  return`<button class="swc c139 ${['sp','sa','st'][i]}" data-q="${i}-${j}"><span class="swi">${svg(art)}</span><span class="swl"><b>${nm}</b><small>${sub}</small></span></button>`}})();
+function swCard139(i,x,j){return SW139(i,x,j)}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.swg:has(.c139){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:16px!important}
+.swc.c139{position:relative;display:flex!important;flex-direction:column;align-items:stretch;padding:0!important;min-height:0!important;border:0!important;border-radius:22px!important;overflow:hidden;background:#fff!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 24px -10px rgba(40,20,80,.35),0 0 0 1px rgba(70,40,120,.08)!important;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;text-align:left;color:#251a3d!important}
+.swc.c139:hover{transform:translateY(-4px)}.swc.c139:hover .sw139{transform:scale(1.05)}
+.swc.c139:focus-visible{outline:3px solid #ffc02e;outline-offset:3px}
+.swc.c139[aria-pressed="true"],.swc.c139.pk{box-shadow:0 0 0 3px #c2185b,0 14px 28px -10px rgba(194,24,91,.5)!important}
+.swc.c139[aria-pressed="true"]::after{content:"";position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#c2185b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.swc.c139 .swi{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#eee}
+.swc.c139 .sw139{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.swc.c139 .swl{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}
+.swc.c139 .swl b{font-size:17px;line-height:1.2;font-weight:800;color:#251a3d!important}
+.swc.c139 .swl small{font-size:13px;color:#6b5f80!important;line-height:1.3}
+.swc.c139.lkb .swi{filter:saturate(.75)}
+.swc.c139.lkb .swi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,15,60,0) 40%,rgba(30,15,60,.25))}
+.swc.c139 .lkt{position:absolute;top:10px;right:10px;z-index:2}
+@media(max-width:560px){.swg:has(.c139){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.swc.c139 .swl{padding:9px 10px 11px}.swc.c139 .swl b{font-size:15px}}
+</style>`);
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

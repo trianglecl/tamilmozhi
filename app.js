@@ -3868,6 +3868,24 @@ function mic123(){const f=document.getElementById('hcform');if(!f||f.querySelect
 /* ---------- e125: a wrong answer: akka says her recorded "not quite" line, then the recorded word, so she speaks at once (no new sentence to make on the server) ---------- */
 {const _d=dear;dear=function(good,x){const w=Array.isArray(x)&&x[0]?x:null;if(good||!w)return _d.apply(this,arguments);const p=pickN(NOPE);
  return speak(p[0],`${p[1]} It is ${roman(w[0])} (${w[1]}).`,{pose:'teach'}).then(ok=>ok===false?ok:speak(w[0],`${p[1]} It is ${roman(w[0])} (${w[1]}).`,{pose:'teach'}))}}
+/* ---------- e127: தமிழ்மொழி அக்கா answers every tap that opens something (page, panel, menu); help chat on phones only on the home page ---------- */
+let CAP127={ta:'',en:'',t:0},CLK127=0,SAID127=0;
+{const _c=cap;cap=function(ta,en){CAP127={ta,en,t:Date.now()};return _c.apply(this,arguments)}}
+const quiet127=()=>(typeof SPK112!='undefined'&&SPK112>0)||(typeof stopHear!='undefined'&&stopHear)||document.getElementById('hc113')?.classList.contains('open');
+function react127(t0){if(quiet127()||lastSp>t0||Date.now()-SAID127<2500)return;
+ if(CAP127.t>=t0-30&&CAP127.ta&&/[\u0B80-\u0BFF]/.test(CAP127.ta)){SAID127=Date.now();speak(CAP127.ta,CAP127.en)}
+ else{try{pose(pick(['hi','wave','think']))}catch{}}}
+document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button,a[href],[role=button],[data-go]');if(!b||b.closest('#hc113,#hcbtn113,#sp119,.op,.lets2,input,textarea,select'))return;
+ const t0=CLK127=Date.now();setTimeout(()=>react127(t0),650)},true);
+/* menus that drop down (Learn, Play) */
+{const LINES={learn:['எதைக் கற்கலாம்?','What shall we learn?'],play:['என்ன விளையாடலாம்?','What shall we play?']};let last=0;
+ const watch=()=>document.querySelectorAll('.vydd').forEach(w=>{if(w.dataset.w127)return;w.dataset.w127=1;const k=w.querySelector('#n-book')?'learn':'play';
+  new MutationObserver(()=>{if(!w.classList.contains('on')||quiet127())return;try{pose('think')}catch{}if(Date.now()-last<9000||Date.now()-SAID127<2500)return;last=SAID127=Date.now();speak(...LINES[k])}).observe(w,{attributes:true,attributeFilter:['class']})});
+ addEventListener('load',()=>setTimeout(watch,400));setInterval(watch,3000)}
+/* help chat button: phones show it on the home page only */
+{const mark=()=>document.body.classList.toggle('pg-home127',!!document.querySelector('#view .b6'));
+ addEventListener('load',()=>{mark();const v=document.getElementById('view');if(v)new MutationObserver(mark).observe(v,{childList:true})});if(document.readyState=='complete'){mark();const v=document.getElementById('view');if(v)new MutationObserver(mark).observe(v,{childList:true})}
+ const st=document.createElement('style');st.textContent=`@media (max-width:760px){body:not(.pg-home127) #hcbtn113{display:none!important}}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

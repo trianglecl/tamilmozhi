@@ -3865,6 +3865,9 @@ function mic123(){const f=document.getElementById('hcform');if(!f||f.querySelect
 #hc113 .vo123 svg{width:19px;height:19px}
 #hc113 .vo123{position:relative}#hc113 .vo123[aria-pressed=true]{background:#fff;color:#a3124f}#hc113 .vo123[aria-pressed=false]::after{content:'';position:absolute;width:24px;height:2.5px;background:#fff;border-radius:2px;transform:rotate(-45deg);box-shadow:0 0 0 1.5px #8d1a5a}
 @media (prefers-reduced-motion:reduce){#hc113 .mic123.on{animation:none}}`;document.head.append(st)}
+/* ---------- e125: a wrong answer: akka says her recorded "not quite" line, then the recorded word, so she speaks at once (no new sentence to make on the server) ---------- */
+{const _d=dear;dear=function(good,x){const w=Array.isArray(x)&&x[0]?x:null;if(good||!w)return _d.apply(this,arguments);const p=pickN(NOPE);
+ return speak(p[0],`${p[1]} It is ${roman(w[0])} (${w[1]}).`,{pose:'teach'}).then(ok=>ok===false?ok:speak(w[0],`${p[1]} It is ${roman(w[0])} (${w[1]}).`,{pose:'teach'}))}}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

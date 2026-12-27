@@ -3899,6 +3899,28 @@ async function auto128(b,sp){if(!b)return;const v=document.getElementById('view'
 #nx.au128::after{content:'';position:absolute;left:0;bottom:0;height:5px;width:100%;background:#ffffffb0;transform-origin:left;animation:au128 3s linear forwards}
 @keyframes au128{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){#nx.au128::after{animation:none;transform:none}}`;document.head.append(st)}
+/* ---------- e129: every recorded voice line is kept on the device and played from memory, so தமிழ்மொழி அக்கா starts speaking at once ---------- */
+const VM129={};
+async function vblob129(t){const u=CLIP[t];if(!u||typeof u!='string'||!u.startsWith('voice/'))return u;if(VM129[u])return VM129[u];
+ try{let r=null,c=null;if(window.caches){c=await caches.open(VC118);r=await c.match(u)}
+  if(!r){const f=await fetch(u);if(!f.ok)return u;if(c)try{await c.put(u,f.clone())}catch{}r=f}
+  const b=VM129[u]=URL.createObjectURL(await r.blob());for(const k of (UK129[u]||[t]))if(CLIP[k]===u)CLIP[k]=b;return b}catch{return u}}
+const UK129={};addEventListener('load',()=>{for(const k in CLIP){const u=CLIP[k];if(typeof u=='string'&&u.startsWith('voice/'))(UK129[u]=UK129[u]||[]).push(k)}});
+/* the original speaker plays CLIP[t]; give it the in-memory copy when there is one */
+function alias129(t){if(!t||CLIP[t])return;const k=t.replace(/[!.?…]+$/,'').trim();if(k!==t&&CLIP[k])CLIP[t]=CLIP[k]}
+{const _sp=speak;speak=function(ta,...r){if(typeof ta=='string'){alias129(ta.trim());if(!CLIP[ta]&&CLIP[ta.trim()])ta=ta.trim();if(!CLIP[ta])ta.split(/(?<=[.!?…])\s+/).forEach(p=>alias129(p.trim()));const u=CLIP[ta];}return _sp.call(this,ta,...r)}}
+/* warm: lines for the page in view first, then everything, quietly in the background */
+let Q129=[],W129=false;
+function wq129(list,front){const L=list.filter(t=>CLIP[t]&&typeof CLIP[t]=='string'&&CLIP[t].startsWith('voice/'));Q129=front?[...L,...Q129.filter(t=>!L.includes(t))]:[...Q129,...L];if(!W129)run129()}
+async function run129(){W129=true;const c=navigator.connection,slow=c&&(c.saveData||/2g/.test(c.effectiveType||''));
+ const w=async()=>{while(Q129.length){if(document.hidden){await wait(2000);continue}const t=Q129.shift();await vblob129(t);await wait(slow?400:40)}};await Promise.all([w(),w(),w()]);W129=false}
+function viewLines129(){const v=document.getElementById('view');if(!v)return[];const txt=v.innerText||'';const out=[];
+ for(const t in CLIP){if(t.length>=2&&txt.includes(t))out.push(t)}return out}
+addEventListener('load',()=>setTimeout(()=>{
+ const v=document.getElementById('view');let tm=0;if(v)new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>wq129(viewLines129(),true),250)}).observe(v,{childList:true,subtree:true});
+ const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+ const pri=[];try{for(const x of [...YES,...NOPE,...PRAISE])pri.push(x[0])}catch{}wq129(pri,true);
+ setTimeout(()=>wq129(Object.keys(CLIP)),4000)},1500));
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

@@ -45,7 +45,7 @@ async function speak(ta,en='',o={}){hush();lastSp=performance.now();const id=say
 /* ---------- voice in ---------- */
 const SR=!inClaude&&(window.SpeechRecognition||window.webkitSpeechRecognition);
 let SRoff=false;const canHear=()=>dict&&!dictOff?'claude':(SR&&!SRoff)||rec80ok()?'browser':'none';let stopHear=null;
-function hear(onP,long){hush();const quiet=long?1900:950,k=canHear();
+function hear(onP,long){hush();const quiet=typeof long=='number'?long:long?1900:950,k=canHear();
  return new Promise((res,rej)=>{let fin='',part='',t,done=false,off=[];const out=()=>(fin+' '+part).replace(/\s+/g,' ').trim();
  const end=(err)=>{if(done)return;done=true;clearTimeout(t);off.forEach(f=>f());stopHear=null;const x=out();x||!err?res(x):rej(err)};
  const arm=ms=>{clearTimeout(t);t=setTimeout(()=>stopHear?.(),ms)};
@@ -4012,7 +4012,7 @@ function lk132(g,l,dr){const d=DRESSES[dr]||DRESSES[0],c=[...d.c];if(l.col){if(l
  const D=g.dataset;D.o=d.o;D.pt=d.pt||'';D.hr=l.hr;D.ac=l.ac||(['frock','school'].includes(d.o)?'rib':'jas');D.po=l.po;D.gl=l.gl?1:0;D.er=l.er;D.bl=l.bl?1:0;D.sh=l.sh?1:0;D.kj=l.kj||0;D.fs=l.fs||'';D.ha=l.ha||'';D.no=l.no;D.ne=l.ne;D.dr=l.dp||0;
  Object.entries({hc:l.hc,ey:l.ey,lip:l.lip,bl:l.bl||'#000',sh:l.sh||'#000',pc:l.pc,st:l.st,nl:l.nl,bg1:l.bc}).forEach(x=>g.style.setProperty('--'+x[0],x[1]));'abcdefg'.split('').forEach((v,j)=>g.style.setProperty('--'+v,c[j]));(SKIN[l.sk]||SKIN[2]).forEach((v,j)=>g.style.setProperty('--s'+(j+1),v));g.querySelector('.blu')?.setAttribute('fill',l.bl||'#ee7d6a')}
 /* c: cast member {lk,dr}; o: {p:pose, pp:hand prop, ex:face, ht:head turn -1..1, hv:look up/down, tl:tilt, mo:talking mouth} */
-function ch132(c,o={}){const key=JSON.stringify([c.lk,c.dr,o.p||'',o.pp||'',o.ex||'',o.ht||0,o.hv||0,o.tl||0,o.mo||0,o.hd||0]);const hit=PC132.get(key);if(hit)return hit;
+function ch132(c,o={}){const key=JSON.stringify([c.lk,c.dr,o.p||'',o.pp||'',o.ex||'',o.ht||0,o.hv||0,o.tl||0,o.mo||0,o.hd||0,o.live||0]);const hit=PC132.get(key);if(hit)return hit;
  const g=girl.cloneNode(true);g.removeAttribute('style');g.setAttribute('class',o.p||'');g.setAttribute('xmlns',NS132);g.removeAttribute('role');g.dataset.p=o.pp||'';
  g.querySelector('g')?.remove();g.querySelector(':scope>ellipse')?.remove();g.querySelector('#mo')?.remove();g.querySelector('#mcp')?.remove();g.querySelector('#hearts')&&o.p!='love'&&g.querySelector('#hearts').remove();
  lk132(g,{...DEF,...(c.lk||{})},c.dr||0);
@@ -4029,9 +4029,11 @@ function ch132(c,o={}){const key=JSON.stringify([c.lk,c.dr,o.p||'',o.pp||'',o.ex
   if(E.shut&&eyes){eyes.setAttribute('style','display:none');if(hap)hap.setAttribute('style','display:none');const s=document.createElementNS(NS132,'path');s.setAttribute('d','M161 160Q174 168 188 160M212 160Q226 168 239 160');s.setAttribute('fill','none');s.setAttribute('stroke','#1c1016');s.setAttribute('stroke-width','4.5');s.setAttribute('stroke-linecap','round');ft.append(s)}
   if(E.wink&&eyes){eyes.querySelectorAll('ellipse,circle').forEach(e=>{if(+e.getAttribute('cx')>200)e.setAttribute('opacity','0')});const s=document.createElementNS(NS132,'path');s.setAttribute('d','M212 158Q226 148 240 158');s.setAttribute('fill','none');s.setAttribute('stroke','#1c1016');s.setAttribute('stroke-width','4.5');s.setAttribute('stroke-linecap','round');ft.append(s);eyes.setAttribute('style','animation:none')}
   if(E.big&&eyes)eyes.setAttribute('transform','translate(200 158) scale(1.14) translate(-200 -158)');
-  if(E.blush)g.dataset.bl=1}
+  if(E.blush)g.dataset.bl=1;
+  if(o.live&&mouth)live132(g,ft,mouth,brow,o)}
  const pw=PW132[o.pp]&&!o.hd;g.setAttribute('viewBox',o.hd?'100 36 200 210':pw?'-20 -10 440 572':'62 20 276 540');g.setAttribute('width',o.hd?400:pw?440:276);g.setAttribute('height',o.hd?420:pw?572:540);g.setAttribute('preserveAspectRatio','xMidYMax meet');
  const st=document.createElementNS(NS132,'style');st.textContent=css132()+'svg#girl{position:static!important;width:100%!important;height:100%!important}';g.prepend(st);
+ if(o.live){const s2=document.createElementNS(NS132,'style');s2.textContent=LIVECSS132+(o.mo==='talk'?'.brw132{animation-duration:2.4s}#head{animation-duration:3.2s!important}':'');g.append(s2)}
  const u='data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(g));if(PC132.size>400)PC132.clear();PC132.set(key,u);return u}
 const CHDIM132=pp=>PW132[pp]?{w:440,h:572,ox:-220,oy:-566}:{w:276,h:540,ox:-138,oy:-536};
 /* ready-made friends; each can be changed in the character maker */
@@ -4057,6 +4059,21 @@ const ACT132=[['stand','Stand','நிற்பது',['']],['hi','Say hi','ஹ
 const ACTM132=Object.fromEntries(ACT132.map(a=>[a[0],a]));
 const ENT132=[['','None','இல்லை'],['wl','Walk in from left','இடமிருந்து நடந்து வா'],['wr','Walk in from right','வலமிருந்து நடந்து வா'],['pop','Pop in','துள்ளி வா'],['fade','Fade in','மெல்ல தோன்று'],['drop','Jump in','குதித்து வா']];
 const EXT132=[['','Stay','இருக்கட்டும்'],['wl','Walk out left','இடப்பக்கம் போ'],['wr','Walk out right','வலப்பக்கம் போ'],['pop','Pop out','மறை'],['fade','Fade out','மெல்ல மறை']];
+
+/* a living face: the head, eyes and brows keep moving; the talking face opens and closes its mouth with teeth and tongue */
+const LIVECSS132=`#head{animation:alive132 6.5s ease-in-out infinite!important}@keyframes alive132{0%,100%{transform:rotate(0deg) translate(0,0)}22%{transform:rotate(-2.6deg) translate(-2px,1px)}48%{transform:rotate(2deg) translate(2px,-1.5px)}74%{transform:rotate(-1deg) translate(1px,2px)}}
+#pup{animation:look132 7.5s ease-in-out infinite}@keyframes look132{0%,28%,100%{transform:translate(0,0)}36%,52%{transform:translate(3.5px,-.6px)}60%,78%{transform:translate(-3px,.6px)}}
+.brw132{animation:brow132 5.5s ease-in-out infinite}@keyframes brow132{0%,58%,100%{transform:translateY(0)}66%,78%{transform:translateY(-4.5px)}}`;
+const MV132=['M184 196Q200 193 216 196Q212 201 200 201Q188 201 184 196Z','M184 196Q200 192 216 196Q213 208 200 209Q187 208 184 196Z','M183 195Q200 191 217 195Q214 215 200 217Q186 215 183 195Z','M190 195Q200 190 210 195Q212 211 200 212Q188 211 190 195Z','M185 196Q200 193 215 196Q212 204 200 205Q188 204 185 196Z'];
+function live132(g,ft,mouth,brow,o){const mk=(n,a={})=>{const e=document.createElementNS(NS132,n);for(const k in a)e.setAttribute(k,a[k]);return e};brow?.setAttribute('class','brw132');
+ const talk=o.mo==='talk',d0=mouth.getAttribute('d')||'',open=talk||(/Z$/.test(d0)&&d0!==MOUTHS[0]&&d0!==MOUTHS[3]);if(!open)return;
+ const seq=[1,2,0,3,1,4,2,0,1,3,0],vals=seq.map(i=>MV132[i]).join(';'),kt=seq.map((_,i)=>(i/(seq.length-1)).toFixed(3)).join(';');
+ const anim=()=>talk?mk('animate',{attributeName:'d',values:vals,keyTimes:kt,dur:'1.35s',repeatCount:'indefinite'}):null;
+ const d=talk?MV132[1]:d0,cp=mk('clipPath',{id:'mc132'}),cpp=mk('path',{d});const a1=anim();if(a1)cpp.append(a1);cp.append(cpp);
+ const inside=mk('path',{d,fill:'#5a0f22'});const a2=anim();if(a2)inside.append(a2);
+ const gg=mk('g',{'clip-path':'url(#mc132)'});gg.append(mk('rect',{x:182,y:190,width:36,height:8.5,rx:2.5,fill:'#fffaf2'}),mk('path',{d:'M200 190V198.5',stroke:'#efe6dc','stroke-width':.8}),mk('ellipse',{cx:200,cy:214,rx:10,ry:6,fill:'#e0667a'}));
+ const lip=mk('path',{d,fill:'none',stroke:'var(--lip)','stroke-width':3.2,'stroke-linejoin':'round'});const a3=anim();if(a3)lip.append(a3);
+ const grp=mk('g');grp.append(cp,inside,gg,lip);mouth.replaceWith(grp);ft.querySelector('#mo')?.remove()}
 /* ---------- animated props: drawn standing on the ground at 0,0 ---------- */
 const PR132={
 tree:['Tree','மரம்','nat',`<g class="a-sway"><path d="M-16 0L-12-160H12L16 0Z" fill="#8a5428"/><path d="M-4-110Q-34-124-52-160" stroke="#8a5428" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="-58" cy="-196" r="62" fill="#3b9147"/><circle cx="56" cy="-200" r="64" fill="#3f9a4b"/><circle cx="0" cy="-262" r="74" fill="#4caf55"/><circle cx="-28" cy="-292" r="26" fill="#6cc76f" opacity=".7"/><circle cx="40" cy="-236" r="7" fill="#e2463b"/><circle cx="-40" cy="-220" r="7" fill="#e2463b"/><circle cx="10" cy="-196" r="7" fill="#e2463b"/></g>`],
@@ -4528,13 +4545,13 @@ body.cs132on{overflow:hidden}
 /* ---------- e133: Talk live with தமிழ்மொழி அக்கா — she listens, answers, and gently fixes mistakes (red → green) ---------- */
 const TT133=[['day','My day','என் நாள்','sun'],['food','Food','உணவு','utensils'],['family','Family','குடும்பம்','users'],['school','School','பள்ளி','school'],['animals','Animals','விலங்குகள்','paw-print'],['festival','Festivals','பண்டிகை','party-popper'],['play','Games and play','விளையாட்டு','soccer-ball'],['free','Anything!','எதுவும்','sparkles']];
 const LT133={on:false,h:[],expect:'',topic:'',busy:false,aud:null,cam:null,turn:0,good:0,run:0};
-const face133=(o={})=>ch132(cdat132({me:1}),{hd:1,...o});
+const face133=(o={})=>ch132(cdat132({me:1}),{hd:1,live:1,...o});
 async function api133(body){const r=await fetch(CHAT117,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+TK78,apikey:TK78},body:JSON.stringify({mode:'tutor',age:['3-5','6-8','9-12'][age()]||'6-8',topic:LT133.topic,h:LT133.h.slice(-8),...body})});
  const j=await r.json().catch(()=>({}));if(j.tutor)return j.tutor;if(j.reply)return{said:body.q||'',bad:[],fix:'',good:[],ok:true,reply:j.reply,en:'',mood:'happy'};throw new Error(j.error||'no reply')}
 function open133(topic){if(typeof need=='function'&&!need())return;hush();$('#lt133')?.remove();LT133.on=true;LT133.h=[];LT133.expect='';LT133.turn=0;LT133.good=0;LT133.run++;LT133.topic='';
  document.body.insertAdjacentHTML('beforeend',`<div id="lt133" class="lt133" role="dialog" aria-modal="true" aria-label="${T('Talk with தமிழ்மொழி அக்கா','தமிழ்மொழி அக்காவுடன் பேசுங்கள்')}"><div class="ltw">
  <header class="lth"><button class="ltib" id="ltx" aria-label="${T('Close','மூடு')}">${IK('back')}</button><div class="ltpg" aria-hidden="true"><u id="ltpg"></u></div><span class="ltst" id="ltsc">${IK('star')} 0</span></header>
- <div class="ltv"><div class="lta" id="lta"><img class="f0" alt="" src="${face133({ex:'happy',tl:1})}"><img class="f1" alt="" src="${face133({ex:'happy',tl:1,mo:1})}"><i class="ltok">${IK('circle-check')}</i></div>
+ <div class="ltv"><div class="lta" id="lta"><img class="f0 on" alt="" src="${face133({ex:'happy',tl:1})}"><img class="f0" alt=""><img class="f1" alt="" src="${face133({ex:'happy',tl:1,mo:'talk'})}"><i class="ltok">${IK('circle-check')}</i></div>
   <div class="ltk" id="ltk"><video id="ltvid" playsinline muted autoplay></video><div class="ltkph" id="ltkph"><img alt="" src="${ch132(cdat132({me:1}),{hd:1,ex:'happy'})}" style="opacity:0"><span class="ltkme">${esc((kid()&&typeof nameOf=='function')?nameOf(kid()):T('Me','நான்'))}</span><button class="ltib wide" id="ltcam">${IK('eye')} ${T('Camera on','கேமரா')}</button><small>${T('Your video stays on this device.','உங்கள் காணொளி இந்தச் சாதனத்திலேயே இருக்கும்.')}</small></div></div></div>
  <div class="ltt" id="ltt"></div>
  <div class="ltb"><p class="lts" id="lts" role="status"></p><div class="ltrow"><form class="ltty" id="ltty"><input id="ltin" autocomplete="off" maxlength="200" placeholder="${T('Or type here…','அல்லது இங்கே எழுதுங்கள்…')}" aria-label="${T('Type your answer','உங்கள் பதிலை எழுதுங்கள்')}"><button class="ltib" aria-label="${T('Send','அனுப்பு')}">${IK('paper-plane')}</button></form><button class="ltmic" id="ltmic" aria-label="${T('Speak','பேசுங்கள்')}">${IK('mic')}</button></div></div></div></div>`);
@@ -4548,8 +4565,9 @@ async function cam133(){const b=$('#ltcam');if(LT133.cam){LT133.cam.getTracks().
 function topics133(){$('#ltt').innerHTML=`<div class="ltpick"><h2>${T('What shall we talk about?','எதைப் பற்றிப் பேசலாம்?')}</h2><p>${T('தமிழ்மொழி அக்கா talks with you in Tamil. If a word goes wrong, she shows the right way in green.','தமிழ்மொழி அக்கா உங்களுடன் தமிழில் பேசுவாங்க. தவறு இருந்தால், சரியானதைப் பச்சையில் காட்டுவாங்க.')}</p><div class="ltgr">${TT133.map(t=>`<button data-tp="${t[0]}">${tile(t[3],TT133.indexOf(t))}<b>${T(t[1],t[2])}</b></button>`).join('')}</div></div>`;
  status133('');$('#ltt').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const t=TT133.find(x=>x[0]==b.dataset.tp);start133(t[2]+' ('+t[1]+')')});mood133('happy')}
 function status133(t,cls=''){const s=$('#lts');if(s){s.textContent=t;s.className='lts '+cls}}
-function mood133(m,talk){const a=$('#lta');if(!a)return;const o={happy:{ex:'happy',tl:1},listen:{ex:'normal',tl:1,ht:-1},think:{ex:'normal',hv:-1,ht:1},laugh:{ex:'laugh'},surprised:{ex:'surprised'},sad:{ex:'worried'}}[m]||{ex:'happy'};
- a.querySelector('.f0').src=face133(o);a.querySelector('.f1').src=face133({...o,ex:o.ex=='laugh'?'happy':o.ex,mo:1});a.dataset.m=m}
+function mood133(m){const a=$('#lta');if(!a)return;const o={happy:{ex:'happy',tl:1},listen:{ex:'normal',tl:1,ht:-1},think:{ex:'normal',hv:-1,ht:1},laugh:{ex:'laugh'},surprised:{ex:'surprised'},sad:{ex:'worried'}}[m]||{ex:'happy'};
+ if(a.dataset.m==m)return;a.dataset.m=m;const F=[...a.querySelectorAll('.f0')],cur=F.find(x=>x.classList.contains('on'))||F[0],nx=F.find(x=>x!=cur);nx.src=face133(o);
+ const swap=()=>{nx.classList.add('on');cur.classList.remove('on')};nx.complete?swap():(nx.onload=swap);a.querySelector('.f1').src=face133({...o,ex:o.ex=='laugh'||o.ex=='normal'?'happy':o.ex,mo:'talk'})}
 function words133(t,mark=[],cls=''){const M=new Set(mark.map(w=>w.replace(/[.,!?"“”'’]/g,'')));return String(t||'').split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="${M.has(w.replace(/[.,!?"“”'’]/g,''))?cls:''}">${esc(w)}</span>`).join('')}
 function line133(who,html,cls=''){const T1=$('#ltt');if(!T1)return null;T1.querySelector('.ltpick')?.remove();const d=document.createElement('div');d.className='ltl '+who+' '+cls;d.innerHTML=html;T1.append(d);T1.scrollTop=T1.scrollHeight;return d}
 async function start133(topic){LT133.topic=topic;$('#ltt').innerHTML='';await turn133({start:true,q:''})}
@@ -4576,7 +4594,7 @@ async function fast133(t){try{const r=await fetch(TTSF133,{method:'POST',headers
 async function say133(text,el,mood){const my=LT133.run;mood133(mood);const a=$('#lta'),sp=el?[...el.querySelectorAll('span')]:[];
  const parts=String(text).split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);let wi=0;const seg=parts.map(p=>{const n=p.split(/\s+/).length,r=[wi,wi+n];wi+=n;return r});
  const urls=parts.map(p=>/[\u0B80-\u0BFF]/.test(p)?fast133(p):Promise.resolve(null));
- let timer=0;const anim=on=>{clearInterval(timer);if(!on){a?.classList.remove('talk');return}let f=0;timer=setInterval(()=>{if(!a?.isConnected)return clearInterval(timer);f++;a.classList.toggle('talk',f%2==1)},115)};
+ const anim=on=>a?.classList.toggle('talk',!!on);
  const mark=(k,p)=>{const[s0,s1]=seg[k];const w=sp.slice(s0,s1),lens=w.map(x=>x.textContent.length+1),tot=lens.reduce((x,y)=>x+y,0)||1;let c=0,j=0;for(;j<w.length;j++){c+=lens[j];if(c/tot>=p)break}sp.forEach(x=>x.classList.remove('now'));w[Math.min(j,w.length-1)]?.classList.add('now')};
  status133(T('தமிழ்மொழி அக்கா is speaking…','தமிழ்மொழி அக்கா பேசுகிறாங்க…'),'say');
  for(let k=0;k<parts.length;k++){const u=await urls[k];if(my!=LT133.run)return;
@@ -4588,7 +4606,7 @@ async function say133(text,el,mood){const my=LT133.run;mood133(mood);const a=$('
 async function listen133(auto){if(!LT133.on||LT133.busy)return;const k=typeof canHear=='function'?canHear():'none';if(k=='none'){status133(T('Type your answer below.','கீழே உங்கள் பதிலை எழுதுங்கள்.'));$('#ltin')?.focus();return}
  const my=LT133.run;mood133('listen');LT133.listening=true;$('#ltmic').classList.add('on');status133(LT133.expect?T('Your turn: say the green sentence!','உங்கள் முறை: பச்சை வாக்கியத்தைச் சொல்லுங்கள்!'):T('Listening… speak now','கேட்கிறேன்… பேசுங்கள்'),'hear');
  const live=line133('kid',`<b class="ltn">${T('You','நீங்கள்')}</b> <span class="ltx">…</span>`,'live');
- let txt='';try{txt=await hear(p=>{if(live)live.querySelector('.ltx').textContent=p||'…'},false)}catch(e){txt=''}
+ let txt='';try{txt=await hear(p=>{if(live)live.querySelector('.ltx').textContent=p||'…'},1500)}catch(e){txt=''}
  LT133.listening=false;$('#ltmic')?.classList.remove('on');if(my!=LT133.run)return;live?.remove();
  if(!txt){mood133('happy');status133(T('I did not hear you. Tap the microphone and speak.','கேட்கவில்லை. ஒலிவாங்கியைத் தொட்டுப் பேசுங்கள்.'));return}send133(txt)}
 function done133(){status133('');mood133('laugh');line133('end',`<div class="ltdone"><h3>${T('Super talking!','அருமையாகப் பேசினீர்கள்!')}</h3><p>${T(`You got ${LT133.good} green coins.`,`${LT133.good} பச்சை காசுகள் பெற்றீர்கள்.`)}</p><div class="row"><button class="go" id="ltag">${IK('refresh-cw')} ${T('Talk again','மீண்டும் பேசு')}</button><button class="ltib wide" id="ltcl">${T('Close','மூடு')}</button></div></div>`);
@@ -4606,7 +4624,7 @@ body.lt133on{overflow:hidden}
 .lt133 .ltv{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px;flex:none}
 .lt133 .lta,.lt133 .ltk{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden}
 .lt133 .lta{background:radial-gradient(circle at 50% 35%,#fff4d8,#ffd2a8 55%,#f3a98a);transition:box-shadow .3s}
-.lt133 .lta img{position:absolute;inset:6% 4% 0;width:92%;height:94%;object-fit:contain;object-position:50% 100%}.lt133 .lta .f1{opacity:0}.lt133 .lta.talk .f1{opacity:1}.lt133 .lta.talk .f0{opacity:0}
+.lt133 .lta img{position:absolute;inset:6% 4% 0;width:92%;height:94%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:lt133br 4s ease-in-out infinite}.lt133 .lta .f0{opacity:0;transition:opacity .28s}.lt133 .lta .f0.on{opacity:1}.lt133 .lta .f1{opacity:0;transition:opacity .08s}.lt133 .lta.talk .f1{opacity:1}.lt133 .lta.talk .f0.on{opacity:0}@keyframes lt133br{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5%) scale(1.012)}}
 .lt133 .lta[data-m="think"]{background:radial-gradient(circle at 50% 35%,#eef0ff,#c9d4ff 60%,#a9b6f0)}
 .lt133 .ltok{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:12px;background:#1d9a5b;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:.3s}
 .lt133 .lta.win{animation:lt133w 1.6s ease}.lt133 .lta.win .ltok{opacity:1;transform:scale(1)}@keyframes lt133w{0%{box-shadow:inset 0 0 0 0 #2fd06e}20%{box-shadow:inset 0 0 0 14px #2fd06e,0 0 34px #2fd06e}100%{box-shadow:inset 0 0 0 0 #2fd06e}}
@@ -4622,10 +4640,10 @@ body.lt133on{overflow:hidden}
 .lt133 .ltpick{display:grid;gap:10px;text-align:center}.lt133 .ltpick h2{margin:0;font-size:clamp(20px,3vw,26px)}.lt133 .ltpick p{margin:0;font-size:15px;color:#6b5a75}
 .lt133 .ltgr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lt133 .ltgr button{border:2px solid #f0e2c8;background:#fff;border-radius:16px;padding:10px 6px;display:grid;justify-items:center;gap:6px;font:inherit;font-size:13px;cursor:pointer;color:#3a2a44}.lt133 .ltgr button:hover{border-color:#e0a24a}
 .lt133 .ltdone{text-align:center;background:#fff;border-radius:18px;padding:16px;display:grid;gap:8px;justify-items:center}.lt133 .ltdone h3,.lt133 .ltdone p{margin:0}.lt133 .ltl.end::before{content:none}.lt133 .ltl.end{padding:0}
-.lt133 .ltb{display:block!important;flex:none;padding:8px 14px 16px;background:linear-gradient(transparent,#fffbea 30%)}.lt133 .lts{margin:0 0 8px;text-align:center;font-weight:700;font-size:14px;color:#6b5a75;min-height:1.2em}.lt133 .lts.hear{color:#d3122f}.lt133 .lts.err{color:#b3123f}
+.lt133 .ltb{display:block!important;flex:none;padding:8px 14px 16px;background:linear-gradient(transparent,#fffbea 30%)}.lt133 .lts{margin:0 0 8px;text-align:center;font-weight:700;font-size:14px;color:#6b5a75;min-height:1.2em}.lt133 .lts.hear{color:#1d8a52}.lt133 .lts.err{color:#b3123f}
 .lt133 .ltrow{display:flex!important;width:100%;align-items:center;gap:10px}.lt133 .ltty{flex:1 1 auto;min-width:0;display:flex!important;gap:6px;margin:0}.lt133 .ltty input{flex:1;min-width:0;border:2px solid #eadcf0;border-radius:14px;padding:10px 12px;font:inherit;font-size:16px}
-.lt133 .ltmic{width:68px;height:68px;border-radius:50%;border:0;background:#a3166a;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 6px 16px rgba(163,22,106,.35)}.lt133 .ltmic svg{width:30px;height:30px}.lt133 .ltmic.on{background:#d3122f;animation:lt133p 1.1s ease-in-out infinite}.lt133 .ltmic:disabled{opacity:.5}
-@keyframes lt133p{50%{box-shadow:0 0 0 14px rgba(211,18,47,.18)}}
+.lt133 .ltmic{width:68px;height:68px;border-radius:50%;border:0;background:#a3166a;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 6px 16px rgba(163,22,106,.35)}.lt133 .ltmic svg{width:30px;height:30px}.lt133 .ltmic.on{background:#1d9a5b;box-shadow:0 6px 16px rgba(29,154,91,.4);animation:lt133p 1.1s ease-in-out infinite}.lt133 .ltmic:disabled{opacity:.5}
+@keyframes lt133p{50%{box-shadow:0 0 0 16px rgba(29,154,91,.22)}}
 .lt133c{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 16px;padding:12px 16px;border:0;border-radius:20px;background:linear-gradient(120deg,#5f22d6,#a3166a 60%,#e2572b);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(95,34,214,.22)}
 .lt133c .ltci{width:66px;height:66px;border-radius:50%;background:#ffe3c4;overflow:hidden;flex:none;display:grid;place-items:end center}.lt133c .ltci img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .lt133c .ltct{flex:1;display:grid;gap:3px}.lt133c .ltct b{font-size:1.08rem}.lt133c .ltct small{opacity:.9}

@@ -4568,7 +4568,14 @@ const TT133=[['day','My day','என் நாள்','sun'],['food','Food','உ
 const LT133={on:false,h:[],expect:'',topic:'',busy:false,aud:null,cam:null,turn:0,good:0,run:0};
 const face133=(o={})=>ch132(cdat132({me:1}),{hd:1,live:1,...o});
 async function api133(body){const r=await fetch(CHAT117,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+TK78,apikey:TK78},body:JSON.stringify({mode:'tutor',age:['3-5','6-8','9-12'][age()]||'6-8',topic:LT133.topic,h:LT133.h.slice(-8),...body})});
- const j=await r.json().catch(()=>({}));if(j.tutor)return j.tutor;if(j.reply)return{said:body.q||'',bad:[],fix:'',good:[],ok:true,reply:j.reply,en:'',mood:'happy'};throw new Error(j.error||'no reply')}
+ const j=await r.json().catch(()=>({}));if(j.tutor)return fixT133(j.tutor);if(j.reply)return{said:body.q||'',bad:[],fix:'',good:[],ok:true,reply:j.reply,en:'',mood:'happy'};throw new Error(j.error||'no reply')}
+/* the AI sometimes sends its whole answer as text with a broken \u escape; pull the real fields out of it */
+function fixT133(t){const r=fixT133b(t),lead=x=>String(x||'').replace(/\\u[0-9a-fA-F]{0,4}/g,'').replace(/\\/g,'').replace(/^[\s\u0BBE-\u0BCD\u0BD7]+/,'');return{...r,reply:lead(r.reply),said:lead(r.said),fix:lead(r.fix)}}
+function fixT133b(t){const raw=String(t?.reply||'');if(!/^\s*\{|"reply"\s*:/.test(raw))return t;
+ const clean=raw.replace(/\\u(?![0-9a-fA-F]{4})[0-9a-fA-F]{0,3}/g,'');try{const m=clean.match(/\{[\s\S]*\}/);const o=JSON.parse(m?m[0]:clean);return{...t,...o}}catch{}
+ const get=k=>{const m=clean.match(new RegExp('"'+k+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"'));try{return m?JSON.parse('"'+m[1]+'"'):''}catch{return m?m[1]:''}};
+ const arr=k=>{const m=clean.match(new RegExp('"'+k+'"\\s*:\\s*\\[([^\\]]*)\\]'));try{return m?JSON.parse('['+m[1]+']'):[]}catch{return[]}};
+ return{...t,said:get('said')||t.said||'',bad:arr('bad'),fix:get('fix'),good:arr('good'),ok:!/"ok"\s*:\s*false/.test(clean),reply:get('reply')||raw.replace(/[{}"]/g,''),en:get('en'),mood:get('mood')||'happy'}}
 function open133(topic){if(typeof need=='function'&&!need())return;hush();$('#lt133')?.remove();LT133.on=true;LT133.h=[];LT133.expect='';LT133.turn=0;LT133.good=0;LT133.run++;LT133.topic='';
  const kn=(kid()&&typeof nameOf=='function')?nameOf(kid()):T('Me','நான்');
  document.body.insertAdjacentHTML('beforeend',`<div id="lt133" class="lt133" role="dialog" aria-modal="true" aria-label="${T('Talk with தமிழ்மொழி அக்கா','தமிழ்மொழி அக்காவுடன் பேசுங்கள்')}"><div class="ltw">

@@ -3784,6 +3784,37 @@ document.addEventListener('click',e=>{if(!e.isTrusted||!(SPK112>0))return;const 
 @keyframes eq119{0%,100%{height:5px}50%{height:18px}}
 @media (max-width:640px){#sp119{bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.q119,.eq119 i{animation:none}}`;document.head.append(st)}
+/* ---------- e121: tidy phone layouts: Make and explore as a two-column list, home tile subtitles on one line, drawing/colouring tool panel on an even grid ---------- */
+{const st=document.createElement('style');st.id='e121';st.textContent=`
+@media (max-width:560px){
+ html body #view .xpl{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important;padding-top:6px}
+ html body #view .xpl>button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;
+  min-height:66px!important;height:100%!important;padding:10px 12px!important;text-align:left!important;margin:0!important}
+ html body #view .xpl>button .ti{width:44px!important;height:44px!important;min-width:44px!important;flex:none!important;margin:0!important;border-radius:13px!important}
+ html body #view .xpl>button .ti svg{width:23px!important;height:23px!important}
+ html body #view .xpl>button b{flex:1;text-align:left!important;font-size:14.5px!important;line-height:1.2!important;margin:0!important;white-space:normal}
+ html body #view .xpl>button .lkt{top:-9px!important;right:8px!important;left:auto!important;transform:none!important;font-size:11.5px!important;padding:2px 8px 2px 6px!important}
+ html body #view .xpl>button .lkt svg{width:13px!important;height:13px!important}
+ html body #view .b6 button b{white-space:nowrap}
+ html body #view .b6 button .b6t{white-space:nowrap!important;font-size:min(12px,2.9vw)!important;letter-spacing:-.1px;line-height:1.25!important;overflow:hidden;max-width:100%;display:block}
+}
+body.ls-art #view{row-gap:8px!important}
+body.ls-art #view>.gh{margin:0!important;align-items:center}
+body.ls-art #view>.pal2{display:grid!important;grid-template-columns:repeat(8,1fr)!important;gap:8px 6px!important;height:auto!important;padding:4px 2px!important;justify-items:center;margin:0!important}
+body.ls-art #view>.pal2>*{width:24px!important;height:24px!important;min-width:0!important;margin:0!important;padding:0!important;flex:none!important}
+body.ls-art #view>.cnm{margin:0!important;min-height:0!important;height:auto!important;font-size:15px!important;line-height:1.2!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ls-art #view>.cnm *{font-size:inherit!important}
+body.ls-art #view>.tools{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;height:auto!important;margin:0!important}
+body.ls-art #view>.tools>button{width:auto!important;min-width:0!important;height:62px!important;margin:0!important;padding:4px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:10.5px!important;line-height:1.1!important;text-align:center!important}
+body.ls-art #view>.tools>button svg,body.ls-art #view>.tools>button img{width:26px!important;height:26px!important;margin:0!important}
+body.ls-art #view>.szs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;height:auto!important;margin:0!important}
+body.ls-art #view>.szs>button{width:auto!important;height:38px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+body.ls-art #view>.row.atl{display:grid!important;grid-template-columns:1fr 1fr 1.5fr!important;gap:6px!important;height:auto!important;margin:0!important;flex-wrap:nowrap!important}
+body.ls-art #view>.row.atl>button{width:auto!important;min-width:0!important;height:42px!important;margin:0!important;padding:0 8px!important;font-size:13.5px!important;white-space:nowrap!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+body.ls-art #view>.row.atl>button svg{width:17px!important;height:17px!important}
+body.ls-art #view>.stm{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;height:auto!important;margin:0!important}
+body.ls-art #view>.stm>button{width:auto!important;height:auto!important;aspect-ratio:1;min-width:0!important;margin:0!important;padding:0!important;font-size:22px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

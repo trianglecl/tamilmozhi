@@ -5104,6 +5104,92 @@ addEventListener('load',()=>{studioBtn137();const v=document.getElementById('vie
 .ssb137 .ssbt{display:grid;gap:1px;flex:1;min-width:0}.ssb137 .ssbt b{font-size:17px;color:#fff}.ssb137 .ssbi img{width:46px;height:46px}.ssb137 .ssbt small{font-size:12px;color:#fff!important;opacity:.9;font-weight:600}
 .ssb137 em{font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:.06em;background:#ffc02e;color:#3a1500;border-radius:99px;padding:3px 8px;flex:none}
 `;document.head.append(st)}
+/* ---------- e138: Meena in தமிழ்மொழி அக்கா art style + cinematic story thumbnails ---------- */
+const MEENA138={g:'g',age:'kid',face:'heart',sk:3,hair:'braid',hc:'#1c1016',ey:'#3a1a0c',top:'frock',bot:'skirt',c1:'#e0457b',c2:'#e0457b',c3:'#ffc02e',acc:'ear',brow:1,nose:'button'};
+function meena138(o={}){let s=rig134(MEENA138).replace(/<svg id="girl"[^>]*>/,'').replace(/<\/svg>\s*$/,'').replace(/ id="(hearts)"/,' class="mh138"');
+ s=s.replace(/ id="/g,' data-i138="');
+ if(o.up!=null)s=s.replace('<g data-i138="aR" class="arm">',`<g data-i138="aR" class="arm" transform="rotate(${o.up} 246 266)">`);
+ if(o.lup!=null)s=s.replace('<g data-i138="aL" class="arm">',`<g data-i138="aL" class="arm" transform="rotate(${o.lup} 154 266)">`);
+ if(o.happy)s=s.replace('data-i138="hap"','data-i138="hap" class="on138"').replace('data-i138="eyes"','data-i138="eyes" class="off138"');
+ /* feet at (200,541) go to (0,0); height H */
+ const H=o.h||130,k=H/470;return`<g class="mee138" transform="scale(${k}) translate(-200 -541)">${s}</g>`}
+/* Meena in the cinematic story: same size slot as the old figure */
+(()=>{const old=CB['👧'],nw=meena138({h:132});CB['👧']=nw;MSTORY.forEach(s=>s.cine?.forEach(sc=>Object.values(sc.a).forEach(A=>{if(A.svg===old)A.svg=nw})))})();
+document.head.insertAdjacentHTML('beforeend',`<style>
+.mee138 [data-i138="hap"],.mee138 .mh138{display:none}.mee138 [data-i138="hap"].on138{display:inline}.mee138 [data-i138="eyes"].off138{display:none}
+.ca.jump .mee138 [data-i138="hap"],.ca.fly .mee138 [data-i138="hap"]{display:inline}.ca.jump .mee138 [data-i138="eyes"]{display:none}
+.ca.run .mee138 [data-i138="lL"]{animation:mr138 .32s ease-in-out infinite alternate;transform-origin:178px 440px}.ca.run .mee138 [data-i138="lR"]{animation:mr138 .32s ease-in-out infinite alternate-reverse;transform-origin:222px 440px}
+.ca.run .mee138 [data-i138="aL"]{animation:mr138 .32s ease-in-out infinite alternate-reverse;transform-origin:154px 266px}.ca.run .mee138 [data-i138="aR"]{animation:mr138 .32s ease-in-out infinite alternate;transform-origin:246px 266px}
+@keyframes mr138{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.ca.jump .mee138 [data-i138="aL"]{transform:rotate(150deg);transform-origin:154px 266px}.ca.jump .mee138 [data-i138="aR"]{transform:rotate(-150deg);transform-origin:246px 266px}
+.ca.sad .mee138 [data-i138="head"]{transform:rotate(6deg) translateY(10px);transform-origin:200px 250px}
+.mse.mth .msth{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.msc:hover .msth{transform:scale(1.06)}
+</style>`);
+
+/* ---------- thumbnails ---------- */
+const TH138=(()=>{
+ const put=(k,x,y,s,fl=0,ex='')=>`<g transform="translate(${x} ${y}) scale(${fl?-s:s} ${s})"${ex}>${CB[k]}</g>`;
+ const shadow=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.16}" fill="#1b3a12" opacity=".22"/>`;
+ const tree=(x,y,s,c)=>CTREE(x,y,s,c);
+ const spark=(x,y,s=1,c='#fff6c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-26C3-6 6-3 26 0C6 3 3 6 0 26C-3 6-6 3-26 0C-6-3-3-6 0-26Z" fill="${c}"/>`;
+ const sky=(i,a,b,sun=[1300,190],sc='#ffe27a')=>`<defs><linearGradient id="t8s${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+  <radialGradient id="t8g${i}"><stop offset="0" stop-color="#fff8d6"/><stop offset=".3" stop-color="${sc}" stop-opacity=".9"/><stop offset="1" stop-color="${sc}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="t8v${i}" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1c0f2e" stop-opacity=".45"/></radialGradient>
+  <linearGradient id="t8w${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f5"/><stop offset="1" stop-color="#2f8fd0"/></linearGradient>
+  <linearGradient id="t8f${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd060"/><stop offset="1" stop-color="#3f8f2e"/></linearGradient></defs>
+  <rect width="1600" height="1100" fill="url(#t8s${i})"/>
+  <g opacity=".22" fill="#fff8d6">${[-60,-35,-12,12,38,62].map(r=>`<path transform="translate(${sun[0]} ${sun[1]}) rotate(${r+150})" d="M0 0L-40 1400H40Z"/>`).join('')}</g>
+  <circle cx="${sun[0]}" cy="${sun[1]}" r="230" fill="url(#t8g${i})"/><circle cx="${sun[0]}" cy="${sun[1]}" r="70" fill="${sc}"/>`;
+ const clouds=(o=1)=>[[220,170,1.1],[720,120,.8],[1060,250,.6]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><ellipse rx="110" ry="40" fill="#fff"/><circle cx="-42" cy="-26" r="40" fill="#fff"/><circle cx="24" cy="-42" r="54" fill="#fff"/></g>`).join('');
+ const hills=(a='#a7dbb3',b='#7fc095')=>`<path d="M0 640Q260 470 560 590T1120 560T1600 600V1100H0Z" fill="${a}"/><path d="M0 700Q380 590 760 680T1600 660V1100H0Z" fill="${b}"/>`;
+ const grass=(y=820,c='url(#t8f0)')=>`<path d="M0 ${y}Q400 ${y-40} 800 ${y-10}T1600 ${y-20}V1100H0Z" fill="${c}"/>`;
+ const blades=(y=1100,c='#2f7a26')=>[...Array(18)].map((_,j)=>`<path d="M${j*95-20} ${y}q8 -80 24 -96q-4 54 8 96q10 -66 30 -80q-8 52 0 80z" fill="${c}"/>${j%3==0?`<circle cx="${j*95+30}" cy="${y-70}" r="13" fill="#ffd34d"/><circle cx="${j*95+30}" cy="${y-70}" r="6" fill="#e07a16"/>`:j%3==1?`<circle cx="${j*95+40}" cy="${y-56}" r="11" fill="#ff7ab6"/><circle cx="${j*95+40}" cy="${y-56}" r="4.5" fill="#fff"/>`:''}`).join('');
+ const water=(i,y=760,h=200)=>`<rect y="${y}" width="1600" height="${h}" fill="url(#t8w${i})"/>${[...Array(14)].map((_,j)=>`<path d="M${(j*173)%1600} ${y+24+(j%4)*40}q30 -12 60 0t60 0" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}`;
+ const vig=i=>`<rect width="1600" height="1100" fill="url(#t8v${i})"/>`;
+ const S=[];
+ /* 0 Chittu the sparrow helps: ant rides a leaf, the sparrow swoops in */
+ S[0]=i=>`${sky(i,'#78c8ff','#e6f7ff')}${clouds()}${hills()}${tree(130,700,1.3,'#4f9e3a')}${tree(1470,690,1.5,'#5aa845')}${water(i,700,400)}
+  <g transform="translate(560 860) rotate(-6)">${put('🍃',0,0,5.2)}${put('🐜',10,-30,3.6)}</g><path d="M300 900q120 -26 240 0M640 930q140 -20 260 0" stroke="#fff" stroke-opacity=".7" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g transform="rotate(-8 1060 520)">${put('🐦',1060,560,4.4,1)}</g>${spark(820,330,1.3)}${spark(1330,700,.9)}${spark(400,520,.7)}${vig(i)}`;
+ /* 1 Kittu the angry monkey */
+ S[1]=i=>`${sky(i,'#ffb37a','#fff0c8',[1340,200],'#ffd060')}${clouds(.8)}${hills('#c2dc8e','#94c46b')}${tree(200,760,1.7,'#3f8a2e')}${tree(1460,770,1.6,'#4f9e3a')}${grass(830)}
+  ${shadow(1120,960,330)}${put('🐘',1130,960,5.4,1)}${shadow(560,990,220)}${put('🐒',560,990,6.2)}${put('🍌',740,780,3.4)}<g fill="#fff" opacity=".85">${[[400,240,40],[350,190,30],[720,240,40],[770,190,30]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>${blades()}${vig(i)}`;
+ /* 2 The rabbit who shared */
+ S[2]=i=>`${sky(i,'#86d0ff','#f2fbff')}${clouds()}${hills()}${tree(1460,740,1.6,'#5aa845')}${grass(800)}
+  ${[...Array(8)].map((_,j)=>`<path d="M${80+j*190} 850q30 -60 60 0" fill="#6dbb4a"/>`).join('')}
+  ${shadow(560,990,240)}${put('🐰',560,990,6.4)}${shadow(1130,990,300)}${put('🐢',1130,990,5.2,1)}${put('🥕',820,1000,4.2)}<g transform="rotate(-24 900 1010)">${put('🥕',900,1010,3.8)}</g><g transform="rotate(20 760 1010)">${put('🥕',760,1010,3.6)}</g>
+  ${spark(840,520,1.2,'#ffe27a')}${spark(380,360,.8)}${blades()}${vig(i)}`;
+ /* 3 Meena's kite flies high */
+ S[3]=i=>{const kx=1150,ky=400,mx=600,my=1080,H=880,k=H/470,a=-125*Math.PI/180,hx=mx+k*(246+(-164*Math.sin(a))-200),hy=my+k*(266+164*Math.cos(a)-541);return`${sky(i,'#4fb3ff','#dff3ff',[250,170])}${clouds()}<path d="M0 650Q400 560 800 640T1600 620V1100H0Z" fill="#a7dbb3"/>
+  <rect y="700" width="1600" height="400" fill="#9fcf55"/>${[...Array(12)].map((_,j)=>`<path d="M-100 ${720+j*34}Q800 ${700+j*36} 1700 ${720+j*34}" stroke="#86b843" stroke-width="${6+j}" fill="none"/>`).join('')}
+  ${[...Array(4)].map((_,j)=>`<path d="M${300+j*90} ${330+(j%2)*40}q14 -14 28 0q14 -14 28 0" stroke="#2b3a55" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
+  <path d="M${hx} ${hy}Q${(hx+kx)/2} ${hy+40} ${kx} ${ky+130}" stroke="#fff" stroke-width="4" fill="none"/>
+  <g transform="translate(${kx} ${ky}) rotate(18)"><path d="M0 -150L110 0 0 150 -110 0Z" fill="#e0245e"/><path d="M0 -150L110 0H-110Z" fill="#ffc02e"/><path d="M0 -150V150M-110 0H110" stroke="#7a1235" stroke-width="5"/><path d="M0 150q-30 50 0 90t-10 90" stroke="#14a08f" stroke-width="8" fill="none"/>${[0,1,2].map(j=>`<path transform="translate(${-6+j*-4} ${200+j*60})" d="M0 0l-22 -14v28z" fill="${['#2f6fd6','#ff7ab6','#1d9a5b'][j]}"/>`).join('')}</g>
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M1240 640q60 -40 120 0t110 -10"/><path d="M1300 740q50 -30 100 0t90 -10"/></g>
+  ${shadow(mx,my-4,190)}<g transform="translate(${mx} ${my})">${meena138({h:H,up:-125,happy:1})}</g>${spark(980,200,1.1)}${spark(1420,320,.8)}${spark(820,560,.7)}${vig(i)}`};
+ /* 4 The parrot who kept learning */
+ S[4]=i=>`${sky(i,'#9ad8ff','#fff6dc',[1320,170])}${clouds()}${hills()}${tree(1450,760,1.6,'#5aa845')}${grass(820)}
+  <g transform="translate(560 700)"><rect x="-40" y="-560" width="80" height="900" rx="20" fill="#7a4b24"/><path d="M0 -220Q260 -240 520 -200" stroke="#7a4b24" stroke-width="44" fill="none" stroke-linecap="round"/><circle cx="-40" cy="-600" r="220" fill="#4f9e3a"/><circle cx="200" cy="-560" r="180" fill="#5aa845"/></g>
+  ${put('🦜',860,500,4.6)}<g transform="rotate(-8 640 480)">${put('📖',640,480,3.4)}</g>${shadow(1180,990,200)}${put('🐦‍⬛',1180,990,4.2,1)}${put('📚',380,1000,3.2)}
+  ${spark(1000,180,1.1)}${spark(760,340,.7)}${blades()}${vig(i)}`;
+ /* 5 Sweet words, sweet fruit */
+ S[5]=i=>`${sky(i,'#ffc68a','#fff3d6',[1330,180],'#ffcf4a')}${clouds(.85)}${hills('#c2dc8e','#94c46b')}${grass(820)}
+  <g transform="translate(800 820)"><rect x="-46" y="-500" width="92" height="520" rx="22" fill="#7a4b24"/><path d="M-10 -330Q-260 -360 -520 -320M20 -330Q260 -360 520 -310" stroke="#7a4b24" stroke-width="38" fill="none" stroke-linecap="round"/><circle cx="0" cy="-660" r="280" fill="#3f8a2e"/><circle cx="-330" cy="-520" r="190" fill="#4f9e3a"/><circle cx="330" cy="-520" r="190" fill="#4f9e3a"/>
+  ${[[-160,-620],[120,-700],[260,-560],[-320,-500],[40,-500],[360,-440]].map(([x,y],j)=>put(j%2?'🍏':'🥭',x,y+48,2.6)).join('')}</g>
+  ${put('🦉',800,470,3.4)}${put('🦜',330,520,3.8)}${shadow(1200,1000,240)}${put('🐿️',1200,1000,4.8,1)}${spark(560,250,1)}${spark(1080,300,.8)}${blades()}${vig(i)}`;
+ /* 6 The kind elephant */
+ S[6]=i=>`${sky(i,'#7cc8ff','#eaf8ff',[300,180])}${clouds()}${hills()}${tree(1460,700,1.5,'#4f9e3a')}${tree(120,700,1.3,'#5aa845')}${water(i,740,360)}
+  <ellipse cx="760" cy="1000" rx="430" ry="56" fill="#2f6fa8" opacity=".35"/>${put('🐘',760,1000,6.6)}${put('🐤',600,330,2.8)}${put('🐤',780,300,2.8,1)}${put('🦆',1260,1000,3.8,1)}${put('🐤',1110,1010,2.6,1)}
+  ${spark(1040,240,1.2)}${spark(420,420,.8)}${vig(i)}`;
+ /* 7 The squirrel and the crow */
+ S[7]=i=>`${sky(i,'#ff9e6b','#ffe2a8',[800,260],'#ffb84a')}${clouds(.7)}${hills('#b9cf86','#8fb565')}${grass(840,'#6aa843')}
+  <g transform="translate(1180 840)"><rect x="-44" y="-720" width="88" height="740" rx="20" fill="#6b3f1e"/><path d="M0 -440Q-220 -400 -420 -370" stroke="#6b3f1e" stroke-width="36" fill="none" stroke-linecap="round"/><circle cx="40" cy="-780" r="260" fill="#3f8a2e"/><circle cx="-300" cy="-600" r="170" fill="#4f9e3a"/></g>
+  ${put('🪺',860,450,3.4)}${put('🐦‍⬛',880,360,3.6,1)}${shadow(540,1000,240)}${put('🐿️',540,1000,5.4)}${put('🍂',290,980,2.6)}<g transform="rotate(30 760 1020)">${put('🍂',760,1020,2.2)}</g>
+  ${spark(520,320,1.1)}${spark(1450,180,.8)}${blades()}${vig(i)}`;
+ return S})();
+const _ct138=cineThumb;
+cineThumb=function(i){const f=TH138[i];if(!f)return _ct138(i);
+ return`<svg class="msth" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f(i).replace('url(#t8f0)',`url(#t8f${i})`)}</svg><i class="msply"></i>`};
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

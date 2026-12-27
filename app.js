@@ -3725,6 +3725,30 @@ html body.akhang.akhide117 #lg{translate:0 -130%;scale:.7;opacity:0;pointer-even
 .o16w s{color:#6f5f69!important;font-size:18px!important;font-weight:600!important;text-decoration-thickness:1.5px!important;text-decoration-color:#6f5f69b3!important}
 .plan.hot .o16w s{color:#ffffffd9!important;text-decoration-color:#ffffffb3!important}
 `;document.head.append(st)}
+/* ---------- e118: listening questions speak sooner: voice files kept on the device (Cache Storage), the next words fetched ahead, and the speaker shows it is loading ---------- */
+const VC118='tm-voice-1';
+{const _b=blob78;blob78=async function(u){if(!u||typeof u!='string'||u.startsWith('blob:')||u.startsWith('data:')||u.startsWith('voice/')||BL78[u]||!window.caches)return _b(u);
+ try{const c=await caches.open(VC118);let r=await c.match(u);if(!r){r=await fetch(u);if(!r.ok)return _b(u);try{await c.put(u,r.clone())}catch{}}
+  return BL78[u]=URL.createObjectURL(await r.blob())}catch{return _b(u)}}}
+/* one request instead of two: fetch the stored voice file itself (not a HEAD check first) and keep it on the device */
+{const _tu=ttsURL;ttsURL=function(ta){const t=String(ta).trim().replace(/\s+/g,' ');if(TC78[t]||!window.caches||!crypto?.subtle)return _tu(ta);
+ if(TW78[t])return TW78[t];return TW78[t]=(async()=>{try{const u=ST78+await name78(t),c=await caches.open(VC118);let r=await c.match(u);
+  if(!r){const f=await fetch(u);if(f.ok){try{await c.put(u,f.clone())}catch{}r=f}}
+  if(r){TC78[t]=u;try{localStorage.setItem('tm-tts2',JSON.stringify(TC78))}catch{}return u}}catch{}delete TW78[t];return ttsURL0(t)})()}}
+function warm118(l){const w=[];try{for(const z of shuf(xPool(l)||[]).slice(0,14))if(z&&z[0])w.push(z[0])}catch{}
+ try{if(typeof EARS!='undefined')for(const s of shuf(EARS).slice(0,4))for(const z of s)if(z&&z[0])w.push(z[0])}catch{}
+ const L=w.filter(t=>!CLIP[t]);if(L.length)setTimeout(()=>{try{pre85(L)}catch{}},900)}
+function busy118(b){if(!b)return;b.classList.add('ld118');const t0=Date.now(),iv=setInterval(()=>{const a=typeof clipEl!='undefined'?clipEl:null;
+ if((a&&!a.paused&&a.currentTime>0)||Date.now()-t0>9000||!b.isConnected){b.classList.remove('ld118');clearInterval(iv)}},80)}
+{const _xl=xListen;let W118=0;xListen=function(l,o){if(Date.now()-W118>20000){W118=Date.now();warm118(l)}const p=_xl.apply(this,arguments);
+ const b=document.getElementById('hr');if(b){busy118(b);b.addEventListener('click',()=>busy118(b))}return p}}
+{const st=document.createElement('style');st.textContent=`
+#hr.ld118{position:relative}
+#hr.ld118::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid transparent;border-top-color:#c2134f;border-right-color:#c2134f66;animation:sp118 .8s linear infinite;pointer-events:none}
+#hr.ld118 svg{animation:pl118 .9s ease-in-out infinite}
+@keyframes sp118{to{transform:rotate(360deg)}}
+@keyframes pl118{50%{opacity:.45;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){#hr.ld118::after,#hr.ld118 svg{animation:none}}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

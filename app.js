@@ -3749,6 +3749,38 @@ function busy118(b){if(!b)return;b.classList.add('ld118');const t0=Date.now(),iv
 @keyframes sp118{to{transform:rotate(360deg)}}
 @keyframes pl118{50%{opacity:.45;transform:scale(.9)}}
 @media (prefers-reduced-motion:reduce){#hr.ld118::after,#hr.ld118 svg{animation:none}}`;document.head.append(st)}
+/* ---------- e119: a tap while தமிழ்மொழி அக்கா is speaking waits until she finishes; the tapped button shows it is next, and a Skip button stops her at once ---------- */
+let Q119=null,QT119=0,QI119=0,QZ119=0;
+const QX119='#hc113,#hcbtn113,dialog,#ft,#snd,#sp119,#mh112,#rot106,#mt111,input,textarea,select,label,[data-nowait],.vytc,#sf,#msx,#msa,#vypx,[aria-label*="stop" i],[aria-label*="pause" i],[aria-label*="close" i],[aria-label*="mute" i],[aria-label*="skip" i]';
+function qLabel119(b){const t=(b.getAttribute('aria-label')||b.innerText||b.title||'').replace(/\s+/g,' ').trim();return t.length>28?t.slice(0,26)+'…':t}
+function qDone119(fire){clearInterval(QI119);QI119=0;const b=Q119;Q119=null;document.getElementById('sp119')?.classList.remove('on');document.querySelectorAll('.q119').forEach(x=>x.classList.remove('q119'));
+ if(fire&&b&&b.isConnected&&!b.disabled)setTimeout(()=>b.click(),30)}
+function qShow119(b){let p=document.getElementById('sp119');if(!p){p=document.createElement('div');p.id='sp119';p.setAttribute('role','status');p.setAttribute('aria-live','polite');document.body.append(p)}
+ const L=qLabel119(b);p.innerHTML=`<span class="eq119" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tx119"><b>${T('தமிழ்மொழி அக்கா is speaking','தமிழ்மொழி அக்கா பேசுகிறார்')}</b><small>${L?T('Next: ','அடுத்து: ')+esc(L):T('Your choice opens when she finishes','அவர் முடித்ததும் உங்கள் தேர்வு திறக்கும்')}</small></span><button type="button" class="sk119">${T('Skip','தவிர்')} <span aria-hidden="true">⏭</span></button>`;
+ p.querySelector('.sk119').onclick=e=>{e.stopPropagation();try{hush()}catch{}SPK112=0;qDone119(true)};
+ requestAnimationFrame(()=>p.classList.add('on'))}
+document.addEventListener('click',e=>{if(!e.isTrusted||!(SPK112>0))return;const b=e.target.closest('button,a[href],[role=button],[data-go],[data-g],.e9z');
+ if(!b||b.closest(QX119)||b.id=='lg'||b.closest('#lg'))return;e.preventDefault();e.stopImmediatePropagation();
+ document.querySelectorAll('.q119').forEach(x=>x.classList.remove('q119'));Q119=b;b.classList.add('q119');QT119=Date.now();QZ119=0;qShow119(b);
+ if(!QI119)QI119=setInterval(()=>{if(!Q119)return qDone119(false);if(SPK112>0){QZ119=0;if(Date.now()-QT119>25000)qDone119(true);return}
+  if(!QZ119)QZ119=Date.now();else if(Date.now()-QZ119>=180)qDone119(true)},60)},true);
+{const st=document.createElement('style');st.textContent=`
+.q119{position:relative;outline:3px solid #c2134f!important;outline-offset:3px;animation:qp119 1.1s ease-in-out infinite}
+@keyframes qp119{50%{outline-color:#c2134f55;outline-offset:6px}}
+#sp119{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9500;display:flex;align-items:center;gap:12px;padding:9px 9px 9px 16px;max-width:calc(100vw - 24px);
+ background:#2b1d27;color:#fff;border-radius:999px;box-shadow:0 12px 32px #2b1d2766;transform:translate(-50%,140%);opacity:0;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s;pointer-events:none}
+#sp119.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#sp119 .tx119{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+#sp119 .tx119 b{font-size:14px;white-space:nowrap}
+#sp119 .tx119 small{font-size:12px;color:#f3d9e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sp119 .sk119{border:0;border-radius:999px;background:#fff;color:#a3124f;font:800 14px/1 inherit;padding:10px 15px;cursor:pointer;white-space:nowrap}
+#sp119 .sk119:hover{background:#ffe3ef}
+.eq119{display:flex;align-items:flex-end;gap:3px;height:18px}
+.eq119 i{width:4px;border-radius:2px;background:#ff8fb5;animation:eq119 .9s ease-in-out infinite}
+.eq119 i:nth-child(2){animation-delay:.15s}.eq119 i:nth-child(3){animation-delay:.3s}.eq119 i:nth-child(4){animation-delay:.45s}
+@keyframes eq119{0%,100%{height:5px}50%{height:18px}}
+@media (max-width:640px){#sp119{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.q119,.eq119 i{animation:none}}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

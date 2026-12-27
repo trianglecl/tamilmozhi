@@ -105,7 +105,7 @@ async function judge(q,said){const loc=openLocal(q,said);const r=await ai(`${RUL
 // PREVIEW: shows the gift preview button to parents.
 const PREVIEW=true;
 // m = US dollars a month; chat and exam = how many a day
-const PLANS={free:{n:['Free','இலவசம்'],m:0,kids:1,chat:5,exam:1,make:1},premium:{n:['Premium','Premium'],m:9.99,y:5.99,kids:1,chat:Infinity,exam:Infinity,make:Infinity},family:{n:['Family','குடும்பம்'],m:17.99,y:11.99,kids:5,chat:Infinity,exam:Infinity,make:Infinity},school:{n:['School','பள்ளி'],m:null,kids:40,chat:Infinity,exam:Infinity,make:Infinity}};
+const PLANS={free:{n:['Free','இலவசம்'],m:0,kids:1,chat:5,exam:1,make:1},premium:{n:['Premium','Premium'],m:7.99,y:4.99,kids:1,chat:Infinity,exam:Infinity,make:Infinity},family:{n:['Family','குடும்பம்'],m:14.99,y:9.99,kids:5,chat:Infinity,exam:Infinity,make:Infinity},school:{n:['School','பள்ளி'],m:null,kids:40,chat:Infinity,exam:Infinity,make:Infinity}};
 
 const LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="Needs a plan" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>';
 const plan=()=>{const p=(typeof ACP!='undefined'&&ACP&&ACP.plan&&ACP.plan!='free'&&PLANS[ACP.plan])?ACP.plan:TPLAN();return PLANS[p]&&PLANS[p].on!==false?p:'free'},paid=()=>plan()!='free';

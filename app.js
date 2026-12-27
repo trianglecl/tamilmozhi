@@ -3995,6 +3995,7 @@ Object.assign(ICONS,{
  back:'<path d="M160 48L80 128l80 80" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>',
  up:'<path d="M128 208V56M64 112l64-64 64 64" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>',
  down:'<path d="M128 48v152M64 144l64 64 64-64" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>',
+ camera:'<path d="M40 80h40l16-24h64l16 24h40a8 8 0 018 8v104a8 8 0 01-8 8H40a8 8 0 01-8-8V88a8 8 0 018-8z" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/><circle cx="128" cy="140" r="34" fill="none" stroke="currentColor" stroke-width="16"/>',
  keyboard:'<rect x="24" y="64" width="208" height="128" rx="18" fill="none" stroke="currentColor" stroke-width="16"/><path d="M64 104h8M104 104h8M144 104h8M184 104h8M64 144h8M88 160h80M184 144h8" stroke="currentColor" stroke-width="18" stroke-linecap="round"/>'
 });
 const NS132='http://www.w3.org/2000/svg';
@@ -4012,13 +4013,14 @@ function lk132(g,l,dr){const d=DRESSES[dr]||DRESSES[0],c=[...d.c];if(l.col){if(l
  const D=g.dataset;D.o=d.o;D.pt=d.pt||'';D.hr=l.hr;D.ac=l.ac||(['frock','school'].includes(d.o)?'rib':'jas');D.po=l.po;D.gl=l.gl?1:0;D.er=l.er;D.bl=l.bl?1:0;D.sh=l.sh?1:0;D.kj=l.kj||0;D.fs=l.fs||'';D.ha=l.ha||'';D.no=l.no;D.ne=l.ne;D.dr=l.dp||0;
  Object.entries({hc:l.hc,ey:l.ey,lip:l.lip,bl:l.bl||'#000',sh:l.sh||'#000',pc:l.pc,st:l.st,nl:l.nl,bg1:l.bc}).forEach(x=>g.style.setProperty('--'+x[0],x[1]));'abcdefg'.split('').forEach((v,j)=>g.style.setProperty('--'+v,c[j]));(SKIN[l.sk]||SKIN[2]).forEach((v,j)=>g.style.setProperty('--s'+(j+1),v));g.querySelector('.blu')?.setAttribute('fill',l.bl||'#ee7d6a')}
 /* c: cast member {lk,dr}; o: {p:pose, pp:hand prop, ex:face, ht:head turn -1..1, hv:look up/down, tl:tilt, mo:talking mouth} */
-function ch132(c,o={}){const key=JSON.stringify([c.lk,c.dr,o.p||'',o.pp||'',o.ex||'',o.ht||0,o.hv||0,o.tl||0,o.mo||0,o.hd||0,o.live||0]);const hit=PC132.get(key);if(hit)return hit;
- const g=girl.cloneNode(true);g.removeAttribute('style');g.setAttribute('class',o.p||'');g.setAttribute('xmlns',NS132);g.removeAttribute('role');g.dataset.p=o.pp||'';
+function ch132(c,o={}){const key=JSON.stringify([c.lk,c.dr,c.rig||0,o.p||'',o.pp||'',o.ex||'',o.ht||0,o.hv||0,o.tl||0,o.mo||0,o.hd||0,o.live||0]);const hit=PC132.get(key);if(hit)return hit;
+ let g;if(c.rig){g=new DOMParser().parseFromString(rig134(c.rig),'image/svg+xml').documentElement;g=document.importNode(g,true);g.setAttribute('class',o.p||'');g.dataset.p='';if(o.p!='love')g.querySelector('#hearts')?.remove()}
+ else{g=girl.cloneNode(true);g.removeAttribute('style');g.setAttribute('class',o.p||'');g.setAttribute('xmlns',NS132);g.removeAttribute('role');g.dataset.p=o.pp||'';
  g.querySelector('g')?.remove();g.querySelector(':scope>ellipse')?.remove();g.querySelector('#mo')?.remove();g.querySelector('#mcp')?.remove();g.querySelector('#hearts')&&o.p!='love'&&g.querySelector('#hearts').remove();
- lk132(g,{...DEF,...(c.lk||{})},c.dr||0);
- const hd=g.querySelector('#head');if(hd){const kids=[...hd.childNodes],hf=kids.findIndex(n=>n.getAttribute?.('d')?.startsWith('M138 150Q134 82'));
-  const ft=document.createElementNS(NS132,'g');ft.setAttribute('class','ft132');if(hf>=0)kids.slice(hf+1).forEach(n=>ft.append(n));
-  const hw=document.createElementNS(NS132,'g');[...hd.childNodes].forEach(n=>hw.append(n));hw.append(ft);hd.append(hw);
+ lk132(g,{...DEF,...(c.lk||{})},c.dr||0)}
+ const hd=g.querySelector('#head');if(hd){let ft=hd.querySelector('.ft132'),hw=hd.querySelector('.hw132');if(!ft){const kids=[...hd.childNodes],hf=kids.findIndex(n=>n.getAttribute?.('d')?.startsWith('M138 150Q134 82'));
+  ft=document.createElementNS(NS132,'g');ft.setAttribute('class','ft132');if(hf>=0)kids.slice(hf+1).forEach(n=>ft.append(n));
+  hw=document.createElementNS(NS132,'g');[...hd.childNodes].forEach(n=>hw.append(n));hw.append(ft);hd.append(hw)}
   const ht=o.ht||0,hv=o.hv||0;if(ht||hv)ft.setAttribute('transform',`translate(${ht*11} ${hv*7})`);if(ht){hw.querySelector('#pup')?.setAttribute('transform',`translate(${ht*3} 0)`);const ear=[...hw.querySelectorAll('.ear circle,.ear path,.hoo circle,.stu circle')].filter(e=>ht>0?+e.getAttribute('cx')>200||/M254/.test(e.getAttribute('d')||''):+e.getAttribute('cx')<200&&e.getAttribute('cx')||/M126/.test(e.getAttribute('d')||''));ear.forEach(e=>e.setAttribute('opacity','.25'))}
   if(o.tl)hw.setAttribute('transform',`rotate(${o.tl*8} 200 226)`);
   const E=(EX132[o.ex]||EX132.normal)[2],mouth=ft.querySelector('#mouth'),brow=[...ft.querySelectorAll('path')].find(p=>(p.getAttribute('d')||'').startsWith('M160 135Q172 127'));
@@ -4031,7 +4033,7 @@ function ch132(c,o={}){const key=JSON.stringify([c.lk,c.dr,o.p||'',o.pp||'',o.ex
   if(E.big&&eyes)eyes.setAttribute('transform','translate(200 158) scale(1.14) translate(-200 -158)');
   if(E.blush)g.dataset.bl=1;
   if(o.live&&mouth)live132(g,ft,mouth,brow,o)}
- const pw=PW132[o.pp]&&!o.hd;g.setAttribute('viewBox',o.hd?'100 36 200 210':pw?'-20 -10 440 572':'62 20 276 540');g.setAttribute('width',o.hd?400:pw?440:276);g.setAttribute('height',o.hd?420:pw?572:540);g.setAttribute('preserveAspectRatio','xMidYMax meet');
+ const pw=PW132[o.pp]&&!o.hd&&!c.rig;g.setAttribute('viewBox',o.hd?'100 36 200 210':pw?'-20 -10 440 572':'62 20 276 540');g.setAttribute('width',o.hd?400:pw?440:276);g.setAttribute('height',o.hd?420:pw?572:540);g.setAttribute('preserveAspectRatio','xMidYMax meet');
  const st=document.createElementNS(NS132,'style');st.textContent=css132()+'svg#girl{position:static!important;width:100%!important;height:100%!important}';g.prepend(st);
  if(o.live){const s2=document.createElementNS(NS132,'style');s2.textContent=LIVECSS132+(o.mo==='talk'?'.brw132{animation-duration:2.4s}#head{animation-duration:3.2s!important}':'');g.append(s2)}
  const u='data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(g));if(PC132.size>400)PC132.clear();PC132.set(key,u);return u}
@@ -4182,14 +4184,14 @@ const STCSS132=`.a-sway{transform-box:fill-box;transform-origin:50% 100%;animati
 .a-blow{animation:k132blow 6s linear infinite}@keyframes k132blow{from{transform:translateX(-200px) rotate(0)}to{transform:translateX(200px)}}
 @media (prefers-reduced-motion:reduce){[class^="a-"]{animation:none!important}}`;
 /* ---------- the scene engine: one function draws a scene, another moves it through time ---------- */
-const castOf132=(st,id)=>st.cast.find(c=>c.id==id);
+const PH132={start:[],tick:[],stop:[],pause:[],resume:[]};const castOf132=(st,id)=>st.cast.find(c=>c.id==id);
 function cdat132(c){if(c.me){const k=kid();return{lk:{...DEF,...(k?.ch||{})},dr:k?.dr||0}}return{lk:{...DEF,...(c.lk||{})},dr:c.dr||0}}
 const est132=t=>Math.max(1.2,String(t||'').length*.085);
 function timing132(sc){const walkIn=sc.it.some(i=>i.t=='c'&&['wl','wr'].includes(i.en)),anyIn=sc.it.some(i=>i.en);let cur=walkIn?1.5:anyIn?.8:.4;
  const L=sc.ln.map(l=>{const s=cur+(l.g||0),d=l.d||est132(l.ta);cur=s+d+.25;return{l,s,d}});
  let D=Math.max(3.5,cur+.7);if(sc.it.some(i=>i.xo))D+=1.5;if(sc.dur&&sc.dur>D)D=sc.dur;return{L,D}}
 let GID132=0;function build132(svg,st,sc,mode){const b0=bg132(sc.bg),gid='sk132_'+(++GID132),b={defs:b0.defs.replace('id="sk132"',`id="${gid}"`),svg:b0.svg.replace(/url\(#sk132\)/g,`url(#${gid})`)};
- svg.innerHTML=`<style>${STCSS132}</style><defs>${b.defs}</defs><g class="cam"><g class="bgl">${b.svg}</g><g class="itl"></g></g><g class="ovl"></g>`;
+ svg.innerHTML=`<style>${STCSS132}</style><defs>${b.defs}</defs><g class="cam"><g class="bgl">${b.svg}</g><g class="itl"></g></g><g class="vfx"></g><g class="ovl"></g>`;
  const itl=svg.querySelector('.itl'),R={svg,st,sc,mode,items:[],T:timing132(sc),cam:svg.querySelector('.cam'),ovl:svg.querySelector('.ovl'),line:-1};
  sc.it.forEach((it,i)=>{const g=document.createElementNS(NS132,'g');g.setAttribute('class','it it-'+it.t);g.dataset.i=i;let inner='';
   if(it.t=='c'){inner=`<ellipse class="shd" cx="0" cy="0" rx="70" ry="12" fill="#000" opacity=".16"/><g class="mv"><g class="fl"><image class="f0" preserveAspectRatio="xMidYMax meet"/><image class="f1" preserveAspectRatio="xMidYMax meet" opacity="0"/></g></g>`}
@@ -4197,9 +4199,9 @@ let GID132=0;function build132(svg,st,sc,mode){const b0=bg132(sc.bg),gid='sk132_
   else{inner=`<g class="mv"><g class="fl"><text text-anchor="middle" font-size="72" font-weight="800" fill="${it.c||'#c2134f'}" stroke="#fff" stroke-width="14" stroke-linejoin="round" paint-order="stroke" font-family="inherit">${esc(it.v||'')}</text></g></g>`}
   g.innerHTML=inner;itl.append(g);const o={it,g,mv:g.querySelector('.mv'),fl:g.querySelector('.fl'),f0:g.querySelector('.f0'),f1:g.querySelector('.f1'),key:'',c:it.t=='c'?castOf132(st,it.ci):null};
   if(o.c)o.cd=cdat132(o.c);R.items.push(o);place132(o)});
- tick132(R,mode=='edit'?-1:0);return R}
+ tick132(R,mode=='edit'?-1:0);try{fx135(svg,sc)}catch{}return R}
 function place132(o){const it=o.it;o.g.setAttribute('transform',`translate(${it.x} ${it.y}) scale(${it.s||1})`);o.fl.setAttribute('transform',it.f?'scale(-1 1)':'')}
-function pose132(o,pose,pp,ex){const it=o.it,key=[pose,pp,ex,it.ht,it.hv,it.tl].join('|');if(o.key==key||!o.c)return;o.key=key;const d=CHDIM132(pp),opt={p:pose,pp,ex,ht:it.ht||0,hv:it.hv||0,tl:it.tl||0};
+function pose132(o,pose,pp,ex){if(o.cd?.rig)pp='';const it=o.it,key=[pose,pp,ex,it.ht,it.hv,it.tl].join('|');if(o.key==key||!o.c)return;o.key=key;const d=CHDIM132(pp),opt={p:pose,pp,ex,ht:it.ht||0,hv:it.hv||0,tl:it.tl||0};
  for(const[im,mo]of[[o.f0,0],[o.f1,1]]){im.setAttribute('href',ch132(o.cd,{...opt,mo}));im.setAttribute('x',d.ox);im.setAttribute('y',d.oy);im.setAttribute('width',d.w);im.setAttribute('height',d.h)}}
 const ease132=p=>p<0?0:p>1?1:p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
 /* t<0 means the still picture used while editing */
@@ -4237,13 +4239,13 @@ function say132(st,l,u){const c=castOf132(st,l.w),rate=VO132[c?.vo||'ak']?.[2]||
 /* ---------- playing: one scene (in the editor) or the whole cartoon ---------- */
 function play132(svg,st,list,opt={}){let i=0,R=null,t0=0,paused=false,pt=0,raf=0,aud=[],started=new Set(),dead=false;const U=opt.urls||{};
  const stopA=()=>{aud.forEach(a=>{try{a.pause()}catch{}});aud=[];try{speechSynthesis.cancel()}catch{}};
- const start=k=>{stopA();started=new Set();i=k;R=build132(svg,st,list[i],'play');R.capOff=opt.capOff;t0=performance.now();opt.onScene?.(i);if(opt.fade){svg.classList.remove('fd132');void svg.getBBox?.();svg.classList.add('fd132')}};
- const loop=()=>{if(dead)return;if(!paused){const t=(performance.now()-t0)/1000;tick132(R,t);
+ const start=k=>{stopA();started=new Set();i=k;R=build132(svg,st,list[i],'play');R.capOff=opt.capOff;t0=performance.now();opt.onScene?.(i);PH132.start.forEach(f=>{try{f(R,i,list,st,svg)}catch{}})};
+ const loop=()=>{if(dead)return;if(!paused){const t=(performance.now()-t0)/1000;tick132(R,t);PH132.tick.forEach(f=>{try{f(R,t,i)}catch{}});
    R.T.L.forEach((x,j)=>{if(t>=x.s&&!started.has(j)){started.add(j);const a=say132(st,x.l,U[x.l.ta]??VU132[x.l.ta]);if(a)aud.push(a)}});
-   opt.onTime?.(i,t,R.T.D);if(t>=R.T.D){if(i+1<list.length)start(i+1);else{stopA();opt.onEnd?.();return}}}raf=requestAnimationFrame(loop)};
+   opt.onTime?.(i,t,R.T.D);if(t>=R.T.D){if(i+1<list.length)start(i+1);else{stopA();PH132.stop.forEach(f=>{try{f()}catch{}});opt.onEnd?.();return}}}raf=requestAnimationFrame(loop)};
  start(opt.from||0);loop();
- return{stop(){dead=true;cancelAnimationFrame(raf);stopA()},pause(){if(paused)return;paused=true;pt=performance.now();aud.forEach(a=>{try{a.pause()}catch{}});try{speechSynthesis.pause()}catch{}},
-  resume(){if(!paused)return;paused=false;t0+=performance.now()-pt;aud.forEach(a=>{if(a.play&&!a.ended)a.play().catch(()=>{})});try{speechSynthesis.resume()}catch{}},get paused(){return paused},get R(){return R},
+ return{stop(){dead=true;cancelAnimationFrame(raf);stopA();PH132.stop.forEach(f=>{try{f()}catch{}})},pause(){if(paused)return;paused=true;pt=performance.now();PH132.pause.forEach(f=>{try{f()}catch{}});aud.forEach(a=>{try{a.pause()}catch{}});try{speechSynthesis.pause()}catch{}},
+  resume(){if(!paused)return;paused=false;t0+=performance.now()-pt;PH132.resume.forEach(f=>{try{f()}catch{}});aud.forEach(a=>{if(a.play&&!a.ended)a.play().catch(()=>{})});try{speechSynthesis.resume()}catch{}},get paused(){return paused},get R(){return R},
   set capOff(v){opt.capOff=v;if(R){R.capOff=v;R.line=-2}}}}
 /* typing Tamil with English letters: amma -> அம்ம, vanakkam -> வணக்கம் */
 function tg132(s){const V=[['aa','ஆ','ா'],['ii','ஈ','ீ'],['ee','ஈ','ீ'],['uu','ஊ','ூ'],['oo','ஊ','ூ'],['ai','ஐ','ை'],['au','ஔ','ௌ'],['ae','ஏ','ே'],['oa','ஓ','ோ'],['A','ஆ','ா'],['I','ஈ','ீ'],['U','ஊ','ூ'],['E','ஏ','ே'],['O','ஓ','ோ'],['a','அ',''],['i','இ','ி'],['u','உ','ு'],['e','எ','ெ'],['o','ஒ','ொ']];
@@ -4253,7 +4255,7 @@ function tg132(s){const V=[['aa','ஆ','ா'],['ii','ஈ','ீ'],['ee','ஈ','�
    const v2=V.find(x=>w.startsWith(x[0],i));if(v2){o+=L+v2[2];i+=v2[0].length}else o+=L+'்'}return o})}
 /* ---------- the studio screens ---------- */
 const CS132={st:null,si:0,sel:-1,tab:'cast',pcat:'nat',hist:[],fut:[],pv:null,mt:'add',tm:0};
-const uid132=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const freeX132=sc=>{const xs=sc.it.filter(i=>i.t=='c').map(i=>i.x);return[800,520,1080,320,1280,660,940].map(x=>[x,xs.length?Math.min(...xs.map(y=>Math.abs(y-x))):1e9]).sort((a,b)=>b[1]-a[1])[0][0]};const defS132=c=>+(.95*(c?.rig?(AGESC134[c.rig.age]||1):1)).toFixed(2);const uid132=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const kst132=()=>{const k=kid();if(!k)return[];k.cs132=k.cs132||[];return k.cs132};
 function newCast132(p){return{id:uid132(),nm:p.nm,me:p.me?1:0,lk:p.me?null:{...(p.lk||{})},dr:p.dr||0,vo:p.vo||'ak'}}
 function blankSc132(st,bg){const a=st.cast[0];return{bg:{...(bg||{p:'meadow',k:'day',w:''})},cam:'',tr:'fade',dur:0,bub:1,it:a?[{t:'c',ci:a.id,x:800,y:800,s:.95,f:0,ht:0,hv:0,tl:0,ex:'happy',a:'hi',en:'',xo:''}]:[],ln:[]}}
@@ -4272,17 +4274,23 @@ const cur132=()=>CS132.st.sc[CS132.si];
 const _vyOld132=typeof vyStudio=='function'?vyStudio:null;
 function studio132(){if(typeof need=='function'&&!need())return;hush();if($('#cs132'))return;document.body.insertAdjacentHTML('beforeend',`<div id="cs132" class="cs132" role="dialog" aria-modal="true" aria-label="${T('Cartoon studio','கார்ட்டூன் ஸ்டுடியோ')}"></div>`);document.body.classList.add('cs132on');home132()}
 function close132(){CS132.pv?.stop();CS132.pv=null;persist132();$('#cs132')?.remove();$('#csp132')?.remove();document.body.classList.remove('cs132on');CS132.st=null;kbShut?.()}
-function home132(){CS132.pv?.stop();CS132.pv=null;CS132.st=null;const o=$('#cs132'),L=kst132(),old=(kid()?.studio||[]).length;
- o.innerHTML=`<div class="csho"><header class="csh"><button class="csb" id="csx">${IK('back')} ${T('Back','பின்')}</button><h2>${IK('sparkles')} ${T('Cartoon studio','கார்ட்டூன் ஸ்டுடியோ')}</h2><span></span></header>
- <section class="cshero"><div><h1>${T('Make your own cartoon story','உங்கள் சொந்தக் கார்ட்டூன் கதை')}</h1><p>${T('Pick friends and a place, make them move, type what they say and hear it in Tamil.','நண்பர்கள், இடம் தேர்ந்தெடுங்கள். அவர்களை அசைய வையுங்கள். அவர்கள் பேசுவதை எழுதுங்கள், தமிழில் கேளுங்கள்.')}</p>
- <div class="row"><button class="go" id="csn">${IK('plus')} ${T('New cartoon','புதிய கார்ட்டூன்')}</button><button class="csb" id="cstx">${IK('pencil')} ${T('Start from my story words','என் கதையிலிருந்து தொடங்கு')}</button><button class="csb" id="csex">${IK('play')} ${T('Try an example','ஒரு மாதிரி')}</button></div></div>
- <div class="csheroa">${[1,0,3].map((i,j)=>`<img alt="" src="${ch132(cdat132(newCast132(CAST132[i])),{p:['wave','hi','cheer'][j],ex:'happy'})}">`).join('')}</div></section>
- <h3>${T('My cartoons','என் கார்ட்டூன்கள்')}</h3><div class="csgrid">${L.length?L.map((s,i)=>`<article class="cscard"><button class="csth" data-ed="${i}" aria-label="${T('Edit','திருத்து')}">${thumb132(s,s.sc[0])}</button><b>${esc(s.ti||T('My cartoon','என் கார்ட்டூன்'))}</b><small>${s.sc.length} ${T('scenes','காட்சிகள்')}</small><div class="row"><button class="go sm" data-pl="${i}">${IK('play')} ${T('Watch','பார்')}</button><button class="csb sm" data-ed="${i}">${IK('pencil')} ${T('Edit','திருத்து')}</button><button class="csb sm" data-cp="${i}" aria-label="${T('Copy','நகல்')}">${IK('copy')}</button><button class="csb sm" data-dl="${i}" aria-label="${T('Delete','நீக்கு')}">${IK('trash')}</button></div></article>`).join(''):`<p class="csem">${T('No cartoons yet. Start a new one!','இன்னும் இல்லை. புதியது தொடங்குங்கள்!')}</p>`}</div>
- ${old&&_vyOld132?`<p><button class="csb sm" id="csold">${T('Open my older stories','என் பழைய கதைகள்')}</button></p>`:''}</div>`;
- $('#csx').onclick=close132;$('#csn').onclick=()=>edit132(newStory132());$('#csex').onclick=()=>edit132(example132());$('#cstx').onclick=fromText132;
+function home132(){CS132.pv?.stop();CS132.pv=null;CS132.st=null;muStop135?.();const o=$('#cs132'),L=kst132(),old=(kid()?.studio||[]).length;
+ const ago=t=>{if(!t)return'';const d=(Date.now()-t)/864e5;return d<1?T('Today','இன்று'):d<2?T('Yesterday','நேற்று'):new Date(t).toLocaleDateString(T('en-GB','ta'),{day:'numeric',month:'short'})};
+ const hero=[[CAST132.find(c=>c.rig&&c.nm[0]=='Arun'),'wave'],[CAST132[0],'hi'],[CAST132.find(c=>c.rig&&c.nm[0]=='Thatha'),'cheer'],[CAST132[1],'clap']].filter(x=>x[0]);
+ o.innerHTML=`<div class="csho"><header class="csh csh2"><button class="csb" id="csx">${IK('back')}<span>${T('Back','பின்')}</span></button><div class="csbr"><span class="csbl">த</span><b>${T('Cartoon Studio','கார்ட்டூன் ஸ்டுடியோ')}</b></div><button class="go" id="csn2">${IK('plus')}<span>${T('New cartoon','புதிய கார்ட்டூன்')}</span></button></header>
+ <div class="cswrap"><section class="cshero"><div><span class="cskick">${T('For young storytellers','சிறு கதைசொல்லிகளுக்கு')}</span><h1>${T('Make your own cartoon story','உங்கள் சொந்தக் கார்ட்டூன் கதை')}</h1><p>${T('Choose characters and places, make them move, type what they say and hear it in Tamil voices.','கதாபாத்திரங்கள், இடங்களைத் தேர்ந்தெடுங்கள். அசைய வையுங்கள். அவர்கள் பேசுவதை எழுதி, தமிழ்க் குரலில் கேளுங்கள்.')}</p>
+ <div class="csstats"><span><b>${CAST132.length}</b> ${T('characters','கதாபாத்திரங்கள்')}</span><span><b>${BGP132.length+PL132.length}</b> ${T('places','இடங்கள்')}</span><span><b>${Object.keys(PR132).length}</b> ${T('animated props','அசையும் பொருட்கள்')}</span><span><b>${VOLIST134.length}</b> ${T('voices','குரல்கள்')}</span></div></div>
+ <div class="csheroa">${hero.map(([c,p])=>`<img alt="" src="${ch132(cdat132(newCast132(c)),{p,ex:'happy'})}">`).join('')}</div></section>
+ <h3 class="csh3">${T('Start a cartoon','கார்ட்டூன் தொடங்குங்கள்')}</h3><div class="cstpl">
+  <button id="csn"><span class="csti2 t1">${IK('plus')}</span><b>${T('Blank cartoon','புதிய கார்ட்டூன்')}</b><small>${T('Start from an empty scene','வெற்றுக் காட்சியிலிருந்து')}</small></button>
+  <button id="cstx"><span class="csti2 t2">${IK('pencil')}</span><b>${T('From my story words','என் கதையிலிருந்து')}</b><small>${T('Type a story, get scenes and voice','கதை எழுதுங்கள், காட்சிகள் தயார்')}</small></button>
+  <button id="csex"><span class="csti2 t3">${IK('play')}</span><b>${T('Example cartoon','மாதிரிக் கார்ட்டூன்')}</b><small>${T('Meena and the kite, ready to edit','மீனாவும் பட்டமும்')}</small></button></div>
+ <h3 class="csh3">${T('My cartoons','என் கார்ட்டூன்கள்')} <small>${L.length||''}</small></h3><div class="csgrid">${L.length?L.map((s,i)=>`<article class="cscard"><div class="csthw"><button class="csth" data-ed="${i}" aria-label="${T('Edit','திருத்து')} ${esc(s.ti||'')}">${thumb132(s,s.sc[0])}</button><button class="csplay" data-pl="${i}" aria-label="${T('Watch','பார்')}">${IK('play')}</button></div><div class="cscb"><b>${esc(s.ti||T('My cartoon','என் கார்ட்டூன்'))}</b><small>${s.sc.length} ${T('scenes','காட்சிகள்')}${s.at?' · '+ago(s.at):''}</small></div><div class="cscact"><button class="csb sm" data-ed="${i}">${IK('pencil')}<span>${T('Edit','திருத்து')}</span></button><span class="sp"></span><button class="csb ic sm" data-cp="${i}" title="${T('Make a copy','நகல் எடு')}" aria-label="${T('Make a copy','நகல் எடு')}">${IK('copy')}</button><button class="csb ic sm bad" data-dl="${i}" title="${T('Delete','நீக்கு')}" aria-label="${T('Delete','நீக்கு')}">${IK('trash')}</button></div></article>`).join(''):`<div class="csem"><span class="csti2 t1">${IK('sparkles')}</span><b>${T('No cartoons yet','இன்னும் கார்ட்டூன் இல்லை')}</b><small>${T('Your cartoons will appear here.','உங்கள் கார்ட்டூன்கள் இங்கே வரும்.')}</small></div>`}</div>
+ ${old&&_vyOld132?`<p class="csold"><button class="csb sm" id="csold">${T('Open my older stories','என் பழைய கதைகள்')}</button></p>`:''}</div></div>`;
+ $('#csx').onclick=close132;$('#csn').onclick=$('#csn2').onclick=()=>edit132(newStory132());$('#csex').onclick=()=>edit132(example132());$('#cstx').onclick=fromText132;
  if($('#csold'))$('#csold').onclick=()=>{close132();_vyOld132()};
  o.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>edit132(L[+b.dataset.ed]));o.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>watch132(L[+b.dataset.pl]));
- o.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const s=JSON.parse(JSON.stringify(L[+b.dataset.cp]));s.id=uid132();s.ti=(s.ti||'')+' 2';L.unshift(s);save();home132()});
+ o.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const s=JSON.parse(JSON.stringify(L[+b.dataset.cp]));s.id=uid132();s.ti=(s.ti||'')+' 2';s.at=Date.now();L.unshift(s);save();home132()});
  o.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{if(!confirm(T('Delete this cartoon?','இந்தக் கார்ட்டூனை நீக்கவா?')))return;L.splice(+b.dataset.dl,1);save();home132()})}
 function fromText132(){const o=$('#cs132');o.insertAdjacentHTML('beforeend',`<div class="csmod" id="cstxm"><div class="csmb"><h2>${T('Type your story','உங்கள் கதையை எழுதுங்கள்')}</h2><p>${T('Each sentence becomes a scene. தமிழ்மொழி அக்கா will read it.','ஒவ்வொரு வாக்கியமும் ஒரு காட்சி ஆகும். தமிழ்மொழி அக்கா வாசிப்பாங்க.')}</p>
  <textarea id="cstxa" rows="7" placeholder="ஒரு நாள் மீனா பூங்காவுக்குப் போனாள். அங்கே ஒரு அழகான மயில் இருந்தது..."></textarea><div class="row"><button class="csb" id="cskb1">${IK('keyboard')} ${T('Tamil keyboard','தமிழ் விசைப்பலகை')}</button><button class="csb" id="cstg1">அ ${T('English letters to Tamil','ஆங்கில எழுத்தைத் தமிழாக்கு')}</button></div>
@@ -4333,9 +4341,9 @@ function lib132(){const L=$('#cslb');if(!L)return;const st=CS132.st,sc=cur132(),
   <p class="csl1">${T('Sky colours','வான நிறங்கள்')}</p><div class="row"><label class="cscol">${T('Top','மேல்')}<input type="color" id="csc1" value="${b.c1||SKY132[b.k||'day'][2][0]}"></label><label class="cscol">${T('Bottom','கீழ்')}<input type="color" id="csc2" value="${b.c2||SKY132[b.k||'day'][2][1]}"></label><button class="csb sm" id="cscr">${T('Reset','மீட்டமை')}</button></div>`}
  else{h=`<h4>${T('Add words on the picture','படத்தில் எழுத்து சேர்')}</h4><div class="csgr1">${[['title','Big title','பெரிய தலைப்பு','ஒரு நாள்...','#c2134f'],['sign','Sign','அறிவிப்பு','பள்ளி','#1f4fa3'],['end','The end','முற்றும்','முற்றும்','#a3166a'],['sound','Sound word','ஒலி','டும் டும்!','#e2572b']].map(x=>`<button data-tx="${x[3]}" data-tc="${x[4]}"><b style="color:${x[4]}">${x[3]}</b><small>${T(x[1],x[2])}</small></button>`).join('')}</div>`}
  L.innerHTML=h;
- L.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{const n=sc.it.filter(i=>i.t=='c').length;addItem132({t:'c',ci:b.dataset.ac,x:[800,520,1080,320,1280][n%5],y:800,s:.95,f:n%2,ht:0,hv:0,tl:0,ex:'happy',a:'stand',en:'',xo:''})});
+ L.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{const n=sc.it.filter(i=>i.t=='c').length;addItem132({t:'c',ci:b.dataset.ac,x:freeX132(sc),y:800,s:defS132(castOf132(st,b.dataset.ac)),f:n%2,ht:0,hv:0,tl:0,ex:'happy',a:'stand',en:'',xo:''})});
  L.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>maker132(b.dataset.mk));if($('#csnew'))$('#csnew').onclick=()=>maker132(null);
- L.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const p=CAST132[+b.dataset.pc];chg132(st=>{let c=st.cast.find(x=>(p.me&&x.me)||(!p.me&&JSON.stringify(x.nm)==JSON.stringify(p.nm)));if(!c){c=newCast132(p);st.cast.push(c)}const s=cur132(),n=s.it.filter(i=>i.t=='c').length;s.it.push({t:'c',ci:c.id,x:[800,520,1080,320,1280][n%5],y:800,s:.95,f:n%2,ht:0,hv:0,tl:0,ex:'happy',a:'stand',en:'',xo:''});CS132.sel=s.it.length-1})});
+ L.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const p=CAST132[+b.dataset.pc];chg132(st=>{let c=st.cast.find(x=>(p.me&&x.me)||(!p.me&&JSON.stringify(x.nm)==JSON.stringify(p.nm)));if(!c){c=newCast132(p);st.cast.push(c)}const s=cur132(),n=s.it.filter(i=>i.t=='c').length;s.it.push({t:'c',ci:c.id,x:freeX132(s),y:800,s:defS132(c),f:n%2,ht:0,hv:0,tl:0,ex:'happy',a:'stand',en:'',xo:''});CS132.sel=s.it.length-1})});
  L.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{CS132.pcat=b.dataset.pk;lib132()});
  L.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const k=b.dataset.pr,sky=PR132[k][2]=='sky';addItem132({t:'p',k,x:300+Math.round(Math.random()*1000),y:sky?320:790,s:1,f:0})});
  L.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>chg132(()=>{cur132().bg={...BGP132[+b.dataset.bp][2]}}));
@@ -4345,7 +4353,12 @@ function lib132(){const L=$('#cslb');if(!L)return;const st=CS132.st,sc=cur132(),
 /* the panel for the chosen thing, or for the scene */
 function insp132(){const P=$('#csin');if(!P)return;const st=CS132.st,sc=cur132(),o=CS132.R?.items[CS132.sel];const chip=(k,v,l,on)=>`<button class="ch" data-k="${k}" data-v="${v}" aria-pressed="${!!on}">${l}</button>`;let h='';
  if(!o){const tm=CS132.R.T;h=`<h3>${T('Scene','காட்சி')} ${CS132.si+1}</h3><p class="csl1">${T('Camera','கேமரா')}</p><div class="cschips">${[['','Still','அசையாது'],['in','Zoom in','அருகே'],['out','Zoom out','தூரமாக'],['left','Move left','இடப்பக்கம்'],['right','Move right','வலப்பக்கம்']].map(x=>chip('cam',x[0],T(x[1],x[2]),(sc.cam||'')==x[0])).join('')}</div>
-  <p class="csl1">${T('Start of scene','காட்சித் தொடக்கம்')}</p><div class="cschips">${[['fade','Fade','மெல்ல'],['cut','Cut','உடனே']].map(x=>chip('tr',x[0],T(x[1],x[2]),(sc.tr||'fade')==x[0])).join('')}</div>
+  <p class="csl1">${T('Transition into this scene','காட்சி மாற்றம்')}</p><div class="cschips">${TR135.map(x=>chip('tr',x[0],T(x[1],x[2]),(sc.tr||'fade')==x[0])).join('')}</div>
+  <p class="csl1">${T('Video look','காட்சித் தோற்றம்')}</p><div class="cschips">${FX135.map(x=>chip('fx',x[0],T(x[1],x[2]),(sc.fx||'')==x[0])).join('')}</div>
+  <p class="csl1">${T('Background music','பின்னணி இசை')}</p><div class="cschips">${MU135.filter(x=>CS132.si||x[0]).map(x=>chip('mu',x[0],T(x[1],x[2]),(sc.mu||'')==x[0]||(!CS132.si&&!sc.mu&&x[0]=='off'))).join('')}</div><button class="csb sm" id="csmup">${IK('music')} ${T('Listen','கேள்')}</button>
+  <p class="csl1">${T('Sound effects','ஒலி விளைவுகள்')}</p>${(sc.sx||[]).length?`<ul class="cssx">${sc.sx.map((x,j)=>`<li><button class="csb ic sm" data-sxp="${j}" aria-label="${T('Play','இயக்கு')}">${IK('play')}</button><b>${T(SFX135[x.k]?.[0]||x.k,SFX135[x.k]?.[1]||x.k)}</b><span>${x.at.toFixed(1)}s</span><button class="csb ic sm" data-sxt="${j}" data-d="-.5" aria-label="${T('Sooner','முன்னதாக')}">−</button><button class="csb ic sm" data-sxt="${j}" data-d=".5" aria-label="${T('Later','பின்னர்')}">+</button><button class="csb ic sm bad" data-sxx="${j}" aria-label="${T('Remove','நீக்கு')}">${IK('trash')}</button></li>`).join('')}</ul>`:`<p class="csnote2">${T('Tap a sound to hear it, then + to add it to this scene.','ஒலியைத் தொட்டுக் கேளுங்கள், + அழுத்திச் சேருங்கள்.')}</p>`}
+  <div class="cschips">${SFXCAT135.map(c=>`<button class="ch" data-sxc="${c[0]}" aria-pressed="${(CS132.sxc||'fun')==c[0]}">${T(c[1],c[2])}</button>`).join('')}</div><div class="cssfx">${Object.entries(SFX135).filter(([,v])=>v[2]==(CS132.sxc||'fun')).map(([k,v])=>`<div class="cssfxi"><button data-sfp="${k}">${IK('volume-2')}<span>${T(v[0],v[1])}</span></button><button class="add" data-sfa="${k}" aria-label="${T('Add','சேர்')}">${IK('plus')}</button></div>`).join('')}</div>
+  <p class="csl1">${T('Storyteller voice','கதைசொல்லி குரல்')}</p><div class="csvo">${VOLIST134.map(k=>`<div class="csvoi ${(st.nv||'ak')==k?'on':''}"><button class="csvob" data-nv="${k}">${T(VO132[k][0],VO132[k][1])}</button><button class="csvop" data-vp="${k}" aria-label="${T('Hear this voice','இந்தக் குரலைக் கேள்')}">${IK('volume-2')}</button></div>`).join('')}</div>
   <p class="csl1">${T('Scene length','காட்சி நீளம்')}: <b>${tm.D.toFixed(1)} ${T('sec','வி')}</b></p><div class="row"><button class="csb sm" data-len="-1">−1</button><button class="csb sm" data-len="0">${T('Auto','தானாக')}</button><button class="csb sm" data-len="1">+1</button></div>
   <label class="cstg"><input type="checkbox" id="csbub" ${sc.bub!==0?'checked':''}> ${T('Show speech bubbles','பேச்சுக் குமிழ் காட்டு')}</label>
   <p class="csnote">${T('Tip: tap a character on the picture to make it move, change its face, or turn its head.','குறிப்பு: படத்தில் ஒரு கதாபாத்திரத்தைத் தொட்டு அசைவு, முகம், தலை திருப்பம் மாற்றலாம்.')}</p>`}
@@ -4361,6 +4374,12 @@ function insp132(){const P=$('#csin');if(!P)return;const st=CS132.st,sc=cur132()
  P.innerHTML=h;
  P.querySelectorAll('.ch[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;if(['ht','hv','tl','f'].includes(k))v=+v;chg132(()=>{if(o)cur132().it[CS132.sel][k]=v;else cur132()[k]=v});
   if(o&&o.it.t=='c'&&k=='a'){CS132.R.items[CS132.sel]&&peek132(CS132.sel)}});
+ if(!o){$('#csmup')&&($('#csmup').onclick=()=>{if(MP135.k){muStop135();return}const m=sc.mu||'';let k=m;if(!k){for(let j=CS132.si;j>=0;j--){if(st.sc[j].mu){k=st.sc[j].mu;break}}}muPlay135(k||'happy');setTimeout(muStop135,6000)});
+  P.querySelectorAll('[data-sxp]').forEach(b=>b.onclick=()=>sfx135(sc.sx[+b.dataset.sxp].k));P.querySelectorAll('[data-sfp]').forEach(b=>b.onclick=()=>sfx135(b.dataset.sfp));
+  P.querySelectorAll('[data-sfa]').forEach(b=>b.onclick=()=>{sfx135(b.dataset.sfa);chg132(()=>{const s2=cur132();s2.sx=s2.sx||[];const last=s2.sx.reduce((m,x)=>Math.max(m,x.at),0);s2.sx.push({k:b.dataset.sfa,at:s2.sx.length?Math.min(+(last+1).toFixed(1),Math.max(0,CS132.R.T.D-.5)):.5});s2.sx.sort((a,b)=>a.at-b.at)})});
+  P.querySelectorAll('[data-sxt]').forEach(b=>b.onclick=()=>chg132(()=>{const x=cur132().sx[+b.dataset.sxt];x.at=Math.max(0,Math.round((x.at+ +b.dataset.d)*2)/2)}));P.querySelectorAll('[data-sxx]').forEach(b=>b.onclick=()=>chg132(()=>{cur132().sx.splice(+b.dataset.sxx,1)}));
+  P.querySelectorAll('[data-sxc]').forEach(b=>b.onclick=()=>{CS132.sxc=b.dataset.sxc;insp132()});
+  P.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{chg132(st=>{st.nv=b.dataset.nv;st.sc.forEach(s=>s.ln.forEach(l=>{if(!l.w)l.d=0}))});sample134(b.dataset.nv)});P.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>sample134(b.dataset.vp,b))}
  P.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>chg132(()=>{const s=cur132(),n=+b.dataset.len;s.dur=n?Math.max(2,Math.round((CS132.R.T.D+n)*2)/2):0}));
  if($('#csbub'))$('#csbub').onchange=e=>chg132(()=>{cur132().bub=e.target.checked?1:0},false);
  if($('#cslook'))$('#cslook').onclick=()=>maker132(o.it.ci);
@@ -4376,13 +4395,14 @@ function peek132(i){const R=CS132.R,o=R?.items[i];if(!o||CS132.pv)return;let t0=
 const COL132=['#a3166a','#1f6fd6','#1d9a5b','#e2572b','#7a4ad6','#c28a00','#0f8f9a'];
 function words132(){const W=$('#csw');if(!W)return;const st=CS132.st,sc=cur132(),T2=CS132.R.T,D=T2.D,who=[['',T('Storyteller','கதைசொல்லி')],...st.cast.filter(c=>sc.it.some(i=>i.t=='c'&&i.ci==c.id)).map(c=>[c.id,nm132(c)])];
  const col=w=>w?COL132[(st.cast.findIndex(c=>c.id==w)+1)%COL132.length]:'#6b5a75';
- W.innerHTML=`<div class="cswh"><h3>${IK('mic-vocal')} ${T('Story words','கதை வார்த்தைகள்')}</h3><small>${T('Type what they say. Tap the speaker to hear it. It plays at that time in the scene.','அவர்கள் பேசுவதை எழுதுங்கள். ஒலிபெருக்கியைத் தொட்டுக் கேளுங்கள். காட்சியில் அந்த நேரத்தில் ஒலிக்கும்.')}</small></div>
- <div class="cstl" id="cstl" aria-hidden="true"><div class="cstlr">${[...Array(Math.ceil(D)+1)].map((_,i)=>`<i style="left:${i/D*100}%">${i}s</i>`).join('')}</div><div class="cstlb">${T2.L.map((x,i)=>`<span style="left:${x.s/D*100}%;width:${Math.max(1.5,x.d/D*100)}%;background:${col(x.l.w)}" title="${esc(x.l.ta)}">${esc(x.l.ta)}</span>`).join('')}</div><u class="cstlp" id="cstlp"></u></div>
- <ol class="csln">${sc.ln.map((l,i)=>`<li style="--c:${col(l.w)}"><div class="row"><select data-lw="${i}" aria-label="${T('Who says it','யார் சொல்வது')}">${who.map(w=>`<option value="${w[0]}" ${w[0]==(l.w||'')?'selected':''}>${esc(w[1])}</option>`).join('')}</select>
-  <select data-le="${i}" aria-label="${T('Feeling','உணர்வு')}"><option value="">${T('Feeling','உணர்வு')}</option>${Object.entries(EX132).map(([k,x])=>`<option value="${k}" ${l.ex==k?'selected':''}>${T(x[0],x[1])}</option>`).join('')}</select>
-  <span class="sp"></span><span class="csat">${T('at','நேரம்')} ${T2.L[i]?.s.toFixed(1)}s</span><button class="csb ic sm" data-lg="${i}" data-d="-.5" aria-label="${T('Sooner','முன்னதாக')}">−</button><button class="csb ic sm" data-lg="${i}" data-d=".5" aria-label="${T('Later','பின்னர்')}">+</button></div>
-  <div class="row"><textarea data-lt="${i}" rows="1" maxlength="300" placeholder="${T('Type here in Tamil… (or English letters, then tap அ)','இங்கே எழுதுங்கள்…')}">${esc(l.ta||'')}</textarea><button class="csb ic" data-lp="${i}" aria-label="${T('Hear it','கேள்')}">${IK('volume-2')}</button><button class="csb ic" data-lk="${i}" aria-label="${T('Tamil keyboard','தமிழ் விசைப்பலகை')}">${IK('keyboard')}</button><button class="csb ic" data-ltg="${i}" aria-label="${T('English letters to Tamil','தமிழ் எழுத்தாக்கு')}">அ</button><button class="csb ic" data-lu="${i}" aria-label="${T('Move up','மேலே')}">${IK('up')}</button><button class="csb ic bad" data-lx="${i}" aria-label="${T('Delete','நீக்கு')}">${IK('trash')}</button></div><small class="csvs" id="csvs${i}">${l.d?`${IK('circle-check')} ${T('Voice ready','குரல் தயார்')} · ${l.d}s`:''}</small></li>`).join('')}</ol>
- <div class="row"><button class="go" id="csadl">${IK('plus')} ${T('Add a line','வரி சேர்')}</button><button class="csb" id="csmkall">${IK('volume-2')} ${T('Make all voices','எல்லாக் குரலும் உருவாக்கு')}</button></div>`;
+ W.innerHTML=`<div class="cswh"><div><h3>${IK('mic-vocal')} ${T('Story words and voices','கதை வார்த்தைகளும் குரல்களும்')}</h3><small>${T('Type what each one says. It plays at its time in the scene.','ஒவ்வொருவரும் பேசுவதை எழுதுங்கள். காட்சியில் அதன் நேரத்தில் ஒலிக்கும்.')}</small></div><span class="sp"></span><button class="csb sm" id="csmkall">${IK('volume-2')}<span>${T('Make all voices','எல்லாக் குரலும் உருவாக்கு')}</span></button></div>
+ <div class="cstl" id="cstl" aria-hidden="true"><div class="cstlr">${[...Array(Math.ceil(D)+1)].map((_,i)=>`<i style="left:${i/D*100}%">${i}s</i>`).join('')}</div><div class="cstlb">${T2.L.map((x,i)=>`<span style="left:${x.s/D*100}%;width:${Math.max(1.5,x.d/D*100)}%;background:${col(x.l.w)}" title="${esc(x.l.ta)}">${esc(x.l.ta)}</span>`).join('')}</div><div class="cstlx">${(sc.sx||[]).map(x=>`<i style="left:${x.at/D*100}%" title="${esc(T(SFX135[x.k]?.[0]||'',SFX135[x.k]?.[1]||''))}">${IK('volume-2')}</i>`).join('')}</div><u class="cstlp" id="cstlp"></u></div>
+ <ol class="csln">${sc.ln.map((l,i)=>{const sp=castOf132(st,l.w);return`<li style="--c:${col(l.w)}"><div class="cslh"><span class="csav">${sp?`<img alt="" src="${ch132(cdat132(sp),{hd:1,ex:'happy'})}">`:IK('book-open')}</span><select data-lw="${i}" aria-label="${T('Who says it','யார் சொல்வது')}">${who.map(w=>`<option value="${w[0]}" ${w[0]==(l.w||'')?'selected':''}>${esc(w[1])}</option>`).join('')}</select>
+  <select data-le="${i}" aria-label="${T('Feeling','உணர்வு')}"><option value="">${T('Feeling: normal','உணர்வு: இயல்பு')}</option>${Object.entries(EX132).filter(([k])=>k!='normal').map(([k,x])=>`<option value="${k}" ${l.ex==k?'selected':''}>${T(x[0],x[1])}</option>`).join('')}</select>
+  <span class="sp"></span><span class="cstime" title="${T('When it starts','தொடங்கும் நேரம்')}"><button data-lg="${i}" data-d="-.5" aria-label="${T('Sooner','முன்னதாக')}">−</button><b>${IK('timer')} ${T2.L[i]?.s.toFixed(1)}s</b><button data-lg="${i}" data-d=".5" aria-label="${T('Later','பின்னர்')}">+</button></span></div>
+  <textarea data-lt="${i}" rows="1" maxlength="300" placeholder="${T('Type what they say in Tamil… (or English letters, then tap அ)','அவர்கள் பேசுவதைத் தமிழில் எழுதுங்கள்…')}">${esc(l.ta||'')}</textarea>
+  <div class="cslf"><small class="csvs" id="csvs${i}">${l.d?`${IK('circle-check')} ${T('Voice ready','குரல் தயார்')} · ${l.d}s`:''}</small><span class="sp"></span><div class="cstools"><button data-lp="${i}" title="${T('Make and hear the voice','குரலை உருவாக்கிக் கேள்')}" aria-label="${T('Hear it','கேள்')}">${IK('volume-2')}</button><button data-lk="${i}" title="${T('Tamil keyboard','தமிழ் விசைப்பலகை')}" aria-label="${T('Tamil keyboard','தமிழ் விசைப்பலகை')}">${IK('keyboard')}</button><button data-ltg="${i}" title="${T('English letters to Tamil','தமிழ் எழுத்தாக்கு')}" aria-label="${T('English letters to Tamil','தமிழ் எழுத்தாக்கு')}"><b>அ</b></button><button data-lu="${i}" ${i?'':'disabled'} title="${T('Move up','மேலே')}" aria-label="${T('Move up','மேலே')}">${IK('up')}</button><button class="bad" data-lx="${i}" title="${T('Delete line','வரியை நீக்கு')}" aria-label="${T('Delete line','வரியை நீக்கு')}">${IK('trash')}</button></div></div></li>`}).join('')}</ol>
+ <button class="csadl" id="csadl">${IK('plus')} ${T('Add a line','வரி சேர்')}</button>`;
  W.querySelectorAll('[data-lw]').forEach(s=>s.onchange=()=>chg132(()=>{cur132().ln[+s.dataset.lw].w=s.value}));W.querySelectorAll('[data-le]').forEach(s=>s.onchange=()=>chg132(()=>{cur132().ln[+s.dataset.le].ex=s.value},false));
  W.querySelectorAll('[data-lt]').forEach(t=>{const i=+t.dataset.lt,fit=()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};fit();t.oninput=()=>{fit();const l=cur132().ln[i];l.ta=t.value;l.d=0;$('#csvs'+i).textContent='';persist132()};t.onchange=()=>{CS132.hist.push(JSON.stringify(CS132.st));setTimeout(()=>{if(!CS132.st||CS132.pv)return;CS132.R=build132($('#cssv'),CS132.st,cur132(),'edit');selbox132();words132();scenes132()},260)}});
  W.querySelectorAll('[data-lp]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.lp,l=cur132().ln[i];if(!l.ta?.trim())return W.querySelector(`[data-lt="${i}"]`).focus();const vs=$('#csvs'+i);vs.textContent=T('Making the voice…','குரல் உருவாகிறது…');b.disabled=true;const u=await mkVoice132(CS132.st,l);b.disabled=false;persist132();say132(CS132.st,l,u);
@@ -4399,14 +4419,15 @@ async function readyVoices132(st,list,msg){const L=list.flatMap(s=>s.ln).filter(
 /* ---------- scenes strip ---------- */
 function thumb132(st,sc){if(!sc)return'';const b=bg132(sc.bg),id='t'+Math.random().toString(36).slice(2,7);
  return`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${b.defs.replace('sk132',id)}</defs>${b.svg.replace(/url\(#sk132\)/g,`url(#${id})`).replace(/class="a-[a-z0-9]+"/g,'')}${sc.it.map(it=>{const tr=`translate(${it.x} ${it.y}) scale(${it.s||1})`;
-  if(it.t=='c'){const c=castOf132(st,it.ci);if(!c)return'';const A=ACTM132[it.a]||ACTM132.stand,pp=A[5]||'',d=CHDIM132(pp);return`<g transform="${tr}"><g transform="${it.f?'scale(-1 1)':''}"><image href="${ch132(cdat132(c),{p:(A[3]||[''])[0]||(it.a=='walk'||it.a=='run'?'stepl':''),pp,ex:it.ex,ht:it.ht||0,hv:it.hv||0,tl:it.tl||0})}" x="${d.ox}" y="${d.oy}" width="${d.w}" height="${d.h}"/></g></g>`}
+  if(it.t=='c'){const c=castOf132(st,it.ci);if(!c)return'';const A=ACTM132[it.a]||ACTM132.stand,pp=c.rig?'':A[5]||'',d=CHDIM132(pp);return`<g transform="${tr}"><g transform="${it.f?'scale(-1 1)':''}"><image href="${ch132(cdat132(c),{p:(A[3]||[''])[0]||(it.a=='walk'||it.a=='run'?'stepl':''),pp,ex:it.ex,ht:it.ht||0,hv:it.hv||0,tl:it.tl||0})}" x="${d.ox}" y="${d.oy}" width="${d.w}" height="${d.h}"/></g></g>`}
   if(it.t=='p')return`<g transform="${tr}${it.f?' scale(-1 1)':''}">${(PR132[it.k]||[])[3]?.replace(/class="a-[a-z0-9]+"/g,'')||''}</g>`;return`<g transform="${tr}"><text text-anchor="middle" font-size="72" font-weight="800" fill="${it.c}" stroke="#fff" stroke-width="12" paint-order="stroke">${esc(it.v||'')}</text></g>`}).join('')}</svg>`}
-function scenes132(){const F=$('#csscn');if(!F)return;const st=CS132.st;
- F.innerHTML=`${st.sc.map((s,i)=>`<div class="cssc ${i==CS132.si?'on':''}"><button class="csscb" data-si="${i}" aria-label="${T('Scene','காட்சி')} ${i+1}">${thumb132(st,s)}<i>${i+1}</i></button>${i==CS132.si?`<div class="csscx"><button data-sl="${i}" aria-label="${T('Move left','இடம் நகர்த்து')}">${IK('chevron-right')}</button><button data-sd="${i}" aria-label="${T('Copy scene','காட்சி நகல்')}">${IK('copy')}</button><button data-sx="${i}" aria-label="${T('Delete scene','காட்சி நீக்கு')}">${IK('trash')}</button></div>`:''}</div>`).join('')}<button class="csscn1" id="csadd">${IK('plus')}<span>${T('New scene','புதிய காட்சி')}</span></button>`;
+function scenes132(){const F=$('#csscn');if(!F)return;const st=CS132.st,n=st.sc.length;
+ F.innerHTML=`<div class="csscl"><b>${T('Scenes','காட்சிகள்')}</b><small>${n} · ${st.sc.reduce((a,s)=>a+timing132(s).D,0).toFixed(0)}s</small></div>${st.sc.map((s,i)=>`<div class="cssc ${i==CS132.si?'on':''}"><button class="csscb" data-si="${i}" aria-label="${T('Scene','காட்சி')} ${i+1}">${thumb132(st,s)}<i>${i+1}</i><em>${timing132(s).D.toFixed(1)}s</em></button>${i==CS132.si?`<div class="csscx" role="toolbar" aria-label="${T('Scene tools','காட்சிக் கருவிகள்')}"><button data-sl="${i}" ${i?'':'disabled'} title="${T('Move left','இடம் நகர்த்து')}" aria-label="${T('Move left','இடம் நகர்த்து')}">${IK('chevron-right')}</button><button data-sr="${i}" ${i<n-1?'':'disabled'} title="${T('Move right','வலம் நகர்த்து')}" aria-label="${T('Move right','வலம் நகர்த்து')}">${IK('chevron-right')}</button><i></i><button data-sd="${i}" title="${T('Duplicate scene','காட்சியை நகலெடு')}" aria-label="${T('Duplicate scene','காட்சியை நகலெடு')}">${IK('copy')}</button><button class="bad" data-sx="${i}" ${n>1?'':'disabled'} title="${T('Delete scene','காட்சியை நீக்கு')}" aria-label="${T('Delete scene','காட்சியை நீக்கு')}">${IK('trash')}</button></div>`:''}</div>`).join('')}<button class="csscn1" id="csadd">${IK('plus')}<span>${T('Add scene','காட்சி சேர்')}</span></button>`;
  F.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>{CS132.si=+b.dataset.si;CS132.sel=-1;draw132()});
  F.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>chg132(st=>{const i=+b.dataset.sd;st.sc.splice(i+1,0,JSON.parse(JSON.stringify(st.sc[i])));st.sc[i+1].ln=[];CS132.si=i+1}));
  F.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{if(st.sc.length<2)return;if(!confirm(T('Delete this scene?','இந்தக் காட்சியை நீக்கவா?')))return;chg132(st=>{st.sc.splice(+b.dataset.sx,1);CS132.si=Math.max(0,CS132.si-1);CS132.sel=-1})});
  F.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sl;if(!i)return;chg132(st=>{[st.sc[i-1],st.sc[i]]=[st.sc[i],st.sc[i-1]];CS132.si=i-1})});
+ F.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sr;if(i>=st.sc.length-1)return;chg132(st=>{[st.sc[i+1],st.sc[i]]=[st.sc[i],st.sc[i+1]];CS132.si=i+1})});
  $('#csadd').onclick=()=>chg132(st=>{const p=st.sc[st.sc.length-1],n=blankSc132(st,p?.bg);if(p){n.it=p.it.filter(i=>i.t=='c').map(i=>({...i,en:'',xo:'',a:'stand'}))}st.sc.push(n);CS132.si=st.sc.length-1;CS132.sel=-1});
  F.querySelector('.cssc.on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
 /* ---------- play one scene inside the editor ---------- */
@@ -4416,13 +4437,13 @@ async function previewScene132(){const b=$('#csps');if(CS132.pv){CS132.pv.stop()
  CS132.pv=play132($('#cssv'),st,[sc],{urls:U,onTime:(i,t,D)=>{if(p)p.style.left=Math.min(100,t/D*100)+'%'},onEnd:()=>{CS132.pv=null;setTimeout(draw132,300)}})}
 /* ---------- character maker ---------- */
 function maker132(id){const st=CS132.st;let c=id?castOf132(st,id):null;const isNew=!c;const w=c?JSON.parse(JSON.stringify(c)):newCast132({nm:T('My friend','என் நண்பர்'),lk:{},dr:1,vo:'ch'});
- if(w.me){const d=cdat132(w);w.lk={...d.lk};w.dr=d.dr;w.me=0}w.lk={...DEF,...(w.lk||{})};if(Array.isArray(w.nm))w.nm=T(w.nm[0],w.nm[1]);
+ if(w.me){const d=cdat132(w);w.lk={...d.lk};w.dr=d.dr;w.me=0}if(w.vo=='ch')w.vo='kg';if(w.vo=='gm')w.vo='ow';w.lk={...DEF,...(w.lk||{})};if(Array.isArray(w.nm))w.nm=T(w.nm[0],w.nm[1]);
  $('#cs132').insertAdjacentHTML('beforeend',`<div class="csmod" id="csmk"><div class="csmb csmkb"><div class="csmkp"><img id="csmki" alt=""><div class="cschips" id="csmkpa">${['hi','wave','cheer','think','dc1'].map(p=>`<button class="ch" data-pv="${p}">${T(...({hi:['Hi','ஹாய்'],wave:['Wave','கையசை'],cheer:['Cheer','ஆரவாரம்'],think:['Think','யோசி'],dc1:['Dance','நடனம்']})[p])}</button>`).join('')}</div></div><div class="csmko" id="csmko"></div>
  <div class="row end csmkf"><button class="csb" id="csmkc">${T('Cancel','ரத்து')}</button><button class="go" id="csmks">${IK('circle-check')} ${T('Save character','சேமி')}</button></div></div></div>`);
  let pv='hi';const ch=(k,v,l,on,st2='')=>`<button class="ch${st2?' sw':''}" data-k="${k}" data-v="${v}" ${st2?`style="background:${st2}"`:''} aria-pressed="${!!on}" ${st2?`aria-label="${l}"`:''}>${st2?'':l}</button>`;
  const set=(t,h)=>`<p class="csl1">${t}</p><div class="cschips">${h}</div>`;
  const paint=()=>{$('#csmki').src=ch132(w,{p:pv,ex:'happy'});const l=w.lk;
-  $('#csmko').innerHTML=`<label>${T('Name','பெயர்')}<input id="csmkn" maxlength="24" value="${esc(w.nm||'')}"></label>`+set(T('Voice','குரல்'),Object.entries(VO132).map(([k,v])=>ch('vo',k,T(v[0],v[1]),w.vo==k)).join(''))
+  $('#csmko').innerHTML=`<label>${T('Name','பெயர்')}<input id="csmkn" maxlength="24" value="${esc(w.nm||'')}"></label>`+`<p class="csl1">${T('Voice','குரல்')}</p><div class="csvo">${VOLIST134.map(k=>`<div class="csvoi ${w.vo==k?'on':''}"><button class="csvob" data-vo="${k}">${T(VO132[k][0],VO132[k][1])}</button><button class="csvop" data-vp="${k}" aria-label="${T('Hear this voice','இந்தக் குரலைக் கேள்')}">${IK('volume-2')}</button></div>`).join('')}</div>`
   +set(T('Skin','தோல் நிறம்'),SKIN.map((s,i)=>ch('sk',i,'Skin '+(i+1),l.sk==i,s[0])).join(''))
   +set(T('Hair','முடி'),[['braid','One plait','ஒற்றைப் பின்னல்'],['two','Two plaits','இரட்டைப் பின்னல்'],['bun','Bun','கொண்டை'],['open','Open','விரித்த முடி']].map(x=>ch('hr',x[0],T(x[1],x[2]),l.hr==x[0])).join(''))
   +set(T('Hair colour','முடி நிறம்'),['#1c1016','#3b2015','#6b3a1e','#7a1f2b','#2b2f6b','#9b9590','#e2b04a'].map(c=>ch('hc',c,c,l.hc==c,c)).join(''))
@@ -4435,12 +4456,12 @@ function maker132(id){const st=CS132.st;let c=id?castOf132(st,id):null;const isN
   +set(T('Pottu','பொட்டு'),[['dot','Round','வட்டம்'],['line','Long','நீளம்'],['none','None','இல்லை']].map(x=>ch('po',x[0],T(x[1],x[2]),l.po==x[0])).join(''))
   +set(T('Earrings','காதணி'),[[1,'Jhumka','ஜிமிக்கி'],[2,'Hoops','வளையம்'],[3,'Studs','தோடு'],[0,'None','இல்லை']].map(x=>ch('er',x[0],T(x[1],x[2]),l.er==x[0])).join(''))
   +set(T('Extras','கூடுதல்'),ch('gl',l.gl?0:1,T('Glasses','கண்ணாடி'),!!l.gl)+ch('no',l.no?0:1,T('Nose stud','மூக்குத்தி'),!!l.no)+ch('ne',l.ne?0:1,T('Long necklace','நீள மாலை'),!!l.ne));
-  const M=$('#csmko');M.querySelector('#csmkn').oninput=e=>{w.nm=e.target.value};
+  const M=$('#csmko');M.querySelector('#csmkn').oninput=e=>{w.nm=e.target.value};M.querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>{w.vo=b.dataset.vo;M.querySelectorAll('.csvoi').forEach(x=>x.classList.toggle('on',x.contains(b)));sample134(w.vo,b.nextElementSibling)});M.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>sample134(b.dataset.vp,b));
   M.querySelectorAll('.ch[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;if(k=='vo')w.vo=v;else if(k=='dr'){w.dr=+v;w.lk.col=null}else if(k=='mk')Object.assign(w.lk,MKUP[+v][2]);else w.lk[k]=['sk','er','gl','no','ne'].includes(k)?+v:v;const y=M.scrollTop;paint();$('#csmko').scrollTop=y});
   M.querySelectorAll('[data-ci]').forEach(b=>b.onchange=()=>{const c2=[...(w.lk.col||[null,null,null])];c2[b.dataset.ci]=b.value;w.lk.col=c2;$('#csmki').src=ch132(w,{p:pv,ex:'happy'})});$('#csmkcr').onclick=()=>{w.lk.col=null;paint()}};
  paint();$('#csmkpa').querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{pv=b.dataset.pv;$('#csmki').src=ch132(w,{p:pv,ex:'happy'})});
  $('#csmkc').onclick=()=>$('#csmk').remove();
- $('#csmks').onclick=()=>{w.nm=(w.nm||'').trim()||T('My friend','என் நண்பர்');chg132(st=>{if(isNew){st.cast.push(w);const s=cur132(),n=s.it.filter(i=>i.t=='c').length;s.it.push({t:'c',ci:w.id,x:[800,520,1080,320,1280][n%5],y:800,s:.95,f:n%2,ht:0,hv:0,tl:0,ex:'happy',a:'hi',en:'',xo:''});CS132.sel=s.it.length-1}else{const i=st.cast.findIndex(x=>x.id==w.id);st.cast[i]=w}});$('#csmk').remove()}}
+ $('#csmks').onclick=()=>{w.nm=(w.nm||'').trim()||T('My friend','என் நண்பர்');chg132(st=>{if(isNew){st.cast.push(w);const s=cur132(),n=s.it.filter(i=>i.t=='c').length;s.it.push({t:'c',ci:w.id,x:freeX132(s),y:800,s:.95,f:n%2,ht:0,hv:0,tl:0,ex:'happy',a:'hi',en:'',xo:''});CS132.sel=s.it.length-1}else{const i=st.cast.findIndex(x=>x.id==w.id);st.cast[i]=w}});$('#csmk').remove()}}
 /* ---------- watch the whole cartoon ---------- */
 async function watch132(st,from=0){if(!st?.sc?.length)return;$('#csp132')?.remove();CS132.pv?.stop();CS132.pv=null;
  document.body.insertAdjacentHTML('beforeend',`<div id="csp132" class="csp132" role="dialog" aria-modal="true" aria-label="${esc(st.ti||T('My cartoon','என் கார்ட்டூன்'))}"><div class="cspw"><svg id="cspv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"></svg><div class="cspload" id="cspl"><b>${esc(st.ti||T('My cartoon','என் கார்ட்டூன்'))}</b><span id="cspm">${T('Getting voices ready…','குரல்கள் தயாராகின்றன…')}</span></div></div>
@@ -4549,19 +4570,21 @@ const face133=(o={})=>ch132(cdat132({me:1}),{hd:1,live:1,...o});
 async function api133(body){const r=await fetch(CHAT117,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+TK78,apikey:TK78},body:JSON.stringify({mode:'tutor',age:['3-5','6-8','9-12'][age()]||'6-8',topic:LT133.topic,h:LT133.h.slice(-8),...body})});
  const j=await r.json().catch(()=>({}));if(j.tutor)return j.tutor;if(j.reply)return{said:body.q||'',bad:[],fix:'',good:[],ok:true,reply:j.reply,en:'',mood:'happy'};throw new Error(j.error||'no reply')}
 function open133(topic){if(typeof need=='function'&&!need())return;hush();$('#lt133')?.remove();LT133.on=true;LT133.h=[];LT133.expect='';LT133.turn=0;LT133.good=0;LT133.run++;LT133.topic='';
+ const kn=(kid()&&typeof nameOf=='function')?nameOf(kid()):T('Me','நான்');
  document.body.insertAdjacentHTML('beforeend',`<div id="lt133" class="lt133" role="dialog" aria-modal="true" aria-label="${T('Talk with தமிழ்மொழி அக்கா','தமிழ்மொழி அக்காவுடன் பேசுங்கள்')}"><div class="ltw">
- <header class="lth"><button class="ltib" id="ltx" aria-label="${T('Close','மூடு')}">${IK('back')}</button><div class="ltpg" aria-hidden="true"><u id="ltpg"></u></div><span class="ltst" id="ltsc">${IK('star')} 0</span></header>
- <div class="ltv"><div class="lta" id="lta"><img class="f0 on" alt="" src="${face133({ex:'happy',tl:1})}"><img class="f0" alt=""><img class="f1" alt="" src="${face133({ex:'happy',tl:1,mo:'talk'})}"><i class="ltok">${IK('circle-check')}</i></div>
-  <div class="ltk" id="ltk"><video id="ltvid" playsinline muted autoplay></video><div class="ltkph" id="ltkph"><img alt="" src="${ch132(cdat132({me:1}),{hd:1,ex:'happy'})}" style="opacity:0"><span class="ltkme">${esc((kid()&&typeof nameOf=='function')?nameOf(kid()):T('Me','நான்'))}</span><button class="ltib wide" id="ltcam">${IK('eye')} ${T('Camera on','கேமரா')}</button><small>${T('Your video stays on this device.','உங்கள் காணொளி இந்தச் சாதனத்திலேயே இருக்கும்.')}</small></div></div></div>
+ <header class="lth"><button class="ltib" id="ltx" aria-label="${T('Close','மூடு')}">${IK('back')}</button><div class="ltti"><b>${T('Talk with தமிழ்மொழி அக்கா','தமிழ்மொழி அக்காவுடன் பேசு')}</b><small id="lttp">${T('Live Tamil practice','நேரடித் தமிழ்ப் பயிற்சி')}</small></div><div class="ltdots" id="ltdots" aria-hidden="true">${'<i></i>'.repeat(10)}</div><span class="ltst" id="ltsc">${IK('star')} 0</span></header>
+ <div class="ltv"><div class="lta" id="lta"><img class="f0 on" alt="" src="${face133({ex:'happy',tl:1})}"><img class="f0" alt=""><img class="f1" alt="" src="${face133({ex:'happy',tl:1,mo:'talk'})}"><i class="ltok">${IK('circle-check')}</i><span class="ltlab"><i class="ltlive"></i>தமிழ்மொழி அக்கா</span></div>
+  <div class="ltk" id="ltk"><video id="ltvid" playsinline muted autoplay></video><div class="ltkph" id="ltkph"><span class="ltini">${esc(String(kn).trim().slice(0,1).toUpperCase())}</span><b class="ltkme">${esc(kn)}</b><small>${T('Camera is off. Your video stays on this device.','கேமரா அணைந்துள்ளது. உங்கள் காணொளி இந்தச் சாதனத்திலேயே இருக்கும்.')}</small></div><span class="ltlab">${esc(kn)}</span></div></div>
  <div class="ltt" id="ltt"></div>
- <div class="ltb"><p class="lts" id="lts" role="status"></p><div class="ltrow"><form class="ltty" id="ltty"><input id="ltin" autocomplete="off" maxlength="200" placeholder="${T('Or type here…','அல்லது இங்கே எழுதுங்கள்…')}" aria-label="${T('Type your answer','உங்கள் பதிலை எழுதுங்கள்')}"><button class="ltib" aria-label="${T('Send','அனுப்பு')}">${IK('paper-plane')}</button></form><button class="ltmic" id="ltmic" aria-label="${T('Speak','பேசுங்கள்')}">${IK('mic')}</button></div></div></div></div>`);
+ <div class="ltb"><p class="lts" id="lts" role="status"></p><form class="ltty" id="ltty" hidden><input id="ltin" autocomplete="off" maxlength="200" placeholder="${T('Type your answer…','உங்கள் பதிலை எழுதுங்கள்…')}" aria-label="${T('Type your answer','உங்கள் பதிலை எழுதுங்கள்')}"><button class="ltib" aria-label="${T('Send','அனுப்பு')}">${IK('paper-plane')}</button></form>
+ <div class="ltctl"><button class="ltcb" id="ltkb" aria-label="${T('Type instead','எழுதிப் பதில்')}" title="${T('Type instead','எழுதிப் பதில்')}">${IK('keyboard')}</button><button class="ltmic" id="ltmic" aria-label="${T('Speak','பேசுங்கள்')}">${IK('mic')}</button><button class="ltcb" id="ltcam" aria-label="${T('Camera','கேமரா')}" title="${T('Camera','கேமரா')}">${IK('camera')}</button><button class="ltcb end" id="ltend" aria-label="${T('End talk','பேச்சை முடி')}" title="${T('End talk','பேச்சை முடி')}">${IK('x')}</button></div></div></div></div>`);
  document.body.classList.add('lt133on');
- $('#ltx').onclick=close133;$('#ltcam').onclick=cam133;$('#ltmic').onclick=()=>{if(stopHear&&LT133.listening){stopHear();return}listen133()};
+ $('#ltx').onclick=close133;$('#ltend').onclick=close133;$('#ltcam').onclick=cam133;$('#ltkb').onclick=()=>{const f=$('#ltty');f.hidden=!f.hidden;$('#ltkb').classList.toggle('on',!f.hidden);if(!f.hidden)$('#ltin').focus()};$('#ltmic').onclick=()=>{if(stopHear&&LT133.listening){stopHear();return}listen133()};
  $('#ltty').onsubmit=e=>{e.preventDefault();const v=$('#ltin').value.trim();if(!v)return $('#ltin').focus();$('#ltin').value='';send133(v)};
  if(topic)start133(topic);else topics133()}
 function close133(){LT133.on=false;LT133.run++;try{stopHear?.()}catch{}LT133.aud?.pause?.();try{speechSynthesis.cancel()}catch{}LT133.cam?.getTracks().forEach(t=>t.stop());LT133.cam=null;$('#lt133')?.remove();document.body.classList.remove('lt133on')}
-async function cam133(){const b=$('#ltcam');if(LT133.cam){LT133.cam.getTracks().forEach(t=>t.stop());LT133.cam=null;$('#ltk').classList.remove('on');b.innerHTML=`${IK('eye')} ${T('Camera on','கேமரா')}`;return}
- try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640}},audio:false});LT133.cam=s;const v=$('#ltvid');v.srcObject=s;v.play().catch(()=>{});$('#ltk').classList.add('on')}catch{status133(T('The camera is off or blocked. You can still talk!','கேமரா இல்லை. நீங்கள் பேசலாம்!'))}}
+async function cam133(){const b=$('#ltcam');if(LT133.cam){LT133.cam.getTracks().forEach(t=>t.stop());LT133.cam=null;$('#ltk').classList.remove('on');b.classList.remove('on');return}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640}},audio:false});LT133.cam=s;const v=$('#ltvid');v.srcObject=s;v.play().catch(()=>{});$('#ltk').classList.add('on');b.classList.add('on')}catch{status133(T('The camera is off or blocked. You can still talk!','கேமரா இல்லை. நீங்கள் பேசலாம்!'))}}
 function topics133(){$('#ltt').innerHTML=`<div class="ltpick"><h2>${T('What shall we talk about?','எதைப் பற்றிப் பேசலாம்?')}</h2><p>${T('தமிழ்மொழி அக்கா talks with you in Tamil. If a word goes wrong, she shows the right way in green.','தமிழ்மொழி அக்கா உங்களுடன் தமிழில் பேசுவாங்க. தவறு இருந்தால், சரியானதைப் பச்சையில் காட்டுவாங்க.')}</p><div class="ltgr">${TT133.map(t=>`<button data-tp="${t[0]}">${tile(t[3],TT133.indexOf(t))}<b>${T(t[1],t[2])}</b></button>`).join('')}</div></div>`;
  status133('');$('#ltt').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const t=TT133.find(x=>x[0]==b.dataset.tp);start133(t[2]+' ('+t[1]+')')});mood133('happy')}
 function status133(t,cls=''){const s=$('#lts');if(s){s.textContent=t;s.className='lts '+cls}}
@@ -4570,18 +4593,18 @@ function mood133(m){const a=$('#lta');if(!a)return;const o={happy:{ex:'happy',tl
  const swap=()=>{nx.classList.add('on');cur.classList.remove('on')};nx.complete?swap():(nx.onload=swap);a.querySelector('.f1').src=face133({...o,ex:o.ex=='laugh'||o.ex=='normal'?'happy':o.ex,mo:'talk'})}
 function words133(t,mark=[],cls=''){const M=new Set(mark.map(w=>w.replace(/[.,!?"“”'’]/g,'')));return String(t||'').split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="${M.has(w.replace(/[.,!?"“”'’]/g,''))?cls:''}">${esc(w)}</span>`).join('')}
 function line133(who,html,cls=''){const T1=$('#ltt');if(!T1)return null;T1.querySelector('.ltpick')?.remove();const d=document.createElement('div');d.className='ltl '+who+' '+cls;d.innerHTML=html;T1.append(d);T1.scrollTop=T1.scrollHeight;return d}
-async function start133(topic){LT133.topic=topic;$('#ltt').innerHTML='';await turn133({start:true,q:''})}
+async function start133(topic){LT133.topic=topic;$('#lttp')&&($('#lttp').textContent=topic);$('#ltt').innerHTML='';await turn133({start:true,q:''})}
 async function send133(text){if(LT133.busy||!text)return;if(typeof left=='function'&&left('chat')<1){close133();return gate(T('Activate the Premium plan for unlimited talking with தமிழ்மொழி அக்கா!','அளவில்லாமல் பேச Premium திட்டத்தை இயக்குங்கள்!'))}try{spend('chat')}catch{}
- const mine=line133('kid',`<b class="ltn">${T('You','நீங்கள்')}</b> <span class="ltx">${esc(text)}</span>`,'pend');await turn133({q:text,expect:LT133.expect},mine,text)}
+ const mine=line133('kid',`<b class="ltn">${T('You','நீங்கள்')}</b><span class="ltx">${esc(text)}</span>`,'pend');await turn133({q:text,expect:LT133.expect},mine,text)}
 async function turn133(body,mine,text){const my=LT133.run;LT133.busy=true;mood133('think');status133(T('தமிழ்மொழி அக்கா is thinking…','தமிழ்மொழி அக்கா யோசிக்கிறாங்க…'),'think');$('#ltmic').disabled=true;
  let r;try{r=await api133(body)}catch{if(my!=LT133.run)return;LT133.busy=false;$('#ltmic').disabled=false;mine?.classList.remove('pend');mood133('sad');status133(T('தமிழ்மொழி அக்கா could not answer just now. Please try again.','இப்போது பதில் வரவில்லை. மீண்டும் முயலுங்கள்.'),'err');return}
  if(my!=LT133.run)return;
  if(mine){mine.classList.remove('pend');const said=r.said||text;mine.querySelector('.ltx').innerHTML=words133(said,r.bad||[],'bad');
   if(r.ok&&(body.expect||!(r.bad||[]).length)){mine.classList.add('good');if(body.expect){mine.querySelector('.ltx').innerHTML=words133(said,said.split(/\s+/),'gd');win133()}}
   LT133.h.push({role:'user',content:said})}
- LT133.expect=r.fix||'';LT133.turn++;$('#ltpg').style.width=Math.min(100,LT133.turn/10*100)+'%';
+ LT133.expect=r.fix||'';LT133.turn++;$('#ltdots')?.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k<LT133.turn));
  const rep=String(r.reply||'').trim();LT133.h.push({role:'assistant',content:rep});
- const her=line133('ak',`<b class="ltn">${T('தமிழ்மொழி அக்கா','தமிழ்மொழி அக்கா')}</b> <span class="ltx">${words133(rep,r.good||[],'gd')}</span>${r.en&&S.ui!='ta'?`<small class="lten">${esc(r.en)}</small>`:''}${r.fix?`<div class="ltfix"><small>${T('Say it like this','இப்படிச் சொல்லுங்கள்')}</small><b>${words133(r.fix,r.good||[],'gd')}</b><button class="ltib sm" data-rp>${IK('volume-2')}</button></div>`:''}`);
+ const her=line133('ak',`<b class="ltn">தமிழ்மொழி அக்கா</b><span class="ltx">${words133(rep,r.good||[],'gd')}</span>${r.en&&S.ui!='ta'?`<small class="lten">${esc(r.en)}</small>`:''}${r.fix?`<div class="ltfix"><small>${T('Say it like this','இப்படிச் சொல்லுங்கள்')}</small><b>${words133(r.fix,r.good||[],'gd')}</b><button class="ltib sm" data-rp>${IK('volume-2')}</button></div>`:''}`);
  her?.querySelector('[data-rp]')?.addEventListener('click',()=>{if(!LT133.busy)say133(r.fix,null,'happy')});
  LT133.busy=false;$('#ltmic').disabled=false;await say133(rep,her?.querySelector('.ltx'),r.mood||'happy');if(my!=LT133.run)return;
  if(LT133.turn>=10){done133();return}listen133(true)}
@@ -4603,9 +4626,9 @@ async function say133(text,el,mood){const my=LT133.run;mood133(mood);const a=$('
    else{try{const s=speechSynthesis,x=new SpeechSynthesisUtterance(parts[k]);x.lang='ta-IN';x.onend=end;x.onerror=end;x.onboundary=e=>{if(e.charIndex!=null)mark(k,e.charIndex/(parts[k].length||1))};anim(1);s.cancel();s.speak(x);setTimeout(end,1500+parts[k].length*120)}catch{end()}}});
   if(u&&u.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(u),2000)}
  sp.forEach(x=>x.classList.remove('now'));LT133.aud=null}
-async function listen133(auto){if(!LT133.on||LT133.busy)return;const k=typeof canHear=='function'?canHear():'none';if(k=='none'){status133(T('Type your answer below.','கீழே உங்கள் பதிலை எழுதுங்கள்.'));$('#ltin')?.focus();return}
+async function listen133(auto){if(!LT133.on||LT133.busy)return;const k=typeof canHear=='function'?canHear():'none';if(k=='none'){status133(T('Type your answer below.','கீழே உங்கள் பதிலை எழுதுங்கள்.'));$('#ltty').hidden=false;$('#ltkb')?.classList.add('on');$('#ltin')?.focus();return}
  const my=LT133.run;mood133('listen');LT133.listening=true;$('#ltmic').classList.add('on');status133(LT133.expect?T('Your turn: say the green sentence!','உங்கள் முறை: பச்சை வாக்கியத்தைச் சொல்லுங்கள்!'):T('Listening… speak now','கேட்கிறேன்… பேசுங்கள்'),'hear');
- const live=line133('kid',`<b class="ltn">${T('You','நீங்கள்')}</b> <span class="ltx">…</span>`,'live');
+ const live=line133('kid',`<b class="ltn">${T('You','நீங்கள்')}</b><span class="ltx">…</span>`,'live');
  let txt='';try{txt=await hear(p=>{if(live)live.querySelector('.ltx').textContent=p||'…'},1500)}catch(e){txt=''}
  LT133.listening=false;$('#ltmic')?.classList.remove('on');if(my!=LT133.run)return;live?.remove();
  if(!txt){mood133('happy');status133(T('I did not hear you. Tap the microphone and speak.','கேட்கவில்லை. ஒலிவாங்கியைத் தொட்டுப் பேசுங்கள்.'));return}send133(txt)}
@@ -4650,6 +4673,341 @@ body.lt133on{overflow:hidden}
 .lt133c .ltcg{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#a3166a;border-radius:99px;padding:9px 14px;font-weight:800;white-space:nowrap}.lt133c .ltcg svg{width:16px;height:16px}
 @media (max-width:640px){.lt133 .ltgr{grid-template-columns:repeat(2,1fr)}.lt133c{flex-wrap:wrap}.lt133c .ltcg{width:100%;justify-content:center}.lt133 .ltmic{width:60px;height:60px}}
 @media (max-height:620px) and (orientation:landscape){.lt133 .ltw{flex-direction:row;flex-wrap:wrap;width:100%}.lt133 .lth{width:100%}.lt133 .ltv{width:40%;grid-template-columns:1fr 1fr;align-self:start}.lt133 .ltt{width:60%;height:calc(100% - 140px);flex:none}.lt133 .ltb{width:100%}}
+`;document.head.append(st)}
+/* ---------- e134: more people for cartoons — boys, men, women, grandparents, with their own face shapes; more voices with feelings ---------- */
+/* every person uses the same bones as தமிழ்மொழி அக்கா (shoulders 154/246,268; elbows 340; head pivot 200,225), so all actions work */
+const FACE134={round:['Round','வட்டம்','M141 152Q141 92 200 92Q259 92 259 152Q259 222 200 229Q141 222 141 152Z'],oval:['Oval','நீள்வட்டம்','M146 146Q146 90 200 90Q254 90 254 146Q254 200 230 218Q214 230 200 230Q186 230 170 218Q146 200 146 146Z'],
+ square:['Square','சதுரம்','M143 140Q143 92 200 92Q257 92 257 140V184Q257 214 233 224Q214 231 200 231Q186 231 167 224Q143 214 143 184Z'],heart:['Heart','இதயம்','M141 140Q141 92 200 92Q259 92 259 140Q259 176 237 204Q218 226 200 230Q182 226 163 204Q141 176 141 140Z'],
+ long:['Long','நீளம்','M148 138Q148 84 200 84Q252 84 252 138Q254 198 236 221Q220 237 200 237Q180 237 164 221Q146 198 148 138Z'],wide:['Wide','அகலம்','M138 150Q138 96 200 96Q262 96 262 150Q262 206 236 220Q218 228 200 228Q182 228 164 220Q138 206 138 150Z']};
+const HAIRB134={short:['Short','குட்டை'],spiky:['Spiky','கூர்மை'],side:['Side part','பக்க வகிடு'],curly:['Curly','சுருள்'],wavy:['Wavy','அலை'],buzz:['Very short','மிகக் குட்டை'],bald:['Bald','வழுக்கை'],cap:['Cap','தொப்பி']};
+const HAIRG134={pony:['Ponytail','குதிரைவால்'],long:['Long','நீளம்'],bob:['Bob','குட்டை'],bun:['Bun','கொண்டை'],braid:['Plait','பின்னல்'],curlyg:['Curly','சுருள்']};
+const TOP134={tshirt:['T-shirt','டி-சட்டை'],shirt:['Shirt','சட்டை'],school:['School shirt','பள்ளிச் சட்டை'],kurta:['Kurta','குர்தா'],jibba:['Jibba','ஜிப்பா'],sweater:['Hoodie','ஹூடி'],coat:['White coat','வெள்ளை மேலங்கி'],khaki:['Uniform','சீருடை'],blouse:['Blouse','ரவிக்கை'],frock:['Frock top','சிற்றாடை மேல்']};
+const BOT134={shorts:['Shorts','அரைக்கால்'],pants:['Trousers','கால்சட்டை'],jeans:['Jeans','ஜீன்ஸ்'],veshti:['Veshti','வேட்டி'],skirt:['Skirt','பாவாடை'],longskirt:['Long skirt','நீளப் பாவாடை'],saree:['Saree','புடவை']};
+const BEARD134={'':['None','இல்லை'],stubble:['Stubble','குறுந்தாடி'],mous:['Moustache','மீசை'],full:['Beard','தாடி'],goatee:['Goatee','ஆட்டுத்தாடி']};
+const NOSE134={button:'M196 178Q201 183 206 178',long:'M200 162Q198 176 194 180Q200 185 206 180',wide:'M193 178Q196 184 200 182Q204 184 207 178'};
+const sh134=h=>{try{return shade(h)}catch{return h}};
+function rig134(R){const r={g:'b',age:'kid',face:'round',sk:2,hair:'short',hc:'#1c1016',ey:'#4a2414',brow:1,nose:'button',beard:'',gl:0,top:'tshirt',bot:'shorts',c1:'#2f6fd6',c2:'#2b3a55',c3:'#ffc02e',acc:'',body:1,old:0,...R};
+ const S=SKIN[r.sk]||SKIN[2],s1=S[0],s2=S[1],old=r.age=='old',hc=old&&r.hc=='#1c1016'?'#c9c4bd':r.hc,F=(FACE134[r.face]||FACE134.round)[2],lip=r.g=='g'?'#c2475e':'#b5524a',bw=r.body==2?16:r.body==0?-8:0;
+ const long=['jibba','kurta','coat'].includes(r.top),dress=['veshti','longskirt','saree'].includes(r.bot),sleeveLong=['shirt','school','kurta','jibba','sweater','coat','khaki'].includes(r.top)&&r.top!='school';
+ const topC=r.top=='coat'?'#f4f4f6':r.top=='khaki'?'#b59a63':r.top=='jibba'?'#fbf7ee':r.top=='school'?'#ffffff':r.c1,botC=r.bot=='veshti'?'#fbf7ee':r.top=='khaki'&&r.bot=='pants'?'#9c8455':r.bot=='jeans'?'#3b5a8c':r.c2;
+ /* back hair (behind the head) */
+ const backH={long:`<path fill="${hc}" d="M136 150Q128 88 200 82Q272 88 264 150L272 300Q240 316 200 312Q160 316 128 300Z"/>`,pony:`<path fill="${hc}" d="M246 112Q300 130 286 200Q278 250 300 286Q262 270 262 214Q262 170 236 132Z"/><circle cx="252" cy="118" r="9" fill="${r.c3}"/>`,
+  bob:`<path fill="${hc}" d="M134 150Q126 86 200 82Q274 86 266 150Q268 200 252 214H148Q132 200 134 150Z"/>`,bun:`<circle cx="200" cy="78" r="30" fill="${hc}"/><path d="M174 90Q200 104 226 90" stroke="#fff8e6" stroke-width="7" stroke-dasharray="1 10" stroke-linecap="round" fill="none"/>`,
+  braid:`<path fill="${hc}" d="M134 150Q126 88 200 82Q274 88 266 150Q266 190 256 206H144Q134 190 134 150Z"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${250+i*2}" cy="${236+i*30}" rx="13" ry="17" fill="${hc}"/>`).join('')}<path d="M258 380l-8 22h20z" fill="${r.c3}"/>`,
+  curlyg:`<g fill="${hc}">${[[140,130,26],[150,96,26],[180,78,26],[220,78,26],[250,96,26],[260,130,26],[136,170,24],[264,170,24],[140,206,22],[260,206,22]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>`,
+  wavy:`<path fill="${hc}" d="M138 150Q130 86 200 82Q270 86 262 150Q264 178 254 196L246 168Q200 174 154 168L146 196Q136 178 138 150Z"/>`,curly:`<g fill="${hc}">${[[146,126,20],[162,98,22],[188,84,22],[214,84,22],[240,98,22],[254,126,20]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>`}[r.hair]||'';
+ /* front hair (over the forehead) */
+ const frontH={short:`<path fill="${hc}" d="M140 152Q132 84 200 80Q268 84 260 152Q256 118 234 106Q206 120 172 104Q146 116 140 152Z"/>`,spiky:`<path fill="${hc}" d="M140 152Q134 104 150 92L148 70 168 84 176 60 192 80 204 56 214 80 232 62 236 86 256 74 252 100Q266 116 260 152Q256 118 232 108Q200 118 168 106Q146 118 140 152Z"/>`,
+  side:`<path fill="${hc}" d="M140 152Q132 82 202 80Q270 84 260 150Q258 120 244 108Q214 96 176 110Q190 98 214 96Q170 92 150 118Q142 132 140 152Z"/>`,curly:`<g fill="${hc}">${[[150,132,15],[160,110,16],[180,98,16],[200,94,16],[220,98,16],[240,110,16],[250,132,15]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>`,
+  wavy:`<path fill="${hc}" d="M140 152Q134 86 200 82Q266 86 260 152Q250 120 226 114Q232 104 214 100Q196 116 170 112Q150 120 140 152Z"/>`,buzz:`<path fill="${hc}" opacity=".85" d="M142 140Q140 88 200 86Q260 88 258 140Q246 110 200 104Q154 110 142 140Z"/>`,
+  bald:old?`<path fill="${hc}" d="M140 160Q138 136 148 126Q150 150 146 170Z"/><path fill="${hc}" d="M260 160Q262 136 252 126Q250 150 254 170Z"/>`:'',
+  cap:`<path fill="${r.c3}" d="M138 134Q138 80 200 78Q262 80 262 134Q232 116 200 116Q168 116 138 134Z"/><path fill="${sh134(r.c3)}" d="M136 132Q200 110 284 136Q270 146 236 138Q200 128 136 140Z"/><circle cx="200" cy="80" r="6" fill="${sh134(r.c3)}"/>`,
+  pony:`<path fill="${hc}" d="M140 152Q134 84 200 80Q266 84 260 152Q254 112 222 104Q192 112 168 106Q146 118 140 152Z"/>`,long:`<path fill="${hc}" d="M140 156Q134 84 200 80Q266 84 260 156Q256 112 206 100Q200 120 172 112Q148 122 140 156Z"/>`,
+  bob:`<path fill="${hc}" d="M140 150Q134 84 200 80Q266 84 260 150Q246 124 236 108H164Q150 124 140 150Z"/>`,bun:`<path fill="${hc}" d="M140 150Q134 88 200 86Q266 88 260 150Q252 116 200 108Q148 116 140 150Z"/>`,braid:`<path fill="${hc}" d="M140 150Q134 86 200 84Q266 86 260 150Q252 114 200 106Q148 114 140 150Z"/>`,curlyg:`<g fill="${hc}">${[[156,116,16],[176,102,16],[200,98,16],[224,102,16],[244,116,16]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>`}[r.hair]||'';
+ const beard={stubble:`<path fill="${hc}" opacity=".28" d="M150 182Q156 226 200 230Q244 226 250 182Q240 208 200 212Q160 208 150 182Z"/>`,mous:`<path fill="${hc}" d="M178 190Q190 182 200 188Q210 182 222 190Q214 198 200 193Q186 198 178 190Z"/>`,
+  full:`<path fill="${hc}" d="M146 170Q148 236 200 240Q252 236 254 170Q246 200 232 204Q218 214 200 212Q182 214 168 204Q154 200 146 170Z"/><path fill="${hc}" d="M178 190Q190 182 200 188Q210 182 222 190Q214 198 200 193Q186 198 178 190Z"/>`,goatee:`<path fill="${hc}" d="M188 214Q200 232 212 214Q206 222 200 222Q194 222 188 214Z"/><path fill="${hc}" d="M182 190Q192 184 200 189Q208 184 218 190Q212 196 200 192Q188 196 182 190Z"/>`}[r.beard]||'';
+ const browW=r.brow==2?6.5:r.brow==0?3:4.6,browC=old?'#9a948c':hc=='#c9c4bd'?'#8d8780':'#1c1016';
+ const eyes=`<g id="hap" fill="none" stroke="#1c1016" stroke-width="5" stroke-linecap="round"><path d="M160 162Q174 144 188 162M212 162Q226 144 240 162"/></g><g id="eyes"><ellipse cx="174" cy="158" rx="12.5" ry="${r.g=='g'?14:12.5}" fill="#fff"/><ellipse cx="226" cy="158" rx="12.5" ry="${r.g=='g'?14:12.5}" fill="#fff"/><g id="pup"><circle cx="175" cy="159" r="9" fill="${r.ey}"/><circle cx="225" cy="159" r="9" fill="${r.ey}"/><circle cx="175" cy="159" r="5.2" fill="#1a0a07"/><circle cx="225" cy="159" r="5.2" fill="#1a0a07"/><circle cx="178" cy="155" r="2.8" fill="#fff"/><circle cx="228" cy="155" r="2.8" fill="#fff"/></g><path fill="none" stroke="#1c1016" stroke-width="${r.g=='g'?4.5:3.2}" stroke-linecap="round" d="${r.g=='g'?'M159 155Q174 138 188 153M241 155Q226 138 212 153':'M161 152Q174 143 187 151M239 152Q226 143 213 151'}"/></g>`;
+ const wr=old?`<g fill="none" stroke="${s2}" stroke-width="2.4" stroke-linecap="round" opacity=".9"><path d="M176 116Q200 110 224 116M180 124Q200 119 220 124"/><path d="M152 176Q156 184 160 186M248 176Q244 184 240 186"/></g>`:'';
+ const gl=r.gl?`<g fill="none" stroke="#2b1f2e" stroke-width="3.4">${r.gl==2?'<rect x="155" y="142" width="38" height="32" rx="6"/><rect x="207" y="142" width="38" height="32" rx="6"/>':'<circle cx="174" cy="158" r="19"/><circle cx="226" cy="158" r="19"/>'}<path d="M193 156Q200 151 207 156M155 154L142 150M245 154L258 150"/></g>`:'';
+ const head=`<g id="head"><g class="hw132">${backH}<rect x="186" y="214" width="28" height="44" rx="12" fill="${s2}"/><circle cx="141" cy="166" r="12" fill="${s1}"/><circle cx="259" cy="166" r="12" fill="${s2}"/>${r.acc=='ear'?'<circle cx="140" cy="182" r="4.5" fill="#ffc02e"/><circle cx="260" cy="182" r="4.5" fill="#ffc02e"/>':''}<path fill="${s1}" d="${F}"/><path fill="${s2}" opacity=".5" d="M240 110Q262 150 248 196Q236 220 214 228Q246 196 244 150Q244 126 240 110Z"/>${frontH}
+  <g class="ft132">${wr}${eyes}<path fill="none" stroke="${browC}" stroke-width="${browW}" stroke-linecap="round" d="M160 135Q172 127 186 133M240 135Q228 127 214 133"/><path d="${NOSE134[r.nose]||NOSE134.button}" fill="none" stroke="${s2}" stroke-width="3.2" stroke-linecap="round"/>${r.g=='g'||r.acc=='pottu'?`<circle cx="200" cy="129" r="${r.g=='g'?4.5:0}" fill="#c2134f"/>`:''}${r.acc=='vibhuti'?'<path d="M184 118H216M184 124H216M184 130H216" stroke="#f3efe6" stroke-width="3.4" stroke-linecap="round"/><circle cx="200" cy="124" r="3.4" fill="#d3122f"/>':''}<g class="blu" fill="#ef8f7a" opacity="${r.g=='g'?.55:.32}"><ellipse cx="160" cy="184" rx="11" ry="7"/><ellipse cx="240" cy="184" rx="11" ry="7"/></g>${beard}<path id="mouth" fill="${lip}" stroke="${lip}" stroke-width="3" stroke-linejoin="round" d="${MOUTHS[0]}"/>${gl}</g></g></g>`;
+ /* clothes */
+ const W=bw,tl=`M${150-W} 262Q${150-W} 250 170 248H230Q${250+W} 250 ${250+W} 262`,torsoEnd=long?500:440,torso=`<path fill="${topC}" d="${tl}L${256+W} ${torsoEnd}H${144-W}Z"/>`;
+ const topDet={tshirt:`<path d="M182 248Q200 266 218 248" fill="none" stroke="${sh134(topC)}" stroke-width="5"/><path d="M160 300h80" stroke="${r.c3}" stroke-width="10" opacity=".8"/>`,shirt:`<path d="M184 248L200 276 216 248" fill="${sh134(topC)}"/><path d="M200 276V430" stroke="${sh134(topC)}" stroke-width="3"/>${[300,330,360,390].map(y=>`<circle cx="200" cy="${y}" r="3" fill="#fff"/>`).join('')}<path d="M168 300h18v16h-18z" fill="${sh134(topC)}"/>`,
+  school:`<path d="M184 248L200 276 216 248" fill="#e8ecf4"/><path d="M196 262h8l4 50-8 10-8-10z" fill="${r.c1}"/><path d="M200 276V430" stroke="#e1e6ef" stroke-width="3"/>`,kurta:`<path d="M200 252V340" stroke="${r.c3}" stroke-width="5"/>${[272,296,320].map(y=>`<circle cx="200" cy="${y}" r="3" fill="${r.c3}"/>`).join('')}<path d="M144 ${torsoEnd-10}H256" stroke="${r.c3}" stroke-width="6"/>`,
+  jibba:`<path d="M200 252V330" stroke="#e8dfcc" stroke-width="4"/>${[270,292,314].map(y=>`<circle cx="200" cy="${y}" r="3" fill="#d9a028"/>`).join('')}`,sweater:`<path d="M170 250Q200 290 230 250" fill="${sh134(topC)}"/><rect x="170" y="360" width="60" height="40" rx="10" fill="${sh134(topC)}"/><path d="M190 262v40M210 262v40" stroke="#fff" stroke-width="3"/>`,
+  coat:`<path d="M184 248L200 300 216 248" fill="#8fb8e8"/><path d="M200 300V500" stroke="#d9dbe2" stroke-width="3"/><rect x="214" y="310" width="24" height="18" rx="3" fill="#d9dbe2"/><path d="M168 330q-6 30 10 40" stroke="#555" stroke-width="3" fill="none"/>`,khaki:`<path d="M184 248L200 274 216 248" fill="${sh134(topC)}"/><path d="M200 274V430" stroke="${sh134(topC)}" stroke-width="3"/><rect x="164" y="296" width="24" height="20" rx="3" fill="${sh134(topC)}"/><rect x="212" y="296" width="24" height="20" rx="3" fill="${sh134(topC)}"/><path d="M144 420H256" stroke="#5a3a1a" stroke-width="10"/><rect x="192" y="414" width="16" height="12" fill="#d9a028"/>`,
+  blouse:`<path d="M176 248Q200 274 224 248" fill="${s1}"/><path d="M150 330H250" stroke="${r.c3}" stroke-width="6"/>`,frock:`<path d="M176 248Q200 270 224 248" fill="#fff"/><path d="M150 320H250" stroke="${r.c3}" stroke-width="8"/>`}[r.top]||'';
+ const towel=r.acc=='towel'?`<path d="M222 250Q262 254 262 300L254 380Q244 340 236 300Q232 270 214 256Z" fill="#fbf7ee"/><path d="M254 360l-2 18M246 362l-2 16" stroke="#d3122f" stroke-width="3"/>`:'';
+ const bottom={shorts:`<path fill="${botC}" d="M${148-W} 430H${252+W}L${256+W} 476H204L200 456 196 476H${144-W}Z"/>`,pants:``,jeans:``,veshti:`<path fill="${botC}" d="M${146-W} 430H${254+W}L262 540H138Z"/><path d="M200 440L214 540" stroke="#e8dfcc" stroke-width="3"/><path d="M138 530H262" stroke="#d9a028" stroke-width="7"/>`,
+  skirt:`<path fill="${botC}" d="M${150-W} 428H${250+W}L276 500H124Z"/><path d="M128 492H272" stroke="${r.c3}" stroke-width="6"/>`,longskirt:`<path fill="${botC}" d="M${150-W} 428H${250+W}L270 540H130Z"/><path d="M132 528H268" stroke="${r.c3}" stroke-width="8"/>`,
+  saree:`<path fill="${botC}" d="M${150-W} 428H${250+W}L270 540H130Z"/><path d="M132 528H268" stroke="${r.c3}" stroke-width="9"/><path fill="${sh134(botC)}" d="M166 250Q236 300 252 440L238 444Q222 320 160 262Z"/><path d="M200 430l12 110M186 432l6 108" stroke="${sh134(botC)}" stroke-width="3"/>`}[r.bot]||'';
+ const legC=['pants','jeans'].includes(r.bot)?botC:s1,legC2=['pants','jeans'].includes(r.bot)?sh134(botC):s2,shoe=r.age=='old'?'#6b4a2e':r.c3=='#ffc02e'?'#2b2b33':'#2b2b33';
+ const legs=`<g id="lL"><path stroke="${legC}" stroke-width="${['pants','jeans'].includes(r.bot)?24:19}" stroke-linecap="round" d="M178 440V528"/><path fill="${shoe}" d="M158 541Q158 524 178 524Q192 524 192 541Z"/></g><g id="lR"><path stroke="${legC2}" stroke-width="${['pants','jeans'].includes(r.bot)?24:19}" stroke-linecap="round" d="M222 440V528"/><path fill="${shoe}" d="M208 541Q208 524 222 524Q242 524 242 541Z"/></g>`;
+ const sleeve=(x,c,cs)=>sleeveLong?`<path stroke="${c}" stroke-width="22" stroke-linecap="round" d="M${x} 268V340"/>`:`<path stroke="${cs}" stroke-width="19" stroke-linecap="round" d="M${x} 268V340"/><path fill="${c}" d="M${x-15} 260Q${x} 244 ${x+15} 260L${x+14} 300H${x-14}Z"/>`;
+ const fore=(x,id)=>`<g id="${id}" class="fore"><path stroke="${sleeveLong?topC:id=='fL'?s1:s2}" stroke-width="${sleeveLong?20:17}" stroke-linecap="round" d="M${x} 340V${sleeveLong?392:398}"/>${sleeveLong?`<path d="M${x-10} 392H${x+10}" stroke="${sh134(topC)}" stroke-width="6"/>`:''}<path fill="${id=='fL'?s1:s2}" d="M${x-10} 398Q${x-11} 428 ${x+1} 430Q${x+12} 428 ${x+10} 398Z"/></g>`;
+ const arms=`<g id="aL" class="arm">${sleeve(154,topC,s1)}${fore(154,'fL')}</g><g id="aR" class="arm">${sleeve(246,topC,s2)}${fore(246,'fR')}</g>`;
+ const hearts=`<g id="hearts" fill="#ff5a8a"><path d="M150 80q-10-12 0-18 6-4 10 3 4-7 10-3 10 6 0 18l-10 8z"/><path d="M248 66q-8-10 0-15 5-3 8 2 3-5 8-2 8 5 0 15l-8 6z"/></g>`;
+ const lip2=lip;
+ return`<svg id="girl" xmlns="${NS132}" viewBox="62 20 276 540" style="--lip:${lip2};--ey:${r.ey};--s1:${s1};--s2:${s2};--hc:${hc}"><g id="body">${legs}${dress?bottom:''}${torso}${topDet}${dress?'':bottom}${towel}${arms}${head}${hearts}</g></svg>`}
+/* thirty-plus friends: தமிழ்மொழி அக்கா style girls and women, plus boys, men and grandparents */
+const P134=[
+ ['Arun','அருண்',{g:'b',age:'kid',face:'round',sk:2,hair:'short',top:'tshirt',bot:'shorts',c1:'#2f6fd6',c2:'#2b3a55',c3:'#ffc02e'},'kb'],
+ ['Kavin','கவின்',{g:'b',age:'kid',face:'oval',sk:1,hair:'spiky',top:'school',bot:'shorts',c1:'#1f4fa3',c2:'#1f4fa3'},'kb'],
+ ['Siva','சிவா',{g:'b',age:'kid',face:'heart',sk:3,hair:'curly',top:'tshirt',bot:'shorts',c1:'#e2463b',c2:'#3b3b4a',c3:'#ffffff'},'kb'],
+ ['Karthik','கார்த்திக்',{g:'b',age:'kid',face:'square',sk:2,hair:'side',gl:1,top:'shirt',bot:'pants',c1:'#1d9a5b',c2:'#4a4a58'},'kb'],
+ ['Vimal','விமல்',{g:'b',age:'kid',face:'wide',sk:4,hair:'buzz',top:'kurta',bot:'shorts',c1:'#ffb01f',c2:'#6b3a1e',c3:'#c2134f'},'kb'],
+ ['Priya','பிரியா',{g:'g',age:'kid',face:'round',sk:1,hair:'bob',hc:'#2b1810',top:'frock',bot:'skirt',c1:'#ff7ab6',c2:'#ff7ab6',c3:'#ffd23f'},'kg'],
+ ['Anu','அனு',{g:'g',age:'kid',face:'oval',sk:2,hair:'pony',top:'school',bot:'skirt',c1:'#1f4fa3',c2:'#1f4fa3',c3:'#e2463b'},'kg'],
+ ['Malar','மலர்',{g:'g',age:'kid',face:'heart',sk:3,hair:'braid',top:'blouse',bot:'longskirt',c1:'#8a5ad6',c2:'#1d9a5b',c3:'#ffc02e'},'kg'],
+ ['Tharun','தருண்',{g:'b',age:'teen',face:'long',sk:2,hair:'side',top:'sweater',bot:'jeans',c1:'#3a3f8f',c3:'#ffc02e'},'ym'],
+ ['Divya','திவ்யா',{g:'g',age:'teen',face:'oval',sk:1,hair:'long',top:'kurta',bot:'pants',c1:'#0f9a8a',c2:'#f2e2b0',c3:'#ffc02e'},'ak'],
+ ['Appa','அப்பா',{g:'b',age:'adult',face:'square',sk:3,hair:'short',beard:'mous',brow:2,top:'shirt',bot:'pants',c1:'#3f7fe0',c2:'#3a3a44',body:1},'m'],
+ ['Murugan (farmer)','முருகன் (விவசாயி)',{g:'b',age:'adult',face:'long',sk:4,hair:'wavy',beard:'mous',brow:2,top:'jibba',bot:'veshti',acc:'towel'},'m'],
+ ['Teacher Raman','ஆசிரியர் ராமன்',{g:'b',age:'adult',face:'oval',sk:2,hair:'side',beard:'mous',gl:2,top:'shirt',bot:'pants',c1:'#e8eef8',c2:'#4a4a58'},'m'],
+ ['Doctor Kumar','மருத்துவர் குமார்',{g:'b',age:'adult',face:'round',sk:1,hair:'short',gl:1,top:'coat',bot:'pants',c2:'#3a3a44'},'m'],
+ ['Mani (shopkeeper)','மணி (கடைக்காரர்)',{g:'b',age:'adult',face:'wide',sk:3,hair:'bald',beard:'mous',top:'jibba',bot:'veshti',body:2,acc:'vibhuti'},'m'],
+ ['Postman','தபால்காரர்',{g:'b',age:'adult',face:'square',sk:2,hair:'cap',beard:'mous',top:'khaki',bot:'pants',c3:'#9c8455'},'m'],
+ ['Police uncle','காவலர் மாமா',{g:'b',age:'adult',face:'square',sk:3,hair:'cap',beard:'mous',brow:2,top:'khaki',bot:'pants',c3:'#3a4a7a'},'m'],
+ ['Raja uncle','ராஜா மாமா',{g:'b',age:'adult',face:'round',sk:2,hair:'curly',beard:'full',top:'tshirt',bot:'jeans',c1:'#e2572b',c3:'#ffffff'},'ym'],
+ ['Amma (Meena)','அம்மா (மீனா)',{g:'g',age:'adult',face:'oval',sk:2,hair:'bun',acc:'ear',top:'blouse',bot:'saree',c1:'#c2134f',c2:'#c2134f',c3:'#ffc02e'},'w'],
+ ['Teacher Latha','ஆசிரியை லதா',{g:'g',age:'adult',face:'long',sk:3,hair:'bun',gl:2,acc:'ear',top:'blouse',bot:'saree',c1:'#1f6fd6',c2:'#1f6fd6',c3:'#ffd23f'},'w'],
+ ['Doctor Sudha','மருத்துவர் சுதா',{g:'g',age:'adult',face:'heart',sk:1,hair:'long',top:'coat',bot:'pants',c2:'#5a4a6a'},'w'],
+ ['Kalai akka','கலை அக்கா',{g:'g',age:'teen',face:'round',sk:4,hair:'curlyg',top:'kurta',bot:'pants',c1:'#ffb01f',c2:'#7a2a9c',c3:'#7a2a9c'},'ak'],
+ ['Thatha','தாத்தா',{g:'b',age:'old',face:'long',sk:3,hair:'bald',beard:'full',gl:1,top:'jibba',bot:'veshti',acc:'vibhuti',hc:'#e8e4de'},'om'],
+ ['Paati (Kamala)','பாட்டி (கமலா)',{g:'g',age:'old',face:'round',sk:2,hair:'bun',hc:'#d9d4cc',gl:1,acc:'ear',top:'blouse',bot:'saree',c1:'#2f8f3e',c2:'#2f8f3e',c3:'#c98a12'},'ow'],
+ ['Village elder','ஊர்ப் பெரியவர்',{g:'b',age:'old',face:'square',sk:4,hair:'short',hc:'#e8e4de',beard:'mous',top:'jibba',bot:'veshti',acc:'towel'},'om'],
+ ['Grandpa Sundar','சுந்தர் தாத்தா',{g:'b',age:'old',face:'round',sk:1,hair:'side',hc:'#e8e4de',gl:2,beard:'goatee',top:'sweater',bot:'pants',c1:'#8a5428',c2:'#4a4a58'},'om']];
+const DEFS134={g:'b',age:'kid',face:'round',sk:2,hair:'short',hc:'#1c1016',ey:'#4a2414',brow:1,nose:'button',beard:'',gl:0,top:'tshirt',bot:'shorts',c1:'#2f6fd6',c2:'#2b3a55',c3:'#ffc02e',acc:'',body:1};
+const AGESC134={kid:.78,teen:.9,adult:1,old:.95};
+/* plug the new people into the cartoon studio */
+{const add=P134.map(p=>({nm:[p[0],p[1]],rig:p[2],vo:p[3]}));CAST132.push(...add)}
+{const _n=newCast132;newCast132=function(p){const c=_n(p);if(p.rig){c.rig={...DEFS134,...p.rig};c.lk=null}return c}}
+{const _c=cdat132;cdat132=function(c){if(c&&c.rig)return{rig:{...DEFS134,...c.rig}};return _c(c)}}
+/* voices: girl, boy, young woman, young man, woman, man, grandma, grandpa */
+Object.keys(VO132).forEach(k=>delete VO132[k]);
+Object.assign(VO132,{kg:['Little girl','சிறுமி',1.1,'662UWbq8N8BNv9UKdhjH'],kb:['Little boy','சிறுவன்',1.13,'gJvkwI7wGFW2czmyfJhp'],ak:['Akka (young woman)','அக்கா (இளம் பெண்)',1,'Nggzl2QAXh3OijoXD116'],ym:['Young man','இளைஞன்',1,'OP382u5y4MvFmE1mReFV'],
+ w:['Woman','பெண்',1,'OUBMjq0LvBjb07bhwD3H'],m:['Man','ஆண்',1,'RvklnWaHd4EnW36WPC5c'],ow:['Grandma','பாட்டி',.98,'1bCdXnQOUBJffF7ZnYfS'],om:['Grandpa','தாத்தா',.95,'5RvT42yho9PKXu2vTVf5'],
+ ch:['Little girl','சிறுமி',1.1,'662UWbq8N8BNv9UKdhjH'],gm:['Grandma','பாட்டி',.98,'1bCdXnQOUBJffF7ZnYfS']});
+const VOLIST134=['kg','kb','ak','ym','w','m','ow','om'];
+const TAG134={happy:'[happy]',laugh:'[laughs]',sad:'[sad]',angry:'[angry]',surprised:'[surprised]',sleepy:'[sleepy]',wink:'[mischievously]',worried:'[nervous]',shy:'[shyly]'};
+const VU134={};
+async function vurl134(ta,vo,ex){const t=String(ta||'').trim();if(!/[\u0B80-\u0BFF]/.test(t))return null;const V=VO132[vo]||VO132.ak,tag=TAG134[ex]||'',key=V[3]+'|'+tag+t;if(VU134[key])return VU134[key];
+ try{const r=await fetch(TTSF133,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+TK78,apikey:TK78},body:JSON.stringify({text:(tag?tag+' ':'')+t,voice:V[3],model:'eleven_v3'})});if(!r.ok)return null;const j=await r.json();if(j.url){VU134[key]=j.url;return j.url}}catch{}return null}
+/* who speaks a line decides the voice; the line's feeling (or the character's face) decides how it sounds */
+const lineEx134=(st,l)=>{if(l.ex)return l.ex;const sc=st.sc.find(s=>s.ln.includes(l)),it=sc?.it.find(i=>i.t=='c'&&i.ci==l.w);return it?.ex&&it.ex!='normal'&&it.ex!='happy'?it.ex:''};
+mkVoice132=async function(st,l){const c=castOf132(st,l.w),vo=c?.vo||st.nv||'ak',rate=VO132[vo]?.[2]||1,u=await vurl134(l.ta,vo,lineEx134(st,l));if(u){l.u=1;const d=await vlen132(u,rate);if(d)l.d=+d.toFixed(2);VU132[l.ta+'|'+vo]=u;return u}l.d=+est132(l.ta).toFixed(2);return null};
+say132=function(st,l,u){const c=castOf132(st,l.w),vo=c?.vo||st.nv||'ak',rate=VO132[vo]?.[2]||1;u=u||VU132[l.ta+'|'+vo];if(u){const a=new Audio(u);a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;a.playbackRate=rate;a.play().catch(()=>{});return a}
+ try{const s=window.speechSynthesis;if(!s)return null;s.cancel();const x=new SpeechSynthesisUtterance(l.ta);x.lang=/[\u0B80-\u0BFF]/.test(l.ta)?'ta-IN':'en-IN';x.pitch=rate>1.05?1.5:rate<.97?.8:1.1;s.speak(x);return{pause(){s.cancel()}}}catch{return null}};
+readyVoices132=async function(st,list,msg){const L=list.flatMap(s=>s.ln).filter(l=>l.ta?.trim());let n=0;const out={};await Promise.all(L.map(async l=>{const c=castOf132(st,l.w),vo=c?.vo||st.nv||'ak';const u=VU132[l.ta+'|'+vo]&&l.d?VU132[l.ta+'|'+vo]:await mkVoice132(st,l);out[l.ta]=u;msg?.(`${++n}/${L.length}`)}));persist132();return out};
+/* a short sample so children can hear each voice before choosing */
+const SAMPLE134='வணக்கம்! நான் உங்கள் நண்பன். சேர்ந்து கதை சொல்லலாம்!';let SA134=null;
+async function sample134(vo,btn){try{SA134?.pause()}catch{}btn?.classList.add('busy');const u=await vurl134(SAMPLE134,vo,'happy');btn?.classList.remove('busy');if(!u)return;const a=new Audio(u);a.preservesPitch=false;a.playbackRate=VO132[vo]?.[2]||1;SA134=a;a.play().catch(()=>{})}
+/* ---------- the character maker for everyone (boys, men, women, grandparents) ---------- */
+{const _m=maker132;maker132=function(id){const st=CS132.st,c=id?castOf132(st,id):null;if(c&&c.rig)return maker134(id);if(c)return _m(id);
+ $('#cs132').insertAdjacentHTML('beforeend',`<div class="csmod" id="cspick"><div class="csmb cspickb"><h2>${T('Make a new character','புதிய கதாபாத்திரம்')}</h2><p>${T('Choose a style to start. You can change everything after.','ஒரு வகையைத் தேர்ந்தெடுங்கள். பிறகு எதையும் மாற்றலாம்.')}</p><div class="cspickg">
+  <button data-k="akka"><img alt="" src="${ch132(cdat132(newCast132(CAST132[1])),{p:'hi',ex:'happy'})}"><b>${T('Girl like தமிழ்மொழி அக்கா','தமிழ்மொழி அக்கா போன்ற பெண்')}</b><small>${T('Sarees, pavadai, jewels, makeup','புடவை, பாவாடை, நகை, ஒப்பனை')}</small></button>
+  ${[['kid','b','Boy','சிறுவன்'],['kid','g','Girl','சிறுமி'],['adult','b','Man','ஆண்'],['adult','g','Woman','பெண்'],['old','b','Grandpa','தாத்தா'],['old','g','Grandma','பாட்டி']].map(x=>`<button data-age="${x[0]}" data-g="${x[1]}"><img alt="" src="${ch132({rig:{...DEFS134,g:x[1],age:x[0],hair:x[1]=='g'?(x[0]=='kid'?'pony':'bun'):x[0]=='old'?'bald':'short',beard:x[1]=='b'&&x[0]!='kid'?(x[0]=='old'?'full':'mous'):'',top:x[1]=='g'?(x[0]=='kid'?'frock':'blouse'):x[0]=='kid'?'tshirt':'shirt',bot:x[1]=='g'?(x[0]=='kid'?'skirt':'saree'):x[0]=='kid'?'shorts':x[0]=='old'?'veshti':'pants',c1:x[1]=='g'?'#c2134f':'#2f6fd6',c2:x[1]=='g'?'#c2134f':'#3a3a44',gl:x[0]=='old'?1:0}},{p:'hi',ex:'happy'})}"><b>${T(x[2],x[3])}</b></button>`).join('')}</div><div class="row end"><button class="csb" id="cspc">${T('Cancel','ரத்து')}</button></div></div></div>`);
+ $('#cspc').onclick=()=>$('#cspick').remove();$('#cspick').querySelector('[data-k="akka"]').onclick=()=>{$('#cspick').remove();_m(null)};
+ $('#cspick').querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,age=b.dataset.age;$('#cspick').remove();maker134(null,{g,age,hair:g=='g'?(age=='kid'?'pony':'bun'):age=='old'?'bald':'short',beard:g=='b'&&age!='kid'?(age=='old'?'full':'mous'):'',top:g=='g'?(age=='kid'?'frock':'blouse'):age=='kid'?'tshirt':'shirt',bot:g=='g'?(age=='kid'?'skirt':'saree'):age=='kid'?'shorts':age=='old'?'veshti':'pants',c1:g=='g'?'#c2134f':'#2f6fd6',c2:g=='g'?'#c2134f':'#3a3a44',gl:age=='old'?1:0,hc:age=='old'?'#d9d4cc':'#1c1016'})})}}
+function maker134(id,start){const st=CS132.st,c=id?castOf132(st,id):null,isNew=!c,w=c?JSON.parse(JSON.stringify(c)):{id:uid132(),nm:'',rig:{...DEFS134,...(start||{})},vo:start?.g=='g'?(start.age=='kid'?'kg':start.age=='old'?'ow':'w'):(start?.age=='kid'?'kb':start?.age=='old'?'om':'m')};
+ if(Array.isArray(w.nm))w.nm=T(w.nm[0],w.nm[1]);w.rig={...DEFS134,...w.rig};let pv='hi';
+ $('#cs132').insertAdjacentHTML('beforeend',`<div class="csmod" id="csmk"><div class="csmb csmkb"><div class="csmkp"><img id="csmki" alt=""><div class="cschips" id="csmkpa">${[['hi','Hi','ஹாய்'],['wave','Wave','கையசை'],['cheer','Cheer','ஆரவாரம்'],['think','Think','யோசி'],['tell','Talk','பேசு']].map(p=>`<button class="ch" data-pv="${p[0]}">${T(p[1],p[2])}</button>`).join('')}</div></div><div class="csmko" id="csmko"></div>
+ <div class="row end csmkf"><button class="csb" id="csmkc">${T('Cancel','ரத்து')}</button><button class="go" id="csmks">${IK('circle-check')} ${T('Save character','சேமி')}</button></div></div></div>`);
+ const ch=(k,v,l,on,col='')=>`<button class="ch${col?' sw':''}" data-k="${k}" data-v="${v}" ${col?`style="background:${col}" aria-label="${l}"`:''} aria-pressed="${!!on}">${col?'':l}</button>`,set=(t,h)=>`<p class="csl1">${t}</p><div class="cschips">${h}</div>`,L=o=>Object.entries(o);
+ const paint=()=>{const r=w.rig;$('#csmki').src=ch132({rig:r},{p:pv,ex:'happy'});
+  $('#csmko').innerHTML=`<label>${T('Name','பெயர்')}<input id="csmkn" maxlength="24" value="${esc(w.nm||'')}"></label>`
+  +`<p class="csl1">${T('Voice','குரல்')}</p><div class="csvo">${VOLIST134.map(k=>`<div class="csvoi ${w.vo==k?'on':''}"><button class="csvob" data-vo="${k}">${T(VO132[k][0],VO132[k][1])}</button><button class="csvop" data-vp="${k}" aria-label="${T('Hear this voice','இந்தக் குரலைக் கேள்')}">${IK('volume-2')}</button></div>`).join('')}</div>`
+  +set(T('Boy or girl','ஆண் / பெண்'),ch('g','b',T('Boy / man','ஆண்'),r.g=='b')+ch('g','g',T('Girl / woman','பெண்'),r.g=='g'))
+  +set(T('Age','வயது'),[['kid','Child','குழந்தை'],['teen','Teen','பதின்ம வயது'],['adult','Grown-up','பெரியவர்'],['old','Grandparent','முதியவர்']].map(x=>ch('age',x[0],T(x[1],x[2]),r.age==x[0])).join(''))
+  +set(T('Face shape','முக வடிவம்'),L(FACE134).map(([k,x])=>ch('face',k,T(x[0],x[1]),r.face==k)).join(''))
+  +set(T('Skin','தோல் நிறம்'),SKIN.map((s,i)=>ch('sk',i,'Skin '+(i+1),r.sk==i,s[0])).join(''))
+  +set(T('Hair','முடி'),L(r.g=='g'?{...HAIRG134,short:HAIRB134.short,curly:HAIRB134.curly}:HAIRB134).map(([k,x])=>ch('hair',k,T(x[0],x[1]),r.hair==k)).join(''))
+  +set(T('Hair colour','முடி நிறம்'),['#1c1016','#3b2015','#6b3a1e','#7a1f2b','#2b2f6b','#9b9590','#d9d4cc','#e8e4de'].map(x=>ch('hc',x,x,r.hc==x,x)).join(''))
+  +set(T('Eyes','கண்'),['#4a2414','#1f120c','#8a5a2b','#2f6b4a','#3a5fa0'].map(x=>ch('ey',x,x,r.ey==x,x)).join(''))
+  +set(T('Eyebrows','புருவம்'),[[0,'Thin','மெல்லிய'],[1,'Normal','சாதாரண'],[2,'Thick','தடித்த']].map(x=>ch('brow',x[0],T(x[1],x[2]),r.brow==x[0])).join(''))
+  +set(T('Nose','மூக்கு'),[['button','Small','சிறிய'],['long','Long','நீண்ட'],['wide','Wide','அகன்ற']].map(x=>ch('nose',x[0],T(x[1],x[2]),r.nose==x[0])).join(''))
+  +(r.g=='b'&&r.age!='kid'?set(T('Beard','தாடி'),L(BEARD134).map(([k,x])=>ch('beard',k,T(x[0],x[1]),(r.beard||'')==k)).join('')):'')
+  +set(T('Glasses','கண்ணாடி'),[[0,'None','இல்லை'],[1,'Round','வட்டம்'],[2,'Square','சதுரம்']].map(x=>ch('gl',x[0],T(x[1],x[2]),r.gl==x[0])).join(''))
+  +set(T('Top','மேலாடை'),L(TOP134).map(([k,x])=>ch('top',k,T(x[0],x[1]),r.top==k)).join(''))
+  +set(T('Bottom','கீழாடை'),L(BOT134).map(([k,x])=>ch('bot',k,T(x[0],x[1]),r.bot==k)).join(''))
+  +`<p class="csl1">${T('Colours','நிறங்கள்')}</p><div class="row"><label class="cscol">${T('Top','மேல்')}<input type="color" data-cc="c1" value="${r.c1}"></label><label class="cscol">${T('Bottom','கீழ்')}<input type="color" data-cc="c2" value="${r.c2}"></label><label class="cscol">${T('Trim','விளிம்பு')}<input type="color" data-cc="c3" value="${r.c3}"></label></div>`
+  +set(T('Body','உடல்'),[[0,'Slim','மெலிந்த'],[1,'Normal','சாதாரண'],[2,'Round','பருத்த']].map(x=>ch('body',x[0],T(x[1],x[2]),r.body==x[0])).join(''))
+  +set(T('Extras','கூடுதல்'),[['','None','இல்லை'],['towel','Towel on shoulder','தோள் துண்டு'],['vibhuti','Vibhuti','திருநீறு'],['ear','Earrings','காதணி']].map(x=>ch('acc',x[0],T(x[1],x[2]),(r.acc||'')==x[0])).join(''))
+  +`<div class="row"><button class="csb sm" id="csmkr">${IK('shuffle')} ${T('Surprise me','திடீர் தோற்றம்')}</button></div>`;
+  const M=$('#csmko');M.querySelector('#csmkn').oninput=e=>{w.nm=e.target.value};
+  M.querySelectorAll('.ch[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;if(['sk','brow','gl','body'].includes(k))v=+v;r[k]=v;if(k=='g'){r.hair=v=='g'?'pony':'short';r.beard='';if(v=='g'&&['shorts','pants','jeans','veshti'].includes(r.bot))r.bot='skirt'}if(k=='age'&&v=='old'&&r.hc=='#1c1016')r.hc='#d9d4cc';const y=M.scrollTop;paint();$('#csmko').scrollTop=y});
+  M.querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>{w.vo=b.dataset.vo;M.querySelectorAll('.csvoi').forEach(x=>x.classList.toggle('on',x.contains(b)));sample134(w.vo,b.nextElementSibling)});
+  M.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>sample134(b.dataset.vp,b));
+  M.querySelectorAll('[data-cc]').forEach(i=>i.onchange=()=>{r[i.dataset.cc]=i.value;$('#csmki').src=ch132({rig:r},{p:pv,ex:'happy'})});
+  $('#csmkr').onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)];Object.assign(r,{face:pk(Object.keys(FACE134)),sk:Math.floor(Math.random()*5),hair:pk(Object.keys(r.g=='g'?HAIRG134:HAIRB134)),c1:pk(['#2f6fd6','#e2463b','#1d9a5b','#ffb01f','#8a5ad6','#c2134f','#0f9a8a']),c2:pk(['#2b3a55','#3a3a44','#c2134f','#1d9a5b','#f2e2b0','#6b3a1e']),nose:pk(['button','long','wide']),gl:pk([0,0,1,2])});paint()}};
+ paint();$('#csmkpa').querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{pv=b.dataset.pv;$('#csmki').src=ch132({rig:w.rig},{p:pv,ex:'happy'})});
+ $('#csmkc').onclick=()=>$('#csmk').remove();
+ $('#csmks').onclick=()=>{w.nm=(w.nm||'').trim()||T('My friend','என் நண்பர்');chg132(st=>{if(isNew){st.cast.push(w);const s=cur132(),n=s.it.filter(i=>i.t=='c').length;s.it.push({t:'c',ci:w.id,x:freeX132(s),y:800,s:defS132(w),f:n%2,ht:0,hv:0,tl:0,ex:'happy',a:'hi',en:'',xo:''});CS132.sel=s.it.length-1}else{const i=st.cast.findIndex(x=>x.id==w.id);st.cast[i]=w}});$('#csmk').remove()}}
+/* the akka-style maker gets the eight voices too */
+{const _m2=maker132;}
+/* ---------- e135: cartoon studio — scene transitions, video looks, sound effects on the timeline, background music ---------- */
+const TR135=[['fade','Fade','மெல்ல'],['cut','Cut','உடனே'],['slide','Slide in','நழுவி வா'],['slideR','Slide from left','இடமிருந்து நழுவு'],['zoom','Zoom','பெரிதாக்கு'],['iris','Circle','வட்டம்'],['wipe','Wipe','துடை'],['flash','Flash','மின்னல்'],['blur','Dream','கனவு'],['spin','Spin','சுழல்']];
+const FX135=[['','Normal','இயல்பு',''],['warm','Warm','இளஞ்சூடு','saturate(1.15) sepia(.18) brightness(1.04)'],['cool','Cool','குளிர்','saturate(1.05) hue-rotate(-12deg) brightness(1.02)'],['vintage','Old film','பழைய படம்','sepia(.65) contrast(.95) brightness(1.03)'],
+ ['bw','Black and white','கருப்பு வெள்ளை','grayscale(1) contrast(1.08)'],['comic','Bright comic','பளிச் நிறம்','saturate(1.55) contrast(1.12)'],['dreamy','Dreamy','கனவு','saturate(1.1) brightness(1.08) blur(.6px)'],['night','Night','இரவு','brightness(.72) saturate(.8) hue-rotate(18deg)'],['vignette','Spotlight','ஒளிவட்டம்','']];
+const FXM135=Object.fromEntries(FX135.map(x=>[x[0],x]));
+function fx135(svg,sc){const f=FXM135[sc.fx||'']||FX135[0];svg.style.filter=f[3]||'';const v=svg.querySelector('.vfx');if(!v)return;
+ v.innerHTML=(sc.fx=='vignette'||sc.fx=='vintage'||sc.fx=='dreamy')?`<defs><radialGradient id="vg135" cx="50%" cy="50%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="${sc.fx=='dreamy'?'#fff':'#000'}" stop-opacity="${sc.fx=='vignette'?.7:.45}"/></radialGradient></defs><rect width="1600" height="900" fill="url(#vg135)" pointer-events="none"/>`:'';
+ if(sc.fx=='vintage')v.insertAdjacentHTML('beforeend',`<g class="a-grain" opacity=".07" pointer-events="none">${[...Array(9)].map((_,i)=>`<rect x="${(i*263)%1600}" y="0" width="1.2" height="900" fill="#3a2a1a"/>`).join('')}</g>`)}
+/* ---------- sounds made in the browser (no files to download) ---------- */
+let AC135=null;const ac135=()=>{try{AC135=AC135||new (window.AudioContext||window.webkitAudioContext)();if(AC135.state=='suspended')AC135.resume();return AC135}catch{return null}};
+function noise135(c,d){const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s}
+function env135(c,g,t,a,d,v=1){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
+function osc135(c,out,type,f0,f1,t,dur,v=.5,a=.01){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);env135(c,g,t,a,dur,v);o.connect(g).connect(out);o.start(t);o.stop(t+a+dur+.05)}
+function nz135(c,out,t,dur,type,f,q=1,v=.5,a=.01){const s=noise135(c,dur+a+.1),fl=c.createBiquadFilter(),g=c.createGain();fl.type=type;fl.frequency.value=f;fl.Q.value=q;env135(c,g,t,a,dur,v);s.connect(fl).connect(g).connect(out);s.start(t);s.stop(t+a+dur+.1)}
+const SFX135={
+ pop:['Pop','பாப்','fun',(c,o,t)=>osc135(c,o,'sine',900,180,t,.12,.6)],
+ boing:['Boing','போயிங்','fun',(c,o,t)=>{osc135(c,o,'triangle',140,420,t,.35,.5);osc135(c,o,'sine',280,840,t,.35,.2)}],
+ whoosh:['Whoosh','விஷ்','fun',(c,o,t)=>{const s=noise135(c,.7),f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(3000,t+.5);env135(c,g,t,.15,.5,.6);s.connect(f).connect(g).connect(o);s.start(t);s.stop(t+.8)}],
+ magic:['Magic','மாயம்','fun',(c,o,t)=>[0,4,7,12,16,19,24].forEach((s,i)=>osc135(c,o,'sine',880*2**(s/12),0,t+i*.06,.35,.25))],
+ win:['Hooray tune','வெற்றி இசை','fun',(c,o,t)=>[[0,0],[4,.12],[7,.24],[12,.36]].forEach(([s,d])=>osc135(c,o,'square',523*2**(s/12),0,t+d,.3,.18))],
+ oops:['Oops','அச்சச்சோ','fun',(c,o,t)=>{osc135(c,o,'triangle',600,300,t,.18,.4);osc135(c,o,'triangle',450,200,t+.2,.25,.4)}],
+ giggle:['Giggle','கிக்கிள்','fun',(c,o,t)=>[0,1,2,3,4].forEach(i=>osc135(c,o,'sine',700+i*40,500+i*30,t+i*.11,.08,.35))],
+ ding:['Ding','டிங்','home',(c,o,t)=>{osc135(c,o,'sine',1320,0,t,1.2,.4,.005);osc135(c,o,'sine',2640,0,t,.6,.1,.005)}],
+ bell:['School bell','பள்ளி மணி','home',(c,o,t)=>{for(let i=0;i<10;i++)osc135(c,o,'square',1800+(i%2)*120,0,t+i*.08,.07,.12)}],
+ knock:['Knock knock','தட் தட்','home',(c,o,t)=>[0,.22,.44].forEach(d=>{nz135(c,o,t+d,.08,'lowpass',500,1,.8);osc135(c,o,'sine',140,80,t+d,.1,.5)})],
+ phone:['Phone ring','தொலைபேசி','home',(c,o,t)=>{for(let i=0;i<12;i++)osc135(c,o,'sine',i%2?960:1200,0,t+i*.05,.05,.2)}],
+ clap:['Clapping','கைதட்டல்','home',(c,o,t)=>{for(let i=0;i<18;i++)nz135(c,o,t+i*.09+Math.random()*.04,.06,'bandpass',1400+Math.random()*900,1.2,.45)}],
+ steps:['Footsteps','காலடி','home',(c,o,t)=>[0,.35,.7,1.05].forEach(d=>{nz135(c,o,t+d,.07,'lowpass',380,1,.7);osc135(c,o,'sine',90,60,t+d,.08,.4)})],
+ drum:['Parai drum','பறை','music',(c,o,t)=>[0,.18,.36,.48,.6].forEach((d,i)=>{osc135(c,o,'sine',i%2?160:110,55,t+d,.18,.8);nz135(c,o,t+d,.05,'highpass',1800,1,.25)})],
+ horn:['Car horn','ஹாரன்','out',(c,o,t)=>{osc135(c,o,'sawtooth',415,0,t,.32,.18,.02);osc135(c,o,'sawtooth',520,0,t,.32,.14,.02)}],
+ thunder:['Thunder','இடி','out',(c,o,t)=>{nz135(c,o,t,2.2,'lowpass',260,1,.9,.05);nz135(c,o,t+.05,.4,'lowpass',900,1,.5)}],
+ rain:['Rain','மழை','out',(c,o,t)=>nz135(c,o,t,3.5,'highpass',2500,.5,.22,.4)],
+ wind:['Wind','காற்று','out',(c,o,t)=>{const s=noise135(c,3),f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(400,t);f.frequency.linearRampToValueAtTime(900,t+1.5);f.frequency.linearRampToValueAtTime(350,t+3);env135(c,g,t,.6,2.2,.35);s.connect(f).connect(g).connect(o);s.start(t);s.stop(t+3)}],
+ splash:['Splash','சளக்','out',(c,o,t)=>{nz135(c,o,t,.6,'highpass',1200,.7,.6,.005);osc135(c,o,'sine',300,90,t,.2,.3)}],
+ birds:['Birds','பறவைகள்','out',(c,o,t)=>{for(let i=0;i<7;i++){const d=t+i*.28+Math.random()*.1;osc135(c,o,'sine',2400,3600,d,.07,.18);osc135(c,o,'sine',3400,2600,d+.08,.06,.15)}}],
+ cat:['Cat meow','பூனை','ani',(c,o,t)=>{osc135(c,o,'sawtooth',520,780,t,.18,.12,.03);osc135(c,o,'sawtooth',780,420,t+.18,.35,.12)}],
+ dog:['Dog bark','நாய்','ani',(c,o,t)=>[0,.32].forEach(d=>{osc135(c,o,'square',260,140,t+d,.16,.2);nz135(c,o,t+d,.12,'bandpass',900,1,.4)})],
+ cow:['Cow moo','பசு','ani',(c,o,t)=>{osc135(c,o,'sawtooth',150,110,t,1.1,.22,.15);osc135(c,o,'sawtooth',300,220,t,1.1,.06,.15)}],
+ rooster:['Rooster','சேவல்','ani',(c,o,t)=>[[600,900,0,.12],[900,1100,.14,.14],[1100,700,.3,.5]].forEach(([a,b,d,l])=>osc135(c,o,'sawtooth',a,b,t+d,l,.12))]};
+const SFXCAT135=[['fun','Fun','வேடிக்கை'],['home','Home and school','வீடு, பள்ளி'],['music','Music','இசை'],['out','Outside','வெளியே'],['ani','Animals','விலங்குகள்']];
+function sfx135(k){const c=ac135(),S=SFX135[k];if(!c||!S)return;const g=c.createGain();g.gain.value=.9;g.connect(c.destination);S[3](c,g,c.currentTime+.02)}
+/* ---------- background music: small looping tunes ---------- */
+const MU135=[['','Same as before','முன்பு போலவே'],['off','No music','இசை இல்லை'],['happy','Happy','மகிழ்ச்சி'],['calm','Calm','அமைதி'],['adventure','Adventure','சாகசம்'],['festival','Festival','திருவிழா'],['mystery','Mystery','மர்மம்'],['lullaby','Lullaby','தாலாட்டு']];
+const MUS135={happy:{bpm:116,sc:[0,2,4,7,9],root:261.6,mel:[0,2,4,2,4,7,4,2,0,2,4,7,9,7,4,2],bass:[0,0,7,7],w:'triangle'},calm:{bpm:76,sc:[0,2,4,7,9],root:220,mel:[4,2,0,-1,2,4,7,4],bass:[0,5],w:'sine'},
+ adventure:{bpm:128,sc:[0,2,3,5,7,8,10],root:196,mel:[0,3,5,7,5,3,7,10,7,5,3,5,3,0,-1,0],bass:[0,0,5,7],w:'square'},festival:{bpm:120,sc:[0,1,4,5,7,8,11],root:293.7,mel:[0,1,4,5,7,5,4,1,0,4,5,7,8,7,5,4],bass:[0,0,0,7],w:'sawtooth',drum:1},
+ mystery:{bpm:70,sc:[0,2,3,5,7,8,11],root:174.6,mel:[0,3,2,0,-1,0,3,5],bass:[0,0,-4,-5],w:'sine'},lullaby:{bpm:84,sc:[0,2,4,5,7,9,11],root:293.7,mel:[4,2,0,2,4,4,4,-1,2,2,2,-1,4,7,7,-1],bass:[0,4,5],w:'sine'}};
+const MP135={k:'',timer:0,next:0,step:0,gain:null};
+function muStop135(){clearInterval(MP135.timer);MP135.timer=0;MP135.k='';try{MP135.gain?.gain.setTargetAtTime(0,AC135.currentTime,.15)}catch{}MP135.gain=null}
+function muPlay135(k,vol=.14){if(!k||k=='off'){muStop135();return}if(MP135.k==k&&MP135.timer)return;muStop135();const c=ac135(),M=MUS135[k];if(!c||!M)return;MP135.k=k;const g=c.createGain();g.gain.value=vol;g.connect(c.destination);MP135.gain=g;MP135.step=0;MP135.next=c.currentTime+.05;
+ const note=d=>{const n=M.sc.length,o=Math.floor(d/n),i=((d%n)+n)%n;return M.root*2**((M.sc[i]+12*o)/12)},sp=60/M.bpm/2;
+ MP135.timer=setInterval(()=>{if(!MP135.gain)return;while(MP135.next<c.currentTime+.25){const s=MP135.step,t=MP135.next,m=M.mel[s%M.mel.length];if(m>=0)osc135(c,g,M.w,note(m),0,t,sp*.9,M.w=='square'||M.w=='sawtooth'?.12:.3,.01);
+   if(s%4==0){const b=M.bass[(s/4|0)%M.bass.length];osc135(c,g,'sine',note(b)/2,0,t,sp*3.2,.35,.02)}if(M.drum&&s%2==0)nz135(c,g,t,.05,s%4?'highpass':'lowpass',s%4?2000:200,1,s%4?.15:.5);MP135.step++;MP135.next+=sp}},90)}
+/* hooks into playing */
+const musicAt135=(list,i,st)=>{for(let j=i;j>=0;j--){const m=list[j]?.mu;if(m)return m}return st.mu||'off'};
+PH132.start.push((R,i,list,st,svg)=>{const sc=list[i];R.sx135=new Set();muPlay135(musicAt135(list,i,st));const tr=sc.tr||'fade';if(tr!='cut'){svg.classList.remove(...TR135.map(x=>'tr135-'+x[0]));void svg.getBoundingClientRect();svg.classList.add('tr135-'+tr)}});
+PH132.tick.push((R,t)=>{(R.sc.sx||[]).forEach((x,j)=>{if(t>=x.at&&!R.sx135.has(j)){R.sx135.add(j);sfx135(x.k)}})});
+PH132.stop.push(()=>muStop135());PH132.pause.push(()=>{try{AC135?.suspend()}catch{}});PH132.resume.push(()=>{try{AC135?.resume()}catch{}});
+{const st=document.createElement('style');st.textContent=`
+.tr135-fade{animation:k135fade .6s ease}@keyframes k135fade{from{opacity:0}}
+.tr135-slide{animation:k135sl .6s cubic-bezier(.2,.8,.2,1)}@keyframes k135sl{from{transform:translateX(100%)}}
+.tr135-slideR{animation:k135sr .6s cubic-bezier(.2,.8,.2,1)}@keyframes k135sr{from{transform:translateX(-100%)}}
+.tr135-zoom{animation:k135zm .6s cubic-bezier(.2,.8,.2,1)}@keyframes k135zm{from{transform:scale(1.6);opacity:0}}
+.tr135-iris{animation:k135ir .8s ease}@keyframes k135ir{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.tr135-wipe{animation:k135wp .7s ease}@keyframes k135wp{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tr135-flash{animation:k135fl .6s ease}@keyframes k135fl{0%{filter:brightness(4)}100%{filter:brightness(1)}}
+.tr135-blur{animation:k135bl .8s ease}@keyframes k135bl{from{filter:blur(18px);opacity:0}}
+.tr135-spin{animation:k135sp .7s cubic-bezier(.2,.8,.2,1)}@keyframes k135sp{from{transform:rotate(-200deg) scale(.1);opacity:0}}
+.a-grain{animation:k135gr .2s steps(2) infinite}@keyframes k135gr{50%{transform:translateX(37px)}}
+`;document.head.append(st)}
+/* ---------- e136: a cleaner, more professional look for the cartoon studio ---------- */
+{const st=document.createElement('style');st.textContent=`
+.cs132{--ink:#24152b;--mut:#6f6178;--line:#ece3f1;--soft:#f8f4fb;--pri:#a3166a;background:#f6f3f9;font-feature-settings:"tnum"}
+.cs132 .csb{border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(40,10,50,.06);color:#3a2342}
+.cs132 .csb:hover{background:#fff;border-color:#d8c6e2;box-shadow:0 2px 6px rgba(40,10,50,.08)}
+.cs132 .csb.ic{width:36px;height:36px;min-width:36px;padding:0}.cs132 .csb.ic.sm{width:30px;height:30px;min-width:30px}
+.cs132 .ch{border:1px solid var(--line);font-weight:600;padding:6px 12px;background:#fff}.cs132 .ch:hover{border-color:#d8c6e2}
+.cs132 .ch[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);box-shadow:0 2px 6px rgba(163,22,106,.25)}
+.cs132 .csl1{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8a6f96;margin:16px 0 8px}
+/* home */
+.cs132 .csh2{justify-content:space-between;padding:10px 18px}.cs132 .csh2 .go span,.cs132 .csh2 .csb span{display:inline}
+.cs132 .csbr{display:flex;align-items:center;gap:10px;font-size:18px}.cs132 .csbl{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a35bff,#5f22d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.cs132 .cswrap{max-width:1200px;margin:0 auto;padding:18px 20px 40px}
+.cs132 .cshero{margin:0;max-width:none;padding:30px 34px;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.16),transparent 40%),linear-gradient(120deg,#4b1fb8,#8d168c 55%,#d94a2b)}
+.cs132 .cskick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:99px;margin-bottom:12px}
+.cs132 .csstats{display:flex;flex-wrap:wrap;gap:10px}.cs132 .csstats span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 12px;font-size:13px}.cs132 .csstats b{font-size:18px;margin-right:4px}
+.cs132 .csheroa img{margin:0 -30px}.cs132 .csheroa img:nth-child(2){height:118%}
+.cs132 .csh3{display:flex;align-items:baseline;gap:8px;margin:28px 0 12px;font-size:18px}.cs132 .csh3 small{color:var(--mut);font-weight:600}
+.cs132 .cstpl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cs132 .cstpl button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(40,10,50,.05);transition:transform .15s,box-shadow .15s}
+.cs132 .cstpl button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(40,10,50,.1)}.cs132 .cstpl .csti2{grid-row:1/3}.cs132 .cstpl b{font-size:15px}.cs132 .cstpl small{color:var(--mut)}
+.cs132 .csti2{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}.cs132 .csti2 svg{width:22px;height:22px}.cs132 .csti2.t1{background:linear-gradient(135deg,#a3166a,#e2572b)}.cs132 .csti2.t2{background:linear-gradient(135deg,#1f6fd6,#5f22d6)}.cs132 .csti2.t3{background:linear-gradient(135deg,#1d9a5b,#0f8f9a)}
+.cs132 .csgrid{padding:0!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cs132 .cscard{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(40,10,50,.05);gap:0}
+.cs132 .csthw{position:relative}.cs132 .cscard .csth{border-radius:0;width:100%;display:block}
+.cs132 .csplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--pri);display:grid;place-items:center;cursor:pointer;opacity:0;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.cs132 .cscard:hover .csplay,.cs132 .csplay:focus{opacity:1;transform:translate(-50%,-50%) scale(1)}@media (hover:none){.cs132 .csplay{opacity:1}}.cs132 .csplay svg{width:24px;height:24px}
+.cs132 .cscb{padding:12px 14px 4px;display:grid;gap:2px}.cs132 .cscb b{font-size:15px}.cs132 .cscb small{color:var(--mut)}
+.cs132 .cscact{display:flex;align-items:center;gap:6px;padding:8px 12px 12px}.cs132 .cscact .sp{flex:1}
+.cs132 .csem{grid-column:1/-1;display:grid;justify-items:center;gap:6px;padding:34px;background:#fff;border:1px dashed #d8c6e2;border-radius:16px;color:var(--mut)}.cs132 .csem b{color:var(--ink)}
+.cs132 .csold{padding:16px 0}.cs132 .csem small{color:#7a6a82!important;font-size:13px}
+/* editor header */
+.cs132 .csed .csh{gap:10px;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
+/* scenes strip */
+.cs132 .csf{padding:10px 14px}.cs132 .csscn{gap:12px;align-items:flex-start}
+.cs132 .csscl{flex:none;display:grid;gap:2px;align-self:center;padding-right:6px;border-right:1px solid var(--line);margin-right:2px;min-width:74px}.cs132 .csscl b{font-size:14px}.cs132 .csscl small{color:var(--mut)}
+.cs132 .cssc{width:156px}.cs132 .csscb{width:156px;border:2px solid transparent;border-radius:12px;box-shadow:0 1px 4px rgba(40,10,50,.1)}.cs132 .cssc.on .csscb{border-color:var(--pri);box-shadow:0 0 0 3px rgba(163,22,106,.18)}
+.cs132 .csscb i{left:6px;top:6px;background:rgba(20,8,30,.72);border-radius:6px;padding:1px 7px}.cs132 .csscb em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:rgba(20,8,30,.6);border-radius:6px;padding:1px 6px}
+.cs132 .csscx{display:flex;align-items:center;justify-content:center;gap:2px;margin:6px auto 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;width:max-content;box-shadow:0 2px 6px rgba(40,10,50,.08)}
+.cs132 .csscx button{width:30px;height:28px;border:0;background:none;border-radius:7px;display:grid;place-items:center;color:#4a2b55;cursor:pointer}.cs132 .csscx button:hover:not(:disabled){background:var(--soft)}.cs132 .csscx button:disabled{opacity:.3;cursor:default}
+.cs132 .csscx button.bad{color:#b3123f}.cs132 .csscx button svg{width:16px;height:16px}.cs132 .csscx button[data-sl] svg{transform:scaleX(-1)}.cs132 .csscx button[data-sr] svg{transform:none}.cs132 .csscx i{width:1px;height:18px;background:var(--line);margin:0 3px}
+.cs132 .csscx button:first-child svg{transform:scaleX(-1)}
+.cs132 .csscn1{width:120px;height:88px;aspect-ratio:auto;border:1.5px dashed #cdb3da;border-radius:12px;background:#fff;color:var(--pri)}
+/* words panel */
+.cs132 .csw{border:1px solid var(--line);box-shadow:0 2px 10px rgba(40,10,50,.05);padding:16px}
+.cs132 .cswh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.cs132 .cswh>div{display:grid;gap:2px}.cs132 .cswh .sp{flex:1}.cs132 .cswh small{color:var(--mut)}
+.cs132 .cstl{height:58px;background:linear-gradient(#faf7fc,#f3edf7);border:1px solid var(--line);border-radius:12px}
+.cs132 .cstlb span{top:22px;height:26px;border-radius:7px;font-size:11.5px;padding:5px 8px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cs132 .cstlx i{position:absolute;top:4px;margin-left:-8px;width:16px;height:16px;border-radius:5px;background:#ffb01f;color:#3a1500;display:grid;place-items:center}.cs132 .cstlx svg{width:11px;height:11px}
+.cs132 .csln{gap:10px}.cs132 .csln li{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:10px 12px;gap:8px;background:#fff;box-shadow:0 1px 3px rgba(40,10,50,.04)}
+.cs132 .cslh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cs132 .cslh .sp{flex:1}
+.cs132 .csav{width:36px;height:36px;border-radius:50%;background:var(--soft);border:2px solid var(--c);overflow:hidden;display:grid;place-items:center;color:var(--c);flex:none}.cs132 .csav img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.cs132 .csav svg{width:18px;height:18px}
+.cs132 .csln select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:9px;padding:7px 30px 7px 10px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%236f6178' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;max-width:200px;cursor:pointer}
+.cs132 .cstime{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}.cs132 .cstime b{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:0 8px;color:var(--mut)}.cs132 .cstime b svg{width:13px;height:13px}
+.cs132 .cstime button{width:28px;height:30px;border:0;background:var(--soft);font:inherit;font-weight:800;color:#4a2b55;cursor:pointer}.cs132 .cstime button:hover{background:#efe5f4}
+.cs132 .csln textarea{min-height:46px;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px;background:#fcfbfd}.cs132 .csln textarea:focus{outline:2px solid rgba(163,22,106,.25);border-color:#d4a6c6;background:#fff}
+.cs132 .cslf{display:flex;align-items:center;gap:8px}.cs132 .cslf .sp{flex:1}
+.cs132 .cstools{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.cs132 .cstools button{width:36px;height:32px;border:0;border-right:1px solid var(--line);background:none;display:grid;place-items:center;color:#4a2b55;cursor:pointer;font:inherit}.cs132 .cstools button:last-child{border-right:0}.cs132 .cstools button:hover:not(:disabled){background:var(--soft)}.cs132 .cstools button:disabled{opacity:.3}.cs132 .cstools button.bad{color:#b3123f}.cs132 .cstools svg{width:16px;height:16px}.cs132 .cstools b{font-size:15px}
+.cs132 .cstools button[data-lp]{color:#1d8a52}
+.cs132 .csadl{width:100%;border:1.5px dashed #cdb3da;background:#fdfaff;color:var(--pri);border-radius:12px;padding:11px;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.cs132 .csadl:hover{background:#f8effc}.cs132 .csadl svg{width:18px;height:18px}
+/* scene panel extras */
+.cs132 .cssx{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}.cs132 .cssx li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:5px 6px;background:#fff}.cs132 .cssx li b{flex:1;font-size:13px}.cs132 .cssx li span{font-size:12px;color:var(--mut);font-weight:700}
+.cs132 .csnote2{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.cs132 .cssfx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.cs132 .cssfxi{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.cs132 .cssfxi button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#3a2342;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 8px;flex:1;text-align:left}.cs132 .cssfxi button:hover{background:var(--soft)}.cs132 .cssfxi button svg{width:14px;height:14px;flex:none;color:#8a6f96}
+.cs132 .cssfxi .add{flex:none;width:32px;justify-content:center;border-left:1px solid var(--line);color:var(--pri)}
+.cs132 .csvo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cs132 .csvoi{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.cs132 .csvoi.on{border-color:var(--pri);box-shadow:0 0 0 2px rgba(163,22,106,.18)}
+.cs132 .csvob{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;text-align:left;padding:8px 10px;cursor:pointer;color:#3a2342}.cs132 .csvoi.on .csvob{color:var(--pri)}
+.cs132 .csvop{width:34px;border:0;border-left:1px solid var(--line);background:var(--soft);display:grid;place-items:center;cursor:pointer;color:#1d8a52}.cs132 .csvop svg{width:15px;height:15px}.cs132 .busy{animation:k136b .8s linear infinite}@keyframes k136b{50%{opacity:.3}}
+/* new-character chooser */
+.cs132 .cspickb{width:min(880px,100%)}.cs132 .cspickg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cs132 .cspickg button{border:1px solid var(--line);background:linear-gradient(#f3f8ff,#fff6fb);border-radius:16px;padding:10px;display:grid;justify-items:center;gap:4px;cursor:pointer;font:inherit;color:var(--ink)}.cs132 .cspickg button:hover{border-color:#cdb3da;box-shadow:0 6px 16px rgba(40,10,50,.1)}
+.cs132 .cspickg img{height:150px;width:100%;object-fit:contain}.cs132 .cspickg small{color:var(--mut);font-size:12px;text-align:center}
+.cs132 .cspickg button:first-child{grid-column:span 2;background:linear-gradient(120deg,#fff1f8,#f3ecff)}
+.cs132 .csl{background:#fff}.cs132 .csr{background:#fff}
+@media (max-width:900px){.cs132 .cstpl{grid-template-columns:1fr}.cs132 .csh2 .go span,.cs132 .csh2 .csb span{display:none}.cs132 .csbr b{font-size:16px}.cs132 .cswrap{padding:12px}.cs132 .cshero{padding:20px}.cs132 .csstats span{padding:6px 9px}.cs132 .cslh select{max-width:46%}.cs132 .cspickg button:first-child{grid-column:1/-1}}
+`;document.head.append(st)}
+/* ---------- live talk: a calm, professional video-call look ---------- */
+{const st=document.createElement('style');st.textContent=`
+.lt133{background:radial-gradient(circle at 20% 0%,#fff6e4,transparent 45%),linear-gradient(180deg,#fbf7ff,#f4eefa)}
+.lt133 .ltw{width:min(980px,100%);padding:0 12px}
+.lt133 .lth{padding:12px 4px;gap:12px}.lt133 .ltti{display:grid;gap:1px;flex:1;min-width:0}.lt133 .ltti b{font-size:17px;color:#24152b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lt133 .ltti small{font-size:12.5px;color:#7a6a84;font-weight:600}
+.lt133 .ltdots{display:flex;gap:5px}.lt133 .ltdots i{width:9px;height:9px;border-radius:50%;background:#e3d8ea;transition:.3s}.lt133 .ltdots i.on{background:#1d9a5b;box-shadow:0 0 0 3px rgba(29,154,91,.15)}
+.lt133 .ltst{background:#fff;border:1px solid #e6dcec;border-radius:99px;padding:6px 12px;box-shadow:0 2px 6px rgba(40,10,50,.06)}
+.lt133 .ltib{border:1px solid #e6dcec;border-radius:12px;box-shadow:0 1px 2px rgba(40,10,50,.06)}
+.lt133 .ltv{gap:12px;padding:0}
+.lt133 .lta,.lt133 .ltk{border-radius:20px;box-shadow:0 10px 28px rgba(60,20,80,.16);aspect-ratio:auto;height:min(40vh,340px)}
+.lt133 .lta{background:radial-gradient(circle at 50% 30%,#fff7e6,#ffd9b3 55%,#f5b08f)}
+.lt133 .ltk{background:radial-gradient(circle at 50% 30%,#4a3b6b,#231836)}
+.lt133 .ltlab{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;background:rgba(20,10,30,.62);color:#fff!important;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;backdrop-filter:blur(4px)}
+.lt133 .ltlive{width:8px;height:8px;border-radius:50%;background:#2fd06e;box-shadow:0 0 0 3px rgba(47,208,110,.3)}
+.lt133 .ltok{right:12px;top:12px;bottom:auto}
+.lt133 .ltkph{gap:8px}.lt133 .ltini{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(135deg,#a35bff,#e2572b);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.lt133 .ltkph .ltkme{color:#fff!important;font-size:18px}.lt133 .ltkph small{color:#fff!important;opacity:.85;font-size:12.5px;max-width:260px}.lt133 .ltk.on .ltini,.lt133 .ltk.on .ltkph{display:none}
+.lt133 .ltt{background:#fff;border:1px solid #ece3f1;border-radius:20px;margin:12px 0 0;padding:16px;box-shadow:0 4px 14px rgba(40,10,50,.06);gap:10px;font-size:clamp(17px,2.3vw,20px)}
+.lt133 .ltl{padding:0;max-width:86%;display:grid;gap:3px}.lt133 .ltl::before{content:none}
+.lt133 .ltn{display:block!important;font-size:12px;font-weight:800;letter-spacing:.02em;color:#8a6f96}
+.lt133 .ltl.ak{justify-self:start}.lt133 .ltl.ak .ltx{background:#fff5e8;border:1px solid #f3dfc4;border-radius:4px 18px 18px 18px;padding:10px 14px;display:block}
+.lt133 .ltl.kid{justify-self:end;text-align:left}.lt133 .ltl.kid .ltn{text-align:right}.lt133 .ltl.kid .ltx{background:#eef3ff;border:1px solid #d6e0fb;border-radius:18px 4px 18px 18px;padding:10px 14px;display:block}
+.lt133 .ltl.kid.good .ltx{background:#eafaf0;border-color:#b8ebcb}
+.lt133 .ltl.end{max-width:100%;justify-self:stretch}.lt133 .lten{padding:0 4px}.lt133 .ltfix{border-radius:14px}
+.lt133 .ltpick{padding:6px}.lt133 .ltgr button{border:1px solid #ece3f1;border-radius:14px;box-shadow:0 1px 3px rgba(40,10,50,.05)}.lt133 .ltgr button:hover{border-color:#d8c6e2;box-shadow:0 6px 14px rgba(40,10,50,.1)}
+.lt133 .ltb{background:none;padding:10px 0 14px}
+.lt133 .ltty{display:flex!important;margin:0 auto 10px;max-width:640px}.lt133 .ltty[hidden]{display:none!important}
+.lt133 .ltctl{display:flex;align-items:center;justify-content:center;gap:16px}
+.lt133 .ltcb{width:52px;height:52px;border-radius:50%;border:1px solid #e6dcec;background:#fff;color:#4a2b55;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(40,10,50,.1)}.lt133 .ltcb svg{width:22px;height:22px}.lt133 .ltcb.on{background:#24152b;color:#fff;border-color:#24152b}
+.lt133 .ltcb.end{background:#e0344f;color:#fff;border-color:#e0344f}.lt133 .ltcb.end:hover{background:#c92640}
+.lt133 .ltmic{width:74px;height:74px;background:linear-gradient(135deg,#a3166a,#d23a6f)}
+.lt133 .lts{color:#5a4a64}
+.lt133c .ltct small{color:#fff!important;opacity:.92}.lt133c .ltct b{color:#fff!important}
+@media (max-width:640px){.lt133 .ltdots{display:none}.lt133 .ltv{gap:8px}.lt133 .lta,.lt133 .ltk{aspect-ratio:1;height:auto;border-radius:16px}.lt133 .ltlab{font-size:11px;left:8px;bottom:8px;padding:4px 8px}.lt133 .ltini{width:54px;height:54px;font-size:24px}.lt133 .ltkph small,.lt133 .ltkph .ltkme{display:none}.lt133 .ltl{max-width:94%}.lt133 .ltcb{width:46px;height:46px}.lt133 .ltmic{width:64px;height:64px}}
 `;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});

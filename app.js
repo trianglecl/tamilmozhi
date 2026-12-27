@@ -3820,6 +3820,51 @@ body.ls-art #view>.stm>button{width:auto!important;height:auto!important;aspect-
 {const st=document.createElement('style');st.textContent=`.stp:has(figure:nth-of-type(6)) canvas{width:58px;height:58px}.stp:has(figure:nth-of-type(6)) .sar{display:none}.stp:has(figure:nth-of-type(6)){gap:6px}`;document.head.append(st)}
 /* ஃ alone comes out almost silent from the voice service: she says its name instead */
 {const _sp=speak;speak=function(ta,...r){if(typeof ta=='string'&&ta.trim()=='ஃ')ta='ஆய்த எழுத்து, அஃ';return _sp.call(this,ta,...r)}}
+/* ---------- e123: game words ready ahead of time (fetched quietly in the background and kept on the device), help chat with a microphone and spoken replies, Play tile subtitle hidden on phones ---------- */
+/* 1. warm the voice of every game word while the app is idle */
+{let started=false;const go123=()=>{if(started)return;started=true;const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+ let L=[];try{L=[...new Set([...(typeof EPICS!='undefined'?EPICS:[]),...(typeof BANK!='undefined'?BANK:[])].map(x=>x&&x[0]).filter(t=>t&&/[\u0B80-\u0BFF]/.test(t)&&t.length<=40&&!CLIP[t]))]}catch{}
+ L=shuf(L);let i=0;const w=async()=>{while(i<L.length){if(document.hidden||(typeof SPK112!='undefined'&&SPK112>0)){await wait(1500);continue}const t=L[i++];if(CLIP[t])continue;try{await get85(t)}catch{}await wait(250)}};w();w()};
+ addEventListener('load',()=>setTimeout(go123,5000));if(document.readyState=='complete')setTimeout(go123,5000)}
+
+/* 2. help chat: speak your question, hear the answer */
+let VO123=false,AU123=null,TOK123=0;try{VO123=localStorage.getItem('tm-chatvoice')=='1'}catch{}
+function stopSay123(){TOK123++;try{AU123?.pause()}catch{}AU123=null;document.getElementById('hc113')?.classList.remove('talk117')}
+async function say123(text){stopSay123();const me=TOK123,w=document.getElementById('hc113');const t=String(text).replace(/\s+/g,' ').trim().slice(0,600);if(!t)return;
+ const parts=[];let cur='';for(const s of t.split(/(?<=[.!?।])\s+/)){if((cur+' '+s).trim().length>200&&cur){parts.push(cur.trim());cur=s}else cur+=' '+s}if(cur.trim())parts.push(cur.trim());
+ const get=p=>fetch(TTS78,{method:'POST',headers:{'Content-Type':'application/json',apikey:TK78,Authorization:'Bearer '+TK78},body:JSON.stringify({text:p,voice:'Nggzl2QAXh3OijoXD116',model:'eleven_v4',steady:true})}).then(r=>r.ok?r.json():null).then(j=>j?.url||null).catch(()=>null);
+ const ta=p=>(p.match(/[\u0B80-\u0BFF]/g)||[]).length>p.replace(/\s/g,'').length*.5;
+ const urls=parts.map(p=>ta(p)?get(p):Promise.resolve(null));
+ for(let k=0;k<parts.length;k++){const url=await urls[k];if(me!=TOK123)return;w?.classList.add('talk117');
+  if(url)await new Promise(res=>{const a=new Audio(url);AU123=a;a.onended=a.onerror=a.onpause=res;a.play().catch(res)});
+  else if(window.speechSynthesis)await new Promise(res=>{const u=new SpeechSynthesisUtterance(parts[k].replace(/[\u0B80-\u0BFF]+/g,' '));u.lang=ta(parts[k])?'ta-IN':'en-GB';u.rate=1;u.pitch=1.15;u.onend=u.onerror=res;AU123={pause:()=>{speechSynthesis.cancel();res()}};speechSynthesis.speak(u);setTimeout(res,1500+parts[k].length*90)});
+  if(me!=TOK123)return}
+ w?.classList.remove('talk117')}
+function mic123(){const f=document.getElementById('hcform');if(!f||f.querySelector('.mic123'))return;const i=document.getElementById('hci');
+ const b=document.createElement('button');b.type='button';b.className='mic123';b.setAttribute('aria-label',T('Speak your question','பேசிக் கேளுங்கள்'));b.innerHTML=IK('mic');f.insertBefore(b,f.lastElementChild);
+ b.onclick=async()=>{if(b.classList.contains('on')){try{stopHear?.()}catch{}return}stopSay123();try{hush()}catch{}b.classList.add('on');const ph=i.placeholder;i.value='';i.placeholder=T('Listening… speak now','கேட்கிறேன்… பேசுங்கள்');
+  let txt='';try{txt=await hear(p=>{i.value=p},true)}catch(e){}b.classList.remove('on');i.placeholder=ph;txt=(txt||i.value||'').trim();
+  if(txt){i.value=txt;f.dataset.vq='1';f.requestSubmit()}else{i.placeholder=T('I didn\u2019t hear you. Tap the mic and try again.','கேட்கவில்லை. மீண்டும் முயலுங்கள்.');setTimeout(()=>{i.placeholder=ph},3500)}};
+ i.addEventListener('input',()=>{f.dataset.vq=''});f.addEventListener('submit',stopSay123);
+ const h=document.querySelector('#hc113 .hch');if(h&&!h.querySelector('.vo123')){const v=document.createElement('button');v.type='button';v.className='vo123';const paint=()=>{v.innerHTML=IK('volume-2');v.setAttribute('aria-label',VO123?T('Spoken replies on','பேச்சு இயக்கத்தில்'):T('Spoken replies off','பேச்சு நிறுத்தத்தில்'));v.setAttribute('aria-pressed',VO123)};paint();
+  v.onclick=()=>{VO123=!VO123;try{localStorage.setItem('tm-chatvoice',VO123?'1':'0')}catch{}paint();if(!VO123)stopSay123()};h.insertBefore(v,h.querySelector('.hcx'))}
+ const m=document.getElementById('hcm');if(m&&!m.dataset.v123){m.dataset.v123=1;new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes){if(!n.classList?.contains('bot')||n.classList.contains('typ'))continue;
+  const spoken=f.dataset.vq=='1';if(!(VO123||spoken))continue;if(spoken&&!n.previousElementSibling?.classList.contains('me'))continue;const c=n.cloneNode(true);c.querySelectorAll('.hcbt').forEach(x=>x.remove());say123(c.innerText)}}).observe(m,{childList:true})}
+ document.querySelector('#hc113 .hcx')?.addEventListener('click',stopSay123)}
+{const _c=chatAI117;chatAI117=function(t,h){const f=document.getElementById('hcform');if(f&&f.dataset.vq=='1')t=t+'\n(This question was spoken aloud. Answer in short, simple spoken Tamil written in Tamil script only, so it can be read aloud.)';return _c.call(this,t,h)}}
+{const _d=dress117;dress117=function(){const r=_d.apply(this,arguments);try{mic123()}catch{}return r}}
+
+/* 3. phones: the Play tile shows its English name only */
+{const st=document.createElement('style');st.textContent=`
+@media (max-width:560px){html body #view .b6 button.c2 .b6t{display:none!important}}
+#hc113 .mic123{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #e6d3ee;background:#fff;color:#a3124f;display:grid;place-items:center;cursor:pointer;padding:0}
+#hc113 .mic123 svg{width:21px;height:21px}
+#hc113 .mic123.on{background:#d0334f;border-color:#d0334f;color:#fff;animation:mic123 1.1s ease-in-out infinite}
+@keyframes mic123{0%,100%{box-shadow:0 0 0 0 #d0334f66}50%{box-shadow:0 0 0 9px #d0334f00}}
+#hc113 .vo123{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer;margin-right:6px;padding:0}
+#hc113 .vo123 svg{width:19px;height:19px}
+#hc113 .vo123{position:relative}#hc113 .vo123[aria-pressed=true]{background:#fff;color:#a3124f}#hc113 .vo123[aria-pressed=false]::after{content:'';position:absolute;width:24px;height:2.5px;background:#fff;border-radius:2px;transform:rotate(-45deg);box-shadow:0 0 0 1.5px #8d1a5a}
+@media (prefers-reduced-motion:reduce){#hc113 .mic123.on{animation:none}}`;document.head.append(st)}
 
 /* e79 cursor */document.addEventListener('click',e=>{const b=e.target.closest('[data-tl2]');if(b)document.body.dataset.tool=b.dataset.tl2},true);new MutationObserver(()=>{const b=document.querySelector('#view [data-tl2][aria-pressed=true]');if(b&&document.body.dataset.tool!=b.dataset.tl2)document.body.dataset.tool=b.dataset.tl2}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 try{(S.kids||[]).forEach(k=>{if(k.ms&&!Array.isArray(k.ms)){const arr=[],sc={};Object.entries(k.ms).forEach(([key,v])=>{if(Array.isArray(v))arr.push(v);else if(typeof v=='number')sc[key]=v});k.ms=arr;k.mss={...sc,...(k.mss||{})}}});save()}catch(e){}

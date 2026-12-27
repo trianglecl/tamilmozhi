@@ -4035,7 +4035,7 @@ function ch132(c,o={}){const key=JSON.stringify([c.lk,c.dr,c.rig||0,o.p||'',o.pp
   if(o.live&&mouth)live132(g,ft,mouth,brow,o)}
  const pw=PW132[o.pp]&&!o.hd&&!c.rig;g.setAttribute('viewBox',o.hd?'100 36 200 210':pw?'-20 -10 440 572':'62 20 276 540');g.setAttribute('width',o.hd?400:pw?440:276);g.setAttribute('height',o.hd?420:pw?572:540);g.setAttribute('preserveAspectRatio','xMidYMax meet');
  const st=document.createElementNS(NS132,'style');st.textContent=css132()+'svg#girl{position:static!important;width:100%!important;height:100%!important}';g.prepend(st);
- if(o.live){const s2=document.createElementNS(NS132,'style');s2.textContent=LIVECSS132+(o.mo==='talk'?'.brw132{animation-duration:2.4s}#head{animation-duration:3.2s!important}':'');g.append(s2)}
+ if(o.live){const s2=document.createElementNS(NS132,'style');s2.textContent=(o.live==='s'?LIVECSS132.replace(/#head\{[^}]*\}@keyframes alive132\{[^@]*?\}\}/,''):LIVECSS132)+(o.mo==='talk'?'.brw132{animation-duration:2.4s}'+(o.live==='s'?'':'#head{animation-duration:3.2s!important}'):'');g.append(s2)}
  const u='data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(g));if(PC132.size>400)PC132.clear();PC132.set(key,u);return u}
 const CHDIM132=pp=>PW132[pp]?{w:440,h:572,ox:-220,oy:-566}:{w:276,h:540,ox:-138,oy:-536};
 /* ready-made friends; each can be changed in the character maker */
@@ -4202,7 +4202,7 @@ let GID132=0;function build132(svg,st,sc,mode){const b0=bg132(sc.bg),gid='sk132_
  tick132(R,mode=='edit'?-1:0);try{fx135(svg,sc)}catch{}return R}
 function place132(o){const it=o.it;o.g.setAttribute('transform',`translate(${it.x} ${it.y}) scale(${it.s||1})`);o.fl.setAttribute('transform',it.f?'scale(-1 1)':'')}
 function pose132(o,pose,pp,ex){if(o.cd?.rig)pp='';const it=o.it,key=[pose,pp,ex,it.ht,it.hv,it.tl].join('|');if(o.key==key||!o.c)return;o.key=key;const d=CHDIM132(pp),opt={p:pose,pp,ex,ht:it.ht||0,hv:it.hv||0,tl:it.tl||0};
- for(const[im,mo]of[[o.f0,0],[o.f1,1]]){im.setAttribute('href',ch132(o.cd,{...opt,mo}));im.setAttribute('x',d.ox);im.setAttribute('y',d.oy);im.setAttribute('width',d.w);im.setAttribute('height',d.h)}}
+ for(const[im,mo]of[[o.f0,0],[o.f1,'talk']]){im.setAttribute('href',ch132(o.cd,{...opt,mo,live:'s'}));im.setAttribute('x',d.ox);im.setAttribute('y',d.oy);im.setAttribute('width',d.w);im.setAttribute('height',d.h)}}
 const ease132=p=>p<0?0:p>1?1:p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
 /* t<0 means the still picture used while editing */
 function tick132(R,t){const{sc,T}=R,D=T.D,live=t>=0;let act=null;
@@ -4219,7 +4219,7 @@ function tick132(R,t){const{sc,T}=R,D=T.D,live=t>=0;let act=null;
   if(walking)pose=live?['stepl','stepr'][Math.floor(t/(run||it.a=='run'?.18:.3))%2]:'stepl';
   else{const ps=A[3]||[''];pose=ps.length>1&&live?ps[Math.floor(t*1000/(A[4]||500))%ps.length]:ps[0];pp=A[5]||'';if(talking&&(A[0]=='stand'||A[0]=='look'))pose='tell'}
   if(!live&&(it.a=='walk'||it.a=='run'))pose='stepl';
-  pose132(o,pose,pp,ex);const open=talking&&Math.floor(t*9)%2==1;o.f0.setAttribute('opacity',open?0:1);o.f1.setAttribute('opacity',open?1:0)}
+  pose132(o,pose,pp,ex);const open=!!talking;o.f0.setAttribute('opacity',open?0:1);o.f1.setAttribute('opacity',open?1:0)}
  if(live){const p=Math.min(1,t/D),c=sc.cam;let s=1,tx=0;if(c=='in')s=1+.16*ease132(p);else if(c=='out')s=1.16-.16*ease132(p);else if(c=='left'){s=1.1;tx=60-120*p}else if(c=='right'){s=1.1;tx=-60+120*p}
   R.cam.setAttribute('transform',s==1&&!tx?'':`translate(800 450) scale(${s}) translate(${-800+tx} -450)`)}else R.cam.removeAttribute('transform');
  const li=act?T.L.indexOf(act):-1;if(li!=R.line){R.line=li;bubble132(R,act)}}
@@ -4774,10 +4774,10 @@ const AGESC134={kid:.78,teen:.9,adult:1,old:.95};
 {const _c=cdat132;cdat132=function(c){if(c&&c.rig)return{rig:{...DEFS134,...c.rig}};return _c(c)}}
 /* voices: girl, boy, young woman, young man, woman, man, grandma, grandpa */
 Object.keys(VO132).forEach(k=>delete VO132[k]);
-Object.assign(VO132,{kg:['Little girl','சிறுமி',1.1,'662UWbq8N8BNv9UKdhjH'],kb:['Little boy','சிறுவன்',1.13,'gJvkwI7wGFW2czmyfJhp'],ak:['Akka (young woman)','அக்கா (இளம் பெண்)',1,'Nggzl2QAXh3OijoXD116'],ym:['Young man','இளைஞன்',1,'OP382u5y4MvFmE1mReFV'],
+Object.assign(VO132,{kg:['Little girl','சிறுமி',1,'XJ2fW4ybq7HouelYYGcL'],kb:['Little boy','சிறுவன்',1,'WOY6pnQ1WCg0mrOZ54lM'],kg2:['Cartoon girl','கார்ட்டூன் சிறுமி',1,'iukn3a1vSSNFmdi5NZS4'],kb2:['Cheerful kid','குதூகலக் குழந்தை',1,'iq1GS1mcjc63xtqTrsFh'],kgt:['Tamil girl','தமிழ்ச் சிறுமி',1.12,'662UWbq8N8BNv9UKdhjH'],kbt:['Tamil boy','தமிழ்ச் சிறுவன்',1.15,'gJvkwI7wGFW2czmyfJhp'],ak:['Akka (young woman)','அக்கா (இளம் பெண்)',1,'Nggzl2QAXh3OijoXD116'],ym:['Young man','இளைஞன்',1,'OP382u5y4MvFmE1mReFV'],
  w:['Woman','பெண்',1,'OUBMjq0LvBjb07bhwD3H'],m:['Man','ஆண்',1,'RvklnWaHd4EnW36WPC5c'],ow:['Grandma','பாட்டி',.98,'1bCdXnQOUBJffF7ZnYfS'],om:['Grandpa','தாத்தா',.95,'5RvT42yho9PKXu2vTVf5'],
- ch:['Little girl','சிறுமி',1.1,'662UWbq8N8BNv9UKdhjH'],gm:['Grandma','பாட்டி',.98,'1bCdXnQOUBJffF7ZnYfS']});
-const VOLIST134=['kg','kb','ak','ym','w','m','ow','om'];
+ ch:['Little girl','சிறுமி',1,'XJ2fW4ybq7HouelYYGcL'],gm:['Grandma','பாட்டி',.98,'1bCdXnQOUBJffF7ZnYfS']});
+const VOLIST134=['kg','kb','kg2','kb2','kgt','kbt','ak','ym','w','m','ow','om'];
 const TAG134={happy:'[happy]',laugh:'[laughs]',sad:'[sad]',angry:'[angry]',surprised:'[surprised]',sleepy:'[sleepy]',wink:'[mischievously]',worried:'[nervous]',shy:'[shyly]'};
 const VU134={};
 async function vurl134(ta,vo,ex){const t=String(ta||'').trim();if(!/[\u0B80-\u0BFF]/.test(t))return null;const V=VO132[vo]||VO132.ak,tag=TAG134[ex]||'',key=V[3]+'|'+tag+t;if(VU134[key])return VU134[key];
